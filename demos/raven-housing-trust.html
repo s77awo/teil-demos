@@ -16,7 +16,7 @@
   --teal:#008A88;--teal2:#00736F;--tealbg:#E4F3F2;--tealbg2:#F1F9F8;--navy:#00548B;--navybg:#E6EEF5;--mag:#D60057;--magbg:#FCE7EF;
   --amb:#B26A00;--ambbg:#FFF2DC;--red:#C2261C;--redbg:#FDE8E6;--grn:#1E7A46;--grnbg:#E5F4EA;
   font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg);font-size:13px;line-height:1.45;
-  -webkit-font-smoothing:antialiased;padding:18px 18px 96px;border-radius:18px;position:relative;max-width:1560px;margin:0 auto}
+  -webkit-font-smoothing:antialiased;padding:14px 16px 96px;border-radius:0;position:relative;width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
 #rvx button{font:inherit;color:inherit;cursor:pointer}
 #rvx h1,#rvx h2,#rvx h3,#rvx p{margin:0}
 #rvx .shell{background:#FBFBF9;border:1px solid var(--line);border-radius:16px;padding:16px 20px 20px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
@@ -1036,6 +1036,15 @@ var ASK = {
     lastH = d.wide ? Math.max(760, Math.min(window.innerHeight - 40, 980)) : Math.max(600, d.ravenBuilderHeight);
     f.style.height = lastH + 'px';
   });
+
+  /* fill the browser width whatever Squarespace's content width is */
+  function bleed() {
+    var host = root.parentElement; if (!host) return;
+    var cw = document.documentElement.clientWidth, left = host.getBoundingClientRect().left;
+    root.style.width = cw + 'px'; root.style.maxWidth = 'none';
+    root.style.marginLeft = (-left) + 'px'; root.style.marginRight = '0';
+  }
+  bleed(); window.addEventListener('resize', bleed); window.addEventListener('load', bleed); setTimeout(bleed, 600); setTimeout(bleed, 2000);
 
   render();
 })();
