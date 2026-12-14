@@ -6,7 +6,7 @@
      graphic builder in demos/raven-housing-trust-builder.html), Horizon
      scan, Calendar, Press office, Incidents, Templates, People, Social
      value and Reports. All content is an illustrative example of a live
-     account in June 2027. Everything is scoped to #rvx.
+     account. Everything is scoped to #rvx.
      ═══════════════════════════════════════════════════════════════ -->
 <style>
 /* ── SQUARESPACE HEADER: hidden on this page only ── */
@@ -274,7 +274,7 @@
     <form id="rvAsk"><svg width="12" height="12" viewBox="0 0 16 16" fill="#fff"><path d="M8 0l1.8 5.2L15 7l-5.2 1.8L8 14l-1.8-5.2L1 7l5.2-1.8z"/></svg><input id="rvAskIn" aria-label="Ask the toolkit"><button class="go" type="submit" aria-label="Ask"><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M14.6 1.4L1.8 6.6l5 1.6 1.6 5z"/></svg></button></form>
   </div>
   <div class="toast" id="rvToast"><i>&#10003;</i><span></span></div>
-  <div class="foot"><span>Raven Housing Trust - Brand Toolkit, prepared by Teil</span><span>Example view of a live account in June 2027. Names, figures and items are illustrative.</span></div>
+  <div class="foot"><span>Raven Housing Trust - Brand Toolkit, prepared by Teil</span><span>Example view of a live account. Names, figures and items are illustrative.</span></div>
 </div>
 <script>
 /* ── PEOPLE used across the toolkit ─────────────────────────── */
@@ -705,7 +705,10 @@ var ASK = {
       '<div class="li"><span class="thumb" style="background:#00548B;color:#fff;font-size:10px;font-weight:700">OS</span><div><div class="t">Oliver Shaw, lead</div><div class="s">Call answered or returned within 15 minutes</div></div></div>' +
       '<div class="li"><span class="thumb" style="background:#008A88;color:#fff;font-size:10px;font-weight:700">AC</span><div><div class="t">Anca Cotfas, cover</div><div class="s">15 June to 21 June</div></div></div>' +
       '<div class="li"><span class="thumb">✓</span><div><div class="t">Protocol last tested</div><div class="s">Thursday 25 March, during mobilisation</div></div></div></div></div>';
-    return head('Good morning', 'Tuesday 15 June 2027 - three items are waiting on you', OVERVIEW.stats) + grid(left, right) + tri;
+    var now = new Date(), hr = now.getHours();
+    var hi = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
+    var day = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '');
+    return head(hi, day + ' - three items are waiting on you', OVERVIEW.stats) + grid(left, right) + tri;
   };
 
   R.linkedin = function () {
