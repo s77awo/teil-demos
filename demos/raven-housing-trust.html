@@ -280,7 +280,7 @@
     <form id="rvAsk"><svg width="12" height="12" viewBox="0 0 16 16" fill="#fff"><path d="M8 0l1.8 5.2L15 7l-5.2 1.8L8 14l-1.8-5.2L1 7l5.2-1.8z"/></svg><input id="rvAskIn" aria-label="Ask the toolkit"><button class="go" type="submit" aria-label="Ask"><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M14.6 1.4L1.8 6.6l5 1.6 1.6 5z"/></svg></button></form>
   </div>
   <div class="toast" id="rvToast"><i>&#10003;</i><span></span></div>
-  <div class="foot"><span>Raven Housing Trust - Brand Toolkit, prepared by Teil</span><span>Example view of a live account. Names, figures and items are illustrative.</span></div>
+  <div class="foot"><span>Raven Housing Trust - Brand Toolkit, prepared by Teil</span><span>Example view of a live account. Names, figures and items are illustrative, except the live horizon scan, which shows real headlines.</span></div>
 </div>
 <script>
 /* ── PEOPLE used across the toolkit ─────────────────────────── */
@@ -748,26 +748,74 @@ var ASK = {
     return out + grid(left, right);
   };
 
+  /* ── Horizon scan: live headlines, reviewed examples, risk register ── */
+  var NEWS_URL = window.RAVEN_NEWS_URL || 'https://raw.githubusercontent.com/s77awo/teil-demos/data/raven-news.json';
+  var LIVE = { data: null, err: false, busy: false };
+  var SCOPE = { Raven: 'p-teal', Local: 'p-navy', Political: 'p-mag', National: 'p-grey', Trade: 'p-amb' };
+  function liveOpen() { return S.tab === 'horizon' && (S.sub.horizon || 'live') === 'live'; }
+  function loadLive() {
+    if (LIVE.busy) return; LIVE.busy = true;
+    fetch(NEWS_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { LIVE.data = d; LIVE.err = false; }, function () { LIVE.err = true; })
+      .then(function () { LIVE.busy = false; if (liveOpen() && !root.contains(document.activeElement && document.activeElement.closest && document.activeElement.closest('input,textarea'))) render(); });
+  }
+  loadLive(); setInterval(loadLive, 5 * 60 * 1000);
+  setInterval(function () { if (liveOpen()) { var u = document.getElementById('rvUpd'); if (u && LIVE.data) u.textContent = updText(); } }, 30 * 1000);
+
+  function ago(iso) {
+    var m = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+    if (m < 1) return 'just now'; if (m < 60) return m + ' min ago';
+    var h = Math.round(m / 60); if (h < 24) return h + (h === 1 ? ' hour ago' : ' hours ago');
+    return new Date(iso).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long' }).replace(',', '');
+  }
+  function when(iso) {
+    var d = new Date(iso);
+    return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '') + ', ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  }
+  function updText() { return 'Updated ' + ago(LIVE.data.updated) + ' - checks every 5 minutes'; }
+
   R.horizon = function () {
-    var sub = S.sub.horizon || 'news';
-    var out = head('Horizon scan', 'Scanned daily. Every item carries advice: act, comment, prepare or monitor.', HORIZON.stats);
+    var sub = S.sub.horizon || 'live';
+    var tabs = [['live', 'Live scan', LIVE.data ? LIVE.data.count : null], ['news', 'Reviewed examples', HORIZON.rows.length], ['risk', 'Reputation risk register', HORIZON.risks.length]];
     if (sub === 'risk') {
-      return out + subrow('horizon', [['news', 'News scan', HORIZON.rows.length], ['risk', 'Reputation risk register', HORIZON.risks.length]]) +
+      return head('Horizon scan', 'Reputation risks, reviewed monthly and the same day a news item changes one.', HORIZON.stats) + subrow('horizon', tabs) +
         '<div class="card">' + table('rk', 'minmax(0,2fr) 96px 96px 120px', ['Risk', 'Likelihood', 'Impact', 'Prepared lines'], HORIZON.risks, function (x) {
           var lv = { High: 'p-red', Medium: 'p-amb', Low: 'p-grey' };
           return [tt(x[0], 'Owner: Head of Marketing and Communications'), pill(lv[x[1]], x[1]), pill(lv[x[2]], x[2]), pill(x[4], x[3])];
         }) + note('Reviewed monthly with the Head of Marketing and Communications, and the same day when a horizon item changes a risk.') + '</div>';
     }
-    var f = S.f.horizon || 'All';
-    var rows = HORIZON.rows.filter(function (h) { return f === 'All' || h.scope === f; }), r = selRow('hz', rows);
-    var left = '<div class="card">' + table('hz', HORIZON.cols, HORIZON.head, rows, function (x) {
-      return ['<span class="ref">' + x.ref + '</span>', tt(x.t, x.s), '<span class="m">' + esc(x.area) + '</span>', pill(HORIZON.rec[x.rec], x.rec), '<span class="m">' + esc(x.time) + '</span>'];
-    }) + '<div class="sumbar"><div class="sumhd"><b>Today\'s scan</b><span>64 sources: national, regional and local news, trade press, councils, Parliament, the Regulator and social media</span></div>' +
-      stack([['Act', 1, '#D60057'], ['Comment', 2, '#00548B'], ['Prepare', 2, '#B26A00'], ['Monitor', 1, '#BDBDB6']]) + '</div></div>';
-    var right = !r ? '<p>No items.</p>' : dtop(r.ref, pill(HORIZON.rec[r.rec], r.rec)) + '<h2>' + esc(r.t) + '</h2><div class="meta">' + esc(r.s) + ' - ' + esc(r.time) + '</div>' +
-      boxes([['⌖', 'Area', r.area], ['➜', 'Advice', r.rec], ['◎', 'Raven outcome', r.outcome]]) + cap('Why it matters to Raven') + para(r.why) + cap('What we recommend') + para(r.action) +
-      actions([['Monitor only', 'monitor'], ['Add to plan', 'plan', 'dark']]);
-    return out + subrow('horizon', [['news', 'News scan', HORIZON.rows.length], ['risk', 'Reputation risk register', HORIZON.risks.length]], chips('horizon', ['All', 'Local', 'National', 'Trade', 'Political'])) + grid(left, right);
+    if (sub === 'news') {
+      var f = S.f.horizon || 'All';
+      var rows = HORIZON.rows.filter(function (h) { return f === 'All' || h.scope === f; }), r = selRow('hz', rows);
+      var left = '<div class="card">' + table('hz', HORIZON.cols, HORIZON.head, rows, function (x) {
+        return ['<span class="ref">' + x.ref + '</span>', tt(x.t, x.s), '<span class="m">' + esc(x.area) + '</span>', pill(HORIZON.rec[x.rec], x.rec), '<span class="m">' + esc(x.time) + '</span>'];
+      }) + note('Examples of how Teil reviews items: each one gets advice (act, comment, prepare or monitor) and a link to one of Raven\'s outcomes.') + '</div>';
+      var right = !r ? '<p>No items.</p>' : dtop(r.ref, pill(HORIZON.rec[r.rec], r.rec)) + '<h2>' + esc(r.t) + '</h2><div class="meta">' + esc(r.s) + ' - ' + esc(r.time) + '</div>' +
+        boxes([['⌖', 'Area', r.area], ['➜', 'Advice', r.rec], ['◎', 'Raven outcome', r.outcome]]) + cap('Why it matters to Raven') + para(r.why) + cap('What we recommend') + para(r.action) +
+        actions([['Monitor only', 'monitor'], ['Add to plan', 'plan', 'dark']]);
+      return head('Horizon scan', 'Reviewed examples showing the advice Teil adds to each item.', HORIZON.stats) +
+        subrow('horizon', tabs, chips('horizon', ['All', 'Local', 'National', 'Trade', 'Political'])) + grid(left, right);
+    }
+    /* live */
+    var d = LIVE.data, items = d ? d.items : [];
+    var lf = S.f.live || 'All';
+    var list = items.filter(function (x) { return lf === 'All' || x.scope === lf; });
+    var n = function (s) { return items.filter(function (x) { return x.scope === s; }).length; };
+    var st = [['Headlines, last 7 days', d ? String(d.count) : '-', ''], ['Mentions of Raven', d ? String(n('Raven')) : '-', ''], ['Local stories', d ? String(n('Local')) : '-', ''], ['Last checked', d ? ago(d.updated) : '-', '']];
+    var hd = '<div class="head"><div><h1>Horizon scan<span class="eg" style="color:#00736F;background:#E4F3F2">Live</span></h1><div class="sub">Real headlines, checked every 5 minutes: Raven, local news across Raven\'s areas, the housing trade press and GOV.UK.</div></div>' + stats(st) + '</div>';
+    var right = '<span class="m" id="rvUpd" style="color:#7A7E86;font-size:11.5px;margin-right:6px">' + (d ? esc(updText()) : '') + '</span>' + chips('live', ['All', 'Raven', 'Local', 'Political', 'National', 'Trade']);
+    if (!d) {
+      return hd + subrow('horizon', tabs, right) + '<div class="card"><p class="body" style="padding:10px 4px">' + (LIVE.err ? 'The live scan could not be reached just now. It will try again in 5 minutes.' : 'Loading the latest headlines...') + '</p></div>';
+    }
+    var r2 = selRow('lv', list);
+    var leftL = '<div class="card">' + table('lv', 'minmax(0,2fr) 120px 90px 96px 84px', ['Headline and source', 'Area', 'Type', 'Status', 'Published'], list, function (x) {
+      return [tt(x.t, x.src), '<span class="m">' + esc(x.area) + '</span>', pill(SCOPE[x.scope] || 'p-grey', x.scope), pill('p-amb', 'New'), '<span class="m">' + esc(ago(x.d)) + '</span>'];
+    }) + note('Headlines arrive here unreviewed. On a live account Teil reviews them every working day and adds advice, and flags anything urgent to Raven straight away.') + '</div>';
+    var rightL = !r2 ? '<p class="body">No headlines in this filter yet.</p>' : dtop(r2.scope, pill('p-amb', 'New')) + '<h2>' + esc(r2.t) + '</h2><div class="meta">' + esc(r2.src) + ' - ' + esc(ago(r2.d)) + '</div>' +
+      boxes([['◉', 'Source', r2.src], ['◷', 'Published', when(r2.d)], ['⌖', 'Area', r2.area]]) +
+      (r2.sum ? cap('Summary') + para(r2.sum) : '') + cap('Teil review') + para('Not yet reviewed. Teil will add advice (act, comment, prepare or monitor), link it to one of Raven\'s outcomes and draft any lines needed.') +
+      '<div class="actions"><button type="button" class="btn" data-act="advice">Ask Teil for advice</button>' + (r2.url ? '<a class="btn dark" style="text-decoration:none" href="' + esc(r2.url) + '" target="_blank" rel="noopener">Open article</a>' : '') + '</div>';
+    return hd + subrow('horizon', tabs, right) + grid(leftL, rightL);
   };
 
   R.calendar = function () {
@@ -921,7 +969,7 @@ var ASK = {
     newenq: 'In the live toolkit this opens a new enquiry form.', newinc: 'In the live toolkit this opens the incident log and calls the on-call lead.',
     test: 'Protocol test booked with the Head of Marketing and Communications.', call: 'In the live toolkit this dials the Teil on-call line.',
     review: 'Example: reviews and reports download as Raven-branded PDFs.', report: 'Example: reports download as Raven-branded PDFs.',
-    coverage: 'Example: coverage opens with the published article.', log: 'Contact logged.', evidence: 'Evidence added.'
+    coverage: 'Example: coverage opens with the published article.', advice: 'Sent to Teil. Advice will be added to this item.', log: 'Contact logged.', evidence: 'Evidence added.'
   };
 
   root.addEventListener('click', function (e) {
@@ -935,7 +983,7 @@ var ASK = {
       if (window.innerWidth < 1180) { var d = view.querySelector('.detail'); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
       return;
     }
-    if (el.hasAttribute('data-filter')) { var f = el.getAttribute('data-filter').split(':'); S.f[f[0]] = f.slice(1).join(':'); S.sel[{ horizon: 'hz', calendar: 'cal' }[f[0]]] = 0; render(); return; }
+    if (el.hasAttribute('data-filter')) { var f = el.getAttribute('data-filter').split(':'); S.f[f[0]] = f.slice(1).join(':'); S.sel[{ horizon: 'hz', calendar: 'cal', live: 'lv' }[f[0]]] = 0; render(); return; }
     if (el.hasAttribute('data-tpl')) { S.tpl = el.getAttribute('data-tpl'); render(); return; }
     var a = el.getAttribute('data-act');
     if (a === 'close') { var row = view.querySelector('.row.sel'); if (row) row.classList.remove('sel'); return; }

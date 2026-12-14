@@ -1,0 +1,36 @@
+name: Raven horizon scan
+
+# Every 5 minutes (GitHub may run it later at busy times), and on demand.
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: raven-news
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch headlines
+        run: python3 scripts/raven_news.py "$RUNNER_TEMP/raven-news.json"
+      - name: Publish to the data branch
+        run: |
+          git config user.name "Teil horizon scan"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan scan
+          git rm -rq --cached . && git clean -fdxq
+          cp "$RUNNER_TEMP/raven-news.json" raven-news.json
+          git add raven-news.json
+          git commit -qm "Horizon scan $(date -u +%Y-%m-%dT%H:%MZ)"
+          # one commit, replaced each run, so the branch never grows
+          git push -qf origin scan:data
