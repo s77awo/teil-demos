@@ -1,0 +1,986 @@
+<!-- ═══════════════════════════════════════════════════════════════
+     TEIL - BRAND TOOLKIT, RAVEN HOUSING TRUST
+     Loaded by loader.js on teil.uk/brand-toolkit-raven-housing-trust.
+     Tender demo for PR Media Relations and Crisis Management Support
+     Services (Raven HT 0065). Ten sections: Overview, LinkedIn (with the
+     graphic builder in demos/raven-housing-trust-builder.html), Horizon
+     scan, Calendar, Press office, Incidents, Templates, People, Social
+     value and Reports. All content is an illustrative example of a live
+     account in June 2027. Everything is scoped to #rvx.
+     ═══════════════════════════════════════════════════════════════ -->
+<style>
+/* ── SQUARESPACE HEADER: hidden on this page only ── */
+.header-nav,.header-actions,.header-burger,.header-menu{display:none!important}
+#rvx,#rvx *{box-sizing:border-box}
+#rvx{--bg:#F3F3F0;--card:#FFFFFF;--line:#ECECE8;--line2:#E2E2DD;--ink:#16181D;--ink2:#3F434A;--mute:#7A7E86;--mute2:#A3A7AE;
+  --teal:#008A88;--teal2:#00736F;--tealbg:#E4F3F2;--tealbg2:#F1F9F8;--navy:#00548B;--navybg:#E6EEF5;--mag:#D60057;--magbg:#FCE7EF;
+  --amb:#B26A00;--ambbg:#FFF2DC;--red:#C2261C;--redbg:#FDE8E6;--grn:#1E7A46;--grnbg:#E5F4EA;
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg);font-size:13px;line-height:1.45;
+  -webkit-font-smoothing:antialiased;padding:18px 18px 96px;border-radius:18px;position:relative;max-width:1560px;margin:0 auto}
+#rvx button{font:inherit;color:inherit;cursor:pointer}
+#rvx h1,#rvx h2,#rvx h3,#rvx p{margin:0}
+#rvx .shell{background:#FBFBF9;border:1px solid var(--line);border-radius:16px;padding:16px 20px 20px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+
+/* top bar */
+#rvx .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#rvx .brand{display:flex;align-items:center;gap:10px;min-width:0;margin-right:6px}
+#rvx .brand img{height:30px;width:auto;display:block}
+#rvx .brand span{font-size:11px;font-weight:600;color:var(--mute);border-left:1px solid var(--line2);padding-left:10px;white-space:nowrap;letter-spacing:.01em}
+#rvx .nav{display:flex;gap:2px;background:#F0F0EC;border:1px solid var(--line);border-radius:999px;padding:3px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0;max-width:max-content}
+#rvx .nav::-webkit-scrollbar{display:none}
+#rvx .nav button{border:0;background:transparent;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:500;color:var(--ink2);display:flex;align-items:center;gap:6px;white-space:nowrap}
+#rvx .nav button svg{width:13px;height:13px;flex:none;opacity:.75}
+#rvx .nav button:hover{background:#E7E7E2}
+#rvx .nav button.on{background:var(--ink);color:#fff}
+#rvx .nav button.on svg{opacity:1}
+#rvx .nav .dot{min-width:16px;height:16px;border-radius:99px;background:var(--mag);color:#fff;font-size:10px;font-weight:700;display:inline-grid;place-items:center;padding:0 4px}
+#rvx .tools{display:flex;align-items:center;gap:8px;margin-left:auto}
+#rvx .search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 8px 6px 12px;color:var(--mute);font-size:12px;width:250px}
+#rvx .search input{border:0;outline:0;background:transparent;font:inherit;color:var(--ink);flex:1;min-width:0}
+#rvx .search kbd{font:500 10px Inter,sans-serif;border:1px solid var(--line2);border-radius:6px;padding:1px 6px;color:var(--mute2)}
+#rvx .iconbtn{width:32px;height:32px;border-radius:99px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;position:relative}
+#rvx .iconbtn i{position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:9px;background:var(--mag);border:1.5px solid #fff}
+#rvx .avatar{width:32px;height:32px;border-radius:99px;background:var(--navy);color:#fff;font-weight:700;font-size:11px;display:grid;place-items:center}
+
+/* page head */
+#rvx .head{display:flex;align-items:flex-end;gap:18px;margin:22px 0 14px;flex-wrap:wrap}
+#rvx .head h1{font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+#rvx .head .sub{color:var(--mute);font-size:12px;margin-top:5px}
+#rvx .eg{display:inline-block;margin-left:8px;font-size:10px;font-weight:600;color:var(--amb);background:var(--ambbg);border-radius:99px;padding:2px 8px;vertical-align:middle;letter-spacing:.02em}
+#rvx .stats{display:flex;gap:0;margin-left:auto;flex-wrap:wrap}
+#rvx .stat{padding:0 18px;border-left:1px solid var(--line2);min-width:118px}
+#rvx .stat:first-child{border-left:0}
+#rvx .stat .l{font-size:11px;color:var(--mute)}
+#rvx .stat .v{font-size:19px;font-weight:600;letter-spacing:-.01em;margin-top:2px;display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+#rvx .stat .v small{font-size:10.5px;font-weight:600;color:var(--teal)}
+#rvx .stat .v small.warn{color:var(--mag)}
+
+/* sub tabs row */
+#rvx .subrow{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);margin-bottom:14px;flex-wrap:wrap}
+#rvx .subtabs{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none}
+#rvx .subtabs button{border:0;background:none;padding:9px 0 10px;font-size:12.5px;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;display:flex;gap:6px;align-items:center}
+#rvx .subtabs button.on{color:var(--ink);font-weight:600;border-color:var(--ink)}
+#rvx .subtabs .n{background:var(--ink);color:#fff;border-radius:99px;font-size:10px;padding:0 6px;font-weight:600}
+#rvx .subtabs button:not(.on) .n{background:#E4E4DF;color:var(--ink2)}
+#rvx .filters{margin-left:auto;display:flex;gap:6px;align-items:center;padding:6px 0;flex-wrap:wrap}
+#rvx .chip{border:1px solid var(--line2);background:#fff;border-radius:99px;padding:5px 11px;font-size:11.5px;color:var(--ink2)}
+#rvx .chip b{font-weight:600;color:var(--ink)}
+#rvx .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+#rvx .btn{border:1px solid var(--line2);background:#fff;border-radius:99px;padding:7px 14px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+#rvx .btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+#rvx .btn.teal{background:var(--teal);border-color:var(--teal);color:#fff}
+#rvx .btn:hover{filter:brightness(.97)}
+
+/* body grid */
+#rvx .grid{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(330px,1fr);gap:14px;align-items:start}
+#rvx .grid.one{grid-template-columns:1fr}
+#rvx .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+#rvx .card+.card{margin-top:14px}
+#rvx .cardh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+#rvx .cardh h3{font-size:12px;font-weight:600}
+#rvx .cardh span{font-size:11px;color:var(--mute)}
+#rvx .cap{font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:14px 0 8px}
+
+/* table as rows */
+#rvx .tbl{width:100%}
+#rvx .thead,#rvx .row{display:grid;align-items:center;gap:12px;padding:0 12px}
+#rvx .thead{font-size:11px;color:var(--mute);padding-bottom:8px}
+#rvx .row{background:#F7F7F4;border:1px solid transparent;border-radius:12px;padding-top:9px;padding-bottom:9px;margin-bottom:6px;cursor:pointer;transition:background .12s}
+#rvx .row:hover{background:#F0F0EC}
+#rvx .row.sel{background:var(--tealbg);border-color:#BFE3E0;box-shadow:0 1px 0 rgba(0,138,136,.06)}
+#rvx .row .t{font-weight:600;font-size:12.5px;line-height:1.3}
+#rvx .row .s{font-size:11px;color:var(--mute);margin-top:1px}
+#rvx .row .m{font-size:12px;color:var(--ink2)}
+#rvx .row .num{font-weight:600;text-align:right;white-space:nowrap}
+#rvx .ref{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:var(--navy);background:var(--navybg);border-radius:7px;padding:3px 7px;white-space:nowrap}
+#rvx .ref:before{content:"";width:6px;height:6px;border-radius:2px;background:currentColor}
+#rvx .thumb{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:none;font-size:13px}
+#rvx .tt{display:flex;gap:10px;align-items:center;min-width:0}
+#rvx .tt>div{min-width:0}
+
+/* status pills */
+#rvx .pill{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;border-radius:99px;padding:3px 8px;white-space:nowrap}
+#rvx .pill:before{content:"";width:5px;height:5px;border-radius:9px;background:currentColor}
+#rvx .p-amb{color:var(--amb);background:var(--ambbg)}
+#rvx .p-red{color:var(--red);background:var(--redbg)}
+#rvx .p-grn{color:var(--grn);background:var(--grnbg)}
+#rvx .p-teal{color:var(--teal2);background:var(--tealbg)}
+#rvx .p-navy{color:var(--navy);background:var(--navybg)}
+#rvx .p-mag{color:var(--mag);background:var(--magbg)}
+#rvx .p-grey{color:#61656C;background:#EEEEEA}
+#rvx .delta{font-size:11.5px;font-weight:600;white-space:nowrap}
+#rvx .delta.up{color:var(--teal)} #rvx .delta.dn{color:var(--mag)} #rvx .delta.z{color:var(--mute)}
+
+/* detail panel */
+#rvx .detail{position:sticky;top:12px}
+#rvx .dtop{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+#rvx .dtop .x{margin-left:auto;width:24px;height:24px;border-radius:99px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-size:13px;color:var(--mute)}
+#rvx .detail h2{font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+#rvx .detail .meta{font-size:11.5px;color:var(--mute);margin-top:3px}
+#rvx .boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+#rvx .box{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;gap:8px;align-items:center;min-width:0}
+#rvx .box .ic{width:24px;height:24px;border-radius:7px;background:#F2F2EE;display:grid;place-items:center;flex:none;font-size:11px}
+#rvx .box .l{font-size:10px;color:var(--mute)}
+#rvx .box .v{font-size:12.5px;font-weight:600;line-height:1.3}
+#rvx .detail p.body{font-size:12.5px;color:var(--ink2);line-height:1.55}
+#rvx .kv{display:flex;justify-content:space-between;gap:12px;font-size:12px;padding:5px 0;color:var(--ink2)}
+#rvx .kv b{font-weight:600;color:var(--ink);text-align:right}
+#rvx .kv.total{border-top:1px solid var(--line);margin-top:4px;padding-top:9px;font-weight:600;color:var(--ink)}
+#rvx .chain .who{display:flex;gap:10px;align-items:center;padding:6px 0}
+#rvx .chain .av{width:28px;height:28px;border-radius:99px;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff;flex:none}
+#rvx .chain .nm{font-size:12px;font-weight:600}
+#rvx .chain .rl{font-size:10.5px;color:var(--mute)}
+#rvx .chain .st{margin-left:auto;text-align:right}
+#rvx .chain .st small{display:block;font-size:10.5px;color:var(--mute);margin-top:2px}
+#rvx .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap}
+#rvx .quote{background:#F7F7F4;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.55;color:var(--ink2);white-space:pre-wrap}
+#rvx ul.ticks{list-style:none;padding:0;margin:0}
+#rvx ul.ticks li{position:relative;padding:4px 0 4px 18px;font-size:12px;color:var(--ink2)}
+#rvx ul.ticks li:before{content:"";position:absolute;left:2px;top:10px;width:7px;height:7px;border-radius:9px;background:var(--teal)}
+#rvx .timeline{border-left:2px solid var(--line2);margin-left:6px;padding-left:14px}
+#rvx .timeline div{position:relative;padding:4px 0 8px;font-size:12px;color:var(--ink2)}
+#rvx .timeline div:before{content:"";position:absolute;left:-19px;top:9px;width:8px;height:8px;border-radius:9px;background:#fff;border:2px solid var(--teal)}
+#rvx .timeline b{display:inline-block;min-width:54px;color:var(--ink);font-weight:600}
+
+/* summary bar */
+#rvx .sumbar{margin-top:14px}
+#rvx .sumhd{display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:8px;gap:10px;flex-wrap:wrap}
+#rvx .sumhd b{font-weight:600}
+#rvx .sumhd span{color:var(--mute)}
+#rvx .stack{display:flex;gap:3px;height:7px}
+#rvx .stack i{border-radius:9px;display:block}
+#rvx .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:9px;font-size:11px;color:var(--mute)}
+#rvx .legend span{display:flex;align-items:center;gap:6px}
+#rvx .legend i{width:7px;height:7px;border-radius:9px;display:block}
+#rvx .legend b{color:var(--ink);font-weight:600}
+#rvx .note{display:flex;gap:8px;align-items:flex-start;margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:11.5px;color:var(--ink2);background:#fff}
+#rvx .note svg{flex:none;margin-top:2px;color:var(--teal)}
+
+/* mini cards and misc */
+#rvx .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+#rvx .mini .li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line)}
+#rvx .mini .li:first-of-type{border-top:0}
+#rvx .mini .li .t{font-size:12px;font-weight:600;line-height:1.3}
+#rvx .mini .li .s{font-size:11px;color:var(--mute)}
+#rvx .bar{height:6px;border-radius:9px;background:#EDEDE8;overflow:hidden}
+#rvx .bar i{display:block;height:100%;border-radius:9px;background:var(--teal)}
+#rvx .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+#rvx .kpi{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+#rvx .kpi .l{font-size:11px;color:var(--mute)}
+#rvx .kpi .v{font-size:20px;font-weight:600;margin:3px 0 8px;letter-spacing:-.01em}
+#rvx .kpi .v small{font-size:12px;color:var(--mute);font-weight:500}
+#rvx .kpi .s{font-size:11px;color:var(--mute);margin-top:6px}
+#rvx .months{display:flex;gap:4px;flex-wrap:wrap}
+#rvx .chart{display:flex;align-items:flex-end;gap:10px;height:130px;padding-top:8px}
+#rvx .chart .c{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+#rvx .chart .c i{width:100%;max-width:42px;border-radius:7px 7px 3px 3px;background:var(--teal);display:block}
+#rvx .chart .c i.plan{background:repeating-linear-gradient(135deg,#E3E3DE 0 4px,#F1F1ED 4px 8px)}
+#rvx .chart .c span{font-size:10.5px;color:var(--mute)}
+#rvx .chart .c b{font-size:11px}
+#rvx .bars2{display:flex;gap:4px;align-items:flex-end;width:100%;max-width:60px;height:100%}
+#rvx .bars2 i{flex:1}
+
+/* forms in template generator */
+#rvx .form{display:grid;gap:8px;margin:10px 0}
+#rvx .form label{font-size:10.5px;font-weight:600;color:var(--mute);letter-spacing:.03em;text-transform:uppercase;display:block;margin-bottom:3px}
+#rvx .form input,#rvx .form select,#rvx .form textarea{width:100%;border:1px solid var(--line2);border-radius:9px;padding:7px 10px;font:inherit;font-size:12.5px;background:#FBFBF9;color:var(--ink)}
+#rvx .form input:focus,#rvx .form textarea:focus,#rvx .form select:focus{outline:2px solid var(--tealbg);border-color:var(--teal)}
+#rvx .letter{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+#rvx .letter .lh{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:3px solid var(--teal)}
+#rvx .letter .lh img{height:24px}
+#rvx .letter .lh span{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+#rvx .letter .lb{padding:12px 14px;font-size:12px;line-height:1.6;white-space:pre-wrap;color:var(--ink2);max-height:340px;overflow:auto}
+#rvx .letter .lf{padding:8px 14px;font-size:10px;color:var(--mute);border-top:1px solid var(--line);background:#FAFAF8}
+#rvx .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+#rvx .tcard{border:1px solid var(--line);border-radius:12px;padding:12px;background:#F9F9F6;cursor:pointer;text-align:left;display:block;width:100%}
+#rvx .tcard:hover{background:#F2F2EE}
+#rvx .tcard.sel{background:var(--tealbg);border-color:#BFE3E0}
+#rvx .tcard .t{font-size:12.5px;font-weight:600;margin:8px 0 3px}
+#rvx .tcard .s{font-size:11px;color:var(--mute)}
+
+/* LinkedIn preview */
+#rvx .lnk{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+#rvx .lnk .lt{display:flex;gap:8px;align-items:center;padding:10px 12px}
+#rvx .lnk .lt .lg{width:34px;height:34px;border-radius:6px;border:1px solid var(--line);display:grid;place-items:center;background:#fff;overflow:hidden}
+#rvx .lnk .lt .lg img{width:30px}
+#rvx .lnk .lt b{font-size:12px;display:block}
+#rvx .lnk .lt small{font-size:10.5px;color:var(--mute)}
+#rvx .lnk .lx{padding:0 12px 10px;font-size:12px;white-space:pre-wrap;line-height:1.5;color:var(--ink2)}
+#rvx .lnk .li{aspect-ratio:1.91/1;display:grid;place-items:center;color:#fff;font-weight:700;font-size:17px;padding:20px;text-align:center;line-height:1.25}
+#rvx .lnk .lr{display:flex;justify-content:space-around;padding:8px;border-top:1px solid var(--line);font-size:11px;color:var(--mute)}
+#rvx .frame{width:100%;border:0;display:block;border-radius:12px;background:#fff;min-height:720px}
+
+/* ask bar, toast, answer */
+#rvx .ask{position:sticky;bottom:14px;margin:18px auto 0;width:min(560px,100%);display:flex;align-items:center;gap:6px;background:var(--ink);border-radius:99px;padding:5px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:5}
+#rvx .ask .ib{width:30px;height:30px;border-radius:99px;background:#2A2D33;display:grid;place-items:center;border:0;color:#fff;flex:none}
+#rvx .ask form{flex:1;display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,var(--teal),#00A19E);border-radius:99px;padding:4px 4px 4px 14px;min-width:0}
+#rvx .ask input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#fff;font:inherit;font-size:12px}
+#rvx .ask input::placeholder{color:rgba(255,255,255,.88)}
+#rvx .ask .go{width:28px;height:28px;border-radius:99px;background:#fff;border:0;display:grid;place-items:center;color:var(--ink);flex:none}
+#rvx .answer{position:sticky;bottom:72px;margin:0 auto;width:min(560px,100%);background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.12);font-size:12.5px;color:var(--ink2);z-index:5}
+#rvx .answer b{color:var(--ink)}
+#rvx .answer .x{float:right;border:0;background:none;color:var(--mute);font-size:15px;line-height:1}
+#rvx .toast{position:fixed;left:50%;top:22px;transform:translate(-50%,-8px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;border-radius:99px;padding:8px 14px 8px 10px;font-size:12px;font-weight:600;display:flex;gap:8px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.2);transition:.2s;z-index:100}
+#rvx .toast.on{opacity:1;transform:translate(-50%,0)}
+#rvx .toast i{width:16px;height:16px;border-radius:99px;background:var(--teal);display:grid;place-items:center;font-style:normal;font-size:10px}
+#rvx .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--mute);margin-top:16px;padding:0 4px}
+#rvx [hidden]{display:none!important}
+
+@media (max-width:1600px){#rvx .search{display:none}}
+@media (max-width:1500px){#rvx .brand span{display:none}}
+@media (max-width:1180px){
+  #rvx .grid{grid-template-columns:1fr}
+  #rvx .detail{position:static}
+  #rvx .search{display:none}
+  #rvx .tri{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  #rvx{padding:8px 8px 90px;border-radius:0}
+  #rvx .shell{padding:12px}
+  #rvx .brand span{display:none}
+  #rvx .nav{order:3;flex-basis:100%;max-width:100%}
+  #rvx .head h1{font-size:23px}
+  #rvx .stats{margin-left:0;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #rvx .stat{border:0;padding:0}
+  #rvx .thead{display:none}
+  #rvx .row{grid-template-columns:1fr auto!important}
+  #rvx .row>.hm{display:none}
+  #rvx .row>div:has(>.ref){display:none}
+  #rvx .row>div:first-child:not(:has(.tt)):not(:has(.ref)){grid-column:1/-1}
+  #rvx .boxes{grid-template-columns:1fr 1fr}
+  #rvx .filters{margin-left:0}
+}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<div id="rvx">
+  <div class="shell">
+    <div class="top">
+      <div class="brand"><img src="data:image/png;base64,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" alt="Raven Housing Trust"><span>Brand Toolkit by Teil</span></div>
+      <nav class="nav" id="rvNav" aria-label="Toolkit sections"></nav>
+      <div class="tools">
+        <label class="search"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="7" r="5"/><path d="M11 11l3 3"/></svg><input id="rvSearch" placeholder="Search or ask the toolkit"><kbd>/</kbd></label>
+        <button class="iconbtn" type="button" aria-label="Notifications"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5a4 4 0 0 0-4 4v2.6L2.8 10.6a.6.6 0 0 0 .5.9h9.4a.6.6 0 0 0 .5-.9L12 8.1V5.5a4 4 0 0 0-4-4zM6.3 12.6a1.8 1.8 0 0 0 3.4 0z"/></svg><i></i></button>
+        <div class="avatar" title="Head of Marketing and Communications">HM</div>
+      </div>
+    </div>
+    <div id="rvView"></div>
+  </div>
+  <div class="answer" id="rvAnswer" hidden></div>
+  <div class="ask">
+    <button class="ib" type="button" aria-label="Attach"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10.5 4.5l-5 5a1.4 1.4 0 0 0 2 2l5.5-5.5a2.8 2.8 0 0 0-4-4L3.5 7.5a4.2 4.2 0 0 0 6 6l4-4"/></svg></button>
+    <button class="ib" type="button" aria-label="Voice"><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><rect x="5.5" y="1" width="5" height="9" rx="2.5"/><path d="M3 8a5 5 0 0 0 10 0M8 13v2" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button>
+    <form id="rvAsk"><svg width="12" height="12" viewBox="0 0 16 16" fill="#fff"><path d="M8 0l1.8 5.2L15 7l-5.2 1.8L8 14l-1.8-5.2L1 7l5.2-1.8z"/></svg><input id="rvAskIn" aria-label="Ask the toolkit"><button class="go" type="submit" aria-label="Ask"><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M14.6 1.4L1.8 6.6l5 1.6 1.6 5z"/></svg></button></form>
+  </div>
+  <div class="toast" id="rvToast"><i>&#10003;</i><span></span></div>
+  <div class="foot"><span>Raven Housing Trust - Brand Toolkit, prepared by Teil</span><span>Example view of a live account in June 2027. Names, figures and items are illustrative.</span></div>
+</div>
+<script>
+/* ── PEOPLE used across the toolkit ─────────────────────────── */
+var P = {
+  OS:{n:'Oliver Shaw',r:'Teil, account lead',c:'#00548B'},
+  AC:{n:'Anca Cotfas',r:'Teil, client services',c:'#008A88'},
+  EC:{n:'Emily Callan',r:'Teil, digital services',c:'#6B4FA0'},
+  SD:{n:'Suzanne Drake',r:'Teil, administration',c:'#B26A00'},
+  HM:{n:'Head of Marketing and Communications',r:'Raven, final approval',c:'#3F434A'},
+  CC:{n:'Customer Communications Manager',r:'Raven, customer channels',c:'#7A7E86'},
+  IC:{n:'Internal Communications Manager',r:'Raven, colleague news',c:'#7A7E86'},
+  EX:{n:'Chief Executive',r:'Raven, spokesperson',c:'#7A7E86'}
+};
+
+/* ── OVERVIEW ───────────────────────────────────────────────── */
+var OVERVIEW = {
+  stats:[['Media enquiries this month','9','all on time'],['Time to first advice','38 min','target 60'],['Priority media coverage','6','+2'],['Waiting on you','3','',1]],
+  rows:[
+    {ref:'ENQ-041',t:'Statement: damp and mould, Merstham',s:'Press office - Surrey Live deadline 4pm today',type:'Media statement',due:'Today, 4pm',st:['p-amb','Your approval'],ic:'💬',
+     body:'Surrey Live has asked about a damp and mould complaint from a customer in Merstham. We have checked the facts with the repairs team: the inspection took place within 24 hours and works start on Thursday. Our recommended statement is below.',
+     quote:'"We are sorry Ms [surname] has had to live with damp in her home. Our surveyor visited the day after she contacted us and found the cause, a failed extractor fan and a leaking gutter. Works start this Thursday and we will check back with her once they are complete. Anyone worried about damp or mould in their home can call us on 0300 123 3399."',
+     chain:[['OS','Drafted','p-grn','Today 10:42'],['HM','Your approval','p-amb','Due 2pm'],['','Surrey Live','p-grey','Next']]},
+    {ref:'LI-118',t:'LinkedIn: Welcome to Raven, Worthing',s:'Corporate LinkedIn - Thursday 17 June, 8:30am',type:'LinkedIn post',due:'Wed 16 June',st:['p-amb','Your approval'],ic:'in',
+     body:'Third post in the "first year with Raven" series introducing new customers and partners in areas that joined from Orbit. The graphic was built in the toolkit using the teal colourway.',
+     quote:'Welcome to Raven, Worthing.\n\nThis month our neighbourhood team met customers in Worthing who joined us in October. Your local team is here to help, and you can reach us on 0300 123 3399.\n\n#RavenHousingTrust #SocialHousing #Sussex',
+     chain:[['EC','Drafted','p-grn','Mon 14 June'],['OS','Reviewed','p-grn','Mon 14 June'],['HM','Your approval','p-amb','Due Wed 16 June']]},
+    {ref:'OP-007',t:'Opinion piece: open by default',s:'Thought leadership - pitched to Inside Housing',type:'Opinion article',due:'Fri 18 June',st:['p-amb','Your approval'],ic:'✍',
+     body:'An 800-word piece in the Chief Executive\'s voice on STAIRs, transparency and trust, for Inside Housing\'s comment pages. The editor has confirmed interest for publication in July.',
+     quote:'Opening line: "Since April, every social housing customer in England has had a new right to ask how their landlord is run. At Raven we want to answer before we are asked."',
+     chain:[['OS','Drafted','p-grn','Fri 11 June'],['EX','Reviewed','p-grn','Mon 14 June'],['HM','Your approval','p-amb','Due Fri 18 June']]},
+    {ref:'HS-022',t:'Horizon: storm warning this weekend',s:'Horizon scan - Act',type:'Recommendation',due:'Thu 17 June',st:['p-teal','For noting'],ic:'⛈',
+     body:'The Met Office has a yellow wind and rain warning for Surrey and Sussex from Saturday. We have refreshed the flood holding statement and checked the out-of-hours contact sheet. No action needed unless you want a proactive customer post on reporting storm damage.',
+     quote:'Suggested customer post (for the Customer Communications Manager): "Storm warning this weekend. If your home is damaged, call our emergency repairs line on 0300 123 3399, day or night."',
+     chain:[['AC','Flagged','p-grn','Today 07:55'],['OS','Recommended','p-grn','Today 08:20'],['HM','For noting','p-teal','No deadline']]}
+  ],
+  cols:'86px minmax(0,1.6fr) minmax(0,.9fr) 110px 120px',
+  head:['Ref','Item','Type','Due','Status']
+};
+
+/* ── LINKEDIN ───────────────────────────────────────────────── */
+var LINKEDIN = {
+  stats:[['Followers','8,420','+126'],['Impressions this month','41.2K','+18%'],['Engagement rate','5.4%','+0.6 pts'],['Posts this month','9/12','']],
+  rows:[
+    {ref:'LI-118',t:'Welcome to Raven, Worthing',s:'Knowing our customers',date:'Thu 17 June',st:['p-amb','Raven review'],img:'#008A88',head:'Welcome to Raven, Worthing',
+     copy:'Welcome to Raven, Worthing.\n\nThis month our neighbourhood team met customers in Worthing who joined us in October. Your local team is here to help, and you can reach us on 0300 123 3399.\n\n#RavenHousingTrust #SocialHousing #Sussex'},
+    {ref:'LI-119',t:'720 homes with solar panels',s:'Good quality homes',date:'Tue 22 June',st:['p-grey','Draft'],img:'#00548B',head:'720 homes, warmer for less',
+     copy:'720 homes, warmer for less.\n\nSolar panels are now fitted to over 720 Raven homes, and a further 300 homes will be retrofitted by 2028. We asked three customers what difference it has made.\n\n➡️ Read their stories: [link]\n\n#RavenHousingTrust #NetZero #Retrofit'},
+    {ref:'LI-117',t:'Raven in Bloom 2027 is open',s:'Knowing our customers',date:'Mon 14 June',st:['p-grn','Published'],img:'#008A88',head:'Raven in Bloom 2027 is open',
+     copy:'Raven in Bloom 2027 is open.\n\nFrom window boxes to community gardens, we want to see what you have grown. Entries close on 31 July.\n\n👉 Enter here: [link]\n\n#RavenInBloom #Community'},
+    {ref:'LI-116',t:'Meet the Chief Executive: open by default',s:'More affordable homes',date:'Thu 10 June',st:['p-grn','Published'],img:'#00548B',head:'Open by default',
+     copy:'Open by default.\n\nSince April, customers have had new rights to ask how their landlord is run. Our Chief Executive explains why we are publishing more, before we are asked.\n\n👉 Read more: [link]\n\n#STAIRs #Transparency #SocialHousing'},
+    {ref:'LI-115',t:'We are recruiting: neighbourhood officers',s:'One Raven',date:'Tue 8 June',st:['p-grn','Published'],img:'#008A88',head:'Join our neighbourhood team',
+     copy:'Join our neighbourhood team.\n\nWe are recruiting neighbourhood officers across Surrey and Sussex. Put customers first, stay curious and make it happen with us.\n\n✅ Apply: [careers link]\n\n#OneRaven #Careers #HousingJobs'},
+    {ref:'LI-114',t:'Investors in People Gold, again',s:'One Raven',date:'Thu 3 June',st:['p-grn','Published'],img:'#00548B',head:'Investors in People Gold',
+     copy:'Investors in People Gold, again.\n\nWe are proud to have kept our Gold accreditation. Thank you to every colleague who makes Raven a great place to work.\n\n#OneRaven #InvestorsInPeople'}
+  ],
+  cols:'76px minmax(0,1.7fr) 110px 120px',
+  head:['Post','Title and theme','Date','Status'],
+  perf:[['Welcome to Raven, Croydon','12.4K impressions','7.9%'],['Open by default','9.8K impressions','6.6%'],['Investors in People Gold','8.1K impressions','6.1%']],
+  advice:['Welcome posts for new areas are your strongest content. Keep one a fortnight until every area has had one.','Retrofit stories land best with a named customer and a bill figure.','Tag the local council and MP on area posts: reach doubles when they share.','Keep recruitment to two posts a month so it does not crowd out customer stories.']
+};
+
+/* ── HORIZON SCAN ───────────────────────────────────────────── */
+var HORIZON = {
+  stats:[['Sources scanned today','64',''],['Flagged for Raven','6',''],['Act or comment','3','',1],['Risks reviewed','8','this month']],
+  rec:{Act:'p-mag',Comment:'p-navy',Prepare:'p-amb',Monitor:'p-grey'},
+  rows:[
+    {ref:'HS-022',t:'Weather warning for Surrey and Sussex this weekend',s:'Met Office - regional',scope:'Local',area:'All areas',rec:'Act',time:'07:55',
+     why:'High winds and heavy rain bring calls about leaks, fallen trees and loss of power. Local media often run "residents left waiting" stories after storms.',
+     action:'Flood holding statement refreshed. Out-of-hours contact sheet checked. Suggest a customer post on how to report storm damage, for the Customer Communications Manager.',outcome:'Knowing our customers'},
+    {ref:'HS-021',t:'Regulator judgement: C3 for a South East landlord over damp and mould',s:'Regulator of Social Housing - national',scope:'National',area:'Sector',rec:'Prepare',time:'Yesterday',
+     why:'Trade and regional media will ask other South East landlords how they compare. Raven holds C1, but the transferred homes are still being surveyed.',
+     action:'Reactive lines prepared on Raven\'s damp and mould approach and survey progress in the former Orbit homes. No proactive comment recommended.',outcome:'Good quality homes'},
+    {ref:'HS-020',t:'STAIRs: first quarter of information requests published by landlords',s:'Inside Housing - trade',scope:'Trade',area:'Sector',rec:'Comment',time:'Yesterday',
+     why:'Raven was early to publish its own information. This is a chance to be quoted as a landlord that is open by default.',
+     action:'Offer the Chief Executive for comment to Inside Housing and Housing Today. Lines drafted.',outcome:'Most trusted landlord'},
+    {ref:'HS-019',t:'Council consults on new housing strategy',s:'Reigate and Banstead Borough Council - political',scope:'Political',area:'Reigate and Banstead',rec:'Comment',time:'Mon 14 June',
+     why:'Raven is the largest social landlord in the borough. A response positions Raven as a partner on supply and regeneration.',
+     action:'Draft a short consultation response with the development team and brief the portfolio holder.',outcome:'More affordable homes'},
+    {ref:'HS-018',t:'Excess cold: landlords report first Awaab\'s Law cases',s:'Housing Today - trade',scope:'Trade',area:'Sector',rec:'Prepare',time:'Mon 14 June',
+     why:'Questions on cold homes will follow in the autumn. Raven\'s solar and retrofit programme is a strong answer.',
+     action:'Add a cold homes Q&A to the press office pack and plan a retrofit case study for September.',outcome:'Good quality homes'},
+    {ref:'HS-017',t:'Residents raise estate parking concerns in Horley',s:'Local Facebook group - social',scope:'Local',area:'Horley',rec:'Monitor',time:'Sun 13 June',
+     why:'Low volume, local only. Could become a story if a councillor picks it up.',
+     action:'Passed to the neighbourhood team. We will keep watching and flag if it reaches the local press.',outcome:'Knowing our customers'}
+  ],
+  cols:'74px minmax(0,1.8fr) 100px 96px 84px',
+  head:['Ref','Item and source','Area','Advice','Time'],
+  risks:[
+    ['Damp and mould case in a transferred home reaches the media','High','High','Lines ready','p-grn'],
+    ['Fire or building safety incident in a block','Low','High','Lines ready','p-grn'],
+    ['Rent increase from April prompts negative coverage','Medium','Medium','Lines ready','p-grn'],
+    ['Repairs delays in new areas after the transfer','Medium','High','Draft','p-amb'],
+    ['STAIRs request reveals gaps in stock data','Medium','Medium','Draft','p-amb'],
+    ['Contractor failure affects a planned works programme','Low','Medium','Lines ready','p-grn'],
+    ['Data breach involving customer records','Low','High','Lines ready','p-grn'],
+    ['Storm or flood damage across several estates','Medium','Medium','Lines ready','p-grn']
+  ]
+};
+
+/* ── CALENDAR ───────────────────────────────────────────────── */
+var CAL = {
+  stats:[['Dates in the next 90 days','14',''],['Speaker slots pitched','4','2 confirmed'],['Award entries','2',''],['Legislation dates','3','']],
+  type:{Raven:'p-teal',Event:'p-navy',Speaker:'p-mag',Awards:'p-amb',Awareness:'p-grey',Legislation:'p-red'},
+  rows:[
+    {m:'Jun',d:'Mon 21 June',t:'Housing 2027 conference, Manchester',type:'Speaker',st:'Confirmed',note:'Chief Executive on a panel about growth through stock transfer. Briefing note and slides due 16 June.'},
+    {m:'Jun',d:'Week of 7 June',t:'Volunteers\' Week',type:'Awareness',st:'Done',note:'Two posts on customer volunteers and the community champions scheme.'},
+    {m:'Jul',d:'Thu 1 July',t:'Inside Housing opinion piece: open by default',type:'Raven',st:'In draft',note:'Chief Executive by-line on STAIRs and transparency.'},
+    {m:'Jul',d:'Wed 14 July',t:'Regional roundtable on retrofit at scale',type:'Speaker',st:'Pitched',note:'Director of Assets proposed. Hosted by a regional housing partnership.'},
+    {m:'Jul',d:'Sat 31 July',t:'Raven in Bloom entries close',type:'Raven',st:'Planned',note:'Judging photos for LinkedIn and local press in August.'},
+    {m:'Sep',d:'Mid September',t:'Gas Safety Week',type:'Awareness',st:'Planned',note:'Customer safety messages, led by the Customer Communications Manager. LinkedIn post on compliance performance.'},
+    {m:'Sep',d:'Late September',t:'Fire Door Safety Week',type:'Awareness',st:'Planned',note:'Building safety story with the compliance team.'},
+    {m:'Sep',d:'September',t:'UK Housing Awards entries',type:'Awards',st:'Idea',note:'Better Connected programme for the transformation category.'},
+    {m:'Oct',d:'Tue 12 October',t:'One year since the Orbit transfer',type:'Raven',st:'Planned',note:'Anniversary story: investment and satisfaction in the 2,227 transferred homes. Councillor and MP briefings beforehand.'},
+    {m:'Oct',d:'October',t:'Black History Month',type:'Awareness',st:'Idea',note:'Colleague stories, agreed with the Internal Communications Manager.'},
+    {m:'Nov',d:'November',t:'Carbon Monoxide Awareness Week',type:'Awareness',st:'Planned',note:'Customer safety messages and a short video from the in-house videographer.'},
+    {m:'Dec',d:'2027, date to confirm',t:'Raven\'s 25th year',type:'Raven',st:'Idea',note:'Raven was set up in 2002. A year-long "25 years of building homes and changing lives" campaign.'},
+    {m:'Dec',d:'2027, date to confirm',t:'Next phase of Awaab\'s Law',type:'Legislation',st:'Watching',note:'Prepared lines and a customer explainer ready for when the date is confirmed.'},
+    {m:'Dec',d:'2027',t:'New three-year plan launch',type:'Raven',st:'Idea',note:'Raven\'s current plan ends in 2027. Media and stakeholder launch for the next one.'}
+  ],
+  cols:'110px minmax(0,1.8fr) 100px 96px',
+  head:['Date','Opportunity','Type','Status'],
+  months:['Jun','Jul','Aug','Sep','Oct','Nov','Dec']
+};
+
+/* ── PRESS OFFICE ───────────────────────────────────────────── */
+var PRESS = {
+  stats:[['Enquiries this month','9',''],['Answered before deadline','100%',''],['Time to first advice','38 min','target 60'],['Waiting on Raven','1','',1]],
+  rows:[
+    {ref:'ENQ-041',t:'Damp and mould complaint, Merstham',s:'Surrey Live - news reporter',topic:'Damp and mould',dl:'Today, 4pm',st:['p-amb','Raven approval'],advice:'Respond',first:'22 min',
+     ask:'A customer has contacted the paper with photos of mould in her bathroom and says she has waited weeks for a repair.',
+     facts:'Customer reported on 9 June. Surveyor visited 10 June (within 24 hours). Cause found: failed extractor fan and blocked gutter. Works booked for Thursday 17 June.',
+     chain:[['OS','Advice and draft','p-grn','Today 10:42'],['HM','Approval','p-amb','Due 2pm'],['','Sent to journalist','p-grey','Next']]},
+    {ref:'ENQ-040',t:'New homes in Redhill: sale or rent?',s:'BBC Surrey - radio producer',topic:'Development',dl:'Mon 14 June, 12pm',st:['p-grn','Responded'],advice:'Respond',first:'31 min',
+     ask:'Asking how many of the new homes at the Redhill site will be for social rent.',
+     facts:'Statement given with tenure split. Development Director offered for interview; interview recorded the same afternoon.',
+     chain:[['OS','Advice and draft','p-grn','Mon 09:40'],['HM','Approved','p-grn','Mon 10:55'],['','Sent to journalist','p-grn','Mon 11:02']]},
+    {ref:'ENQ-039',t:'Rent increase from April',s:'Your Local Guardian - reporter',topic:'Rents',dl:'Thu 10 June, 5pm',st:['p-grn','Responded'],advice:'Respond',first:'45 min',
+     ask:'Asking how much rents rose in April and what support is available for customers struggling to pay.',
+     facts:'Statement on the government rent formula and Raven\'s money advice service. Coverage was balanced and included the helpline number.',
+     chain:[['AC','Draft','p-grn','Thu 11:10'],['OS','Advice','p-grn','Thu 11:25'],['HM','Approved','p-grn','Thu 14:30']]},
+    {ref:'ENQ-038',t:'Survey of landlords on STAIRs requests',s:'Inside Housing - data reporter',topic:'Regulation',dl:'Tue 8 June, 12pm',st:['p-grn','Responded'],advice:'Respond',first:'28 min',
+     ask:'Survey of landlords asking how many information requests they have received since April.',
+     facts:'Figures supplied by the governance team. Raven quoted as publishing more information than required.',
+     chain:[['OS','Advice and draft','p-grn','Mon 15:20'],['HM','Approved','p-grn','Tue 09:10'],['','Sent to journalist','p-grn','Tue 09:14']]},
+    {ref:'ENQ-037',t:'Antisocial behaviour on an estate in Banstead',s:'Local news website',topic:'Neighbourhoods',dl:'Fri 4 June, 3pm',st:['p-grey','Background only'],advice:'Background',first:'52 min',
+     ask:'Asking about police activity on an estate and whether Raven is evicting a household.',
+     facts:'Advised not to comment on an individual case. Background given on Raven\'s antisocial behaviour policy and partnership with the police.',
+     chain:[['OS','Advice','p-grn','Fri 10:05'],['HM','Agreed','p-grn','Fri 11:00'],['','Background to journalist','p-grn','Fri 11:20']]},
+    {ref:'ENQ-036',t:'Councillor criticises repair times in Croydon',s:'Croydon local news - reporter',topic:'Repairs',dl:'Wed 2 June, 1pm',st:['p-grn','Responded'],advice:'Respond',first:'35 min',
+     ask:'A ward councillor says repairs in homes transferred from Orbit are taking longer since October.',
+     facts:'Statement with current repair times and the extra contractor capacity added in May. Offered the councillor a meeting with the area manager, which took place on 9 June.',
+     chain:[['OS','Advice and draft','p-grn','Wed 09:15'],['HM','Approved','p-grn','Wed 11:40'],['','Sent to journalist','p-grn','Wed 11:45']]}
+  ],
+  cols:'84px minmax(0,1.7fr) 120px 110px 120px',
+  head:['Ref','Enquiry and outlet','Topic','Deadline','Status'],
+  mix:[['Repairs',3,'#008A88'],['Damp and mould',2,'#00548B'],['Development',2,'#D60057'],['Rents',1,'#B26A00'],['Other',1,'#BDBDB6']]
+};
+
+/* ── CRISIS AND INCIDENTS ───────────────────────────────────── */
+var CRISIS = {
+  stats:[['Incidents logged, 24 months','7',''],['Out of hours','2',''],['Time to holding statement','26 min','average'],['Reviews complete','7/7','']],
+  rows:[
+    {ref:'INC-007',t:'Kitchen fire in a block of flats, Redhill',s:'Saturday 10:40pm - 14 households evacuated',type:'Fire',when:'Sat 5 June 2027',ooh:true,sev:['p-red','Serious'],st:['p-teal','Recovery'],
+     tl:[['22:40','Fire service called by residents. No injuries.'],['22:52','Raven on-call manager calls Oliver Shaw.'],['23:06','Incident log opened. Facts confirmed with on-call manager.'],['23:14','Holding statement approved by the Head of Marketing and Communications.'],['23:30','Statement to Surrey Live and BBC Surrey. Local Facebook posts corrected.'],['08:00','Resident update, councillor and MP briefing, colleague message issued.']],
+     said:'Confirmed the fire, that all residents were safe, and that Raven staff were on site arranging emergency accommodation.',
+     lessons:'Out-of-hours number for the local MP\'s office was out of date. Contact sheet updated. Fire holding statement now includes a line on pets.'},
+    {ref:'INC-006',t:'Escape of water damages four flats, Horley',s:'Burst tank - weekday',type:'Flood',when:'Tue 18 May 2027',ooh:false,sev:['p-amb','Moderate'],st:['p-grn','Reviewed'],
+     tl:[['09:20','Repairs team reports burst water tank.'],['09:45','Advice to stay reactive. Customer update drafted.'],['11:30','One local news enquiry, answered before deadline.']],
+     said:'Apologised for the disruption and set out the drying-out works and temporary moves.',lessons:'Template for resident letters about temporary moves added to the toolkit.'},
+    {ref:'INC-005',t:'National story on damp names Raven estate',s:'National newspaper - imported from Raven records',type:'Damp and mould',when:'November 2026',ooh:false,sev:['p-red','Serious'],st:['p-grn','Reviewed'],
+     tl:[['Day 1','Journalist contacts Raven with photos from a customer.'],['Day 1','Statement and offer of a site visit.'],['Day 3','Story published with Raven\'s full response.']],
+     said:'Apology, the actions taken and the wider damp and mould programme.',lessons:'Faster fact-checking with repairs is needed. Now built into the Teil enquiry process: repairs facts confirmed within 30 minutes.'},
+    {ref:'INC-004',t:'Power cut affects sheltered scheme overnight',s:'Out of hours - imported from Raven records',type:'Vulnerable residents',when:'August 2026',ooh:true,sev:['p-amb','Moderate'],st:['p-grn','Reviewed'],
+     tl:[['21:10','Power lost at a sheltered scheme.'],['21:45','Agency contacted Raven after a social media post.'],['22:30','Family members updated by phone; post corrected.']],
+     said:'Reassurance that staff were on site and residents were safe and warm.',lessons:'The agency heard first. Raven on-call managers now call Teil within 15 minutes of any incident at a scheme for older or vulnerable customers.'},
+    {ref:'INC-003',t:'Cladding questions after a national fire report',s:'Sector story - imported from Raven records',type:'Building safety',when:'March 2026',ooh:false,sev:['p-grey','Minor'],st:['p-grn','Reviewed'],
+     tl:[['Day 1','Two enquiries about Raven\'s taller buildings.'],['Day 1','Lines from the building safety team issued.']],
+     said:'Raven\'s building safety programme and the checks already completed.',lessons:'Building safety Q&A kept up to date each quarter.'}
+  ],
+  cols:'80px minmax(0,1.8fr) 110px 96px 96px',
+  head:['Ref','Incident','Type','Severity','Status'],
+  rota:[['This week','OS','Lead, on call','15 June to 21 June'],['This week','AC','Cover','15 June to 21 June'],['Next week','AC','Lead, on call','22 June to 28 June'],['Next week','OS','Cover','22 June to 28 June']],
+  steps:[['0 to 15 min','Raven\'s on-call manager calls the Teil on-call number. Call answered or returned within 15 minutes.'],['15 to 30 min','Facts confirmed, incident log opened, holding statement drafted from the pre-approved bank.'],['Within 30 min','Holding statement approved by the Head of Marketing and Communications, or the named deputy.'],['First 4 hours','Media handled through Teil. Monitoring of news and social media. Q&A and spokesperson briefing.'],['First 24 hours','Resident updates, councillor and MP briefing, colleague message, recovery plan.'],['After','Post-incident review within 10 working days. Templates and contact sheets updated.']]
+};
+
+/* ── TEMPLATES ──────────────────────────────────────────────── */
+var TPL = {
+  stats:[['Templates','12',''],['Pre-approved by Raven','8',''],['Used this month','11',''],['Last reviewed','1 June','']],
+  groups:['All','Crisis','Media','Stakeholder','Customer','LinkedIn'],
+  list:[
+    {id:'fire',g:'Crisis',ic:'🔥',t:'Holding statement: fire',s:'Pre-approved - version 3',label:'Holding statement',
+     f:[['place','Location','a block of flats in Redhill'],['time','When','late on Saturday evening'],['status','Residents','all residents are safe and accounted for'],['support','Support','Raven staff are on site arranging emergency accommodation for anyone who cannot return home tonight']],
+     x:'We can confirm there has been a fire at {place} {time}. We are relieved that {status}.\n\n{support}. We are working closely with Surrey Fire and Rescue Service and will share more information as soon as we can.\n\nAnyone affected can call us on 0300 123 3399, day or night.'},
+    {id:'flood',g:'Crisis',ic:'💧',t:'Holding statement: flood or escape of water',s:'Pre-approved - version 2',label:'Holding statement',
+     f:[['place','Location','four flats in Horley'],['cause','Cause','a burst water tank'],['support','Support','Our repairs team is on site and we are arranging drying-out works and somewhere to stay for anyone who needs it']],
+     x:'We are sorry for the disruption caused by {cause} affecting {place}.\n\n{support}. We will keep every household updated until the works are complete.\n\nCustomers can contact us on 0300 123 3399.'},
+    {id:'damp',g:'Media',ic:'🏠',t:'Media response: damp and mould',s:'Pre-approved - version 4',label:'Media statement',
+     f:[['name','Customer','Ms [surname]'],['visit','Inspection','Our surveyor visited the day after she contacted us'],['cause','Cause found','a failed extractor fan and a leaking gutter'],['next','Next step','Works start this Thursday and we will check back with her once they are complete']],
+     x:'We are sorry {name} has had to live with damp in her home. {visit} and found the cause, {cause}. {next}.\n\nAnyone worried about damp or mould in their home can call us on 0300 123 3399.'},
+    {id:'safety',g:'Crisis',ic:'🛡',t:'Holding statement: building safety',s:'Pre-approved - version 2',label:'Holding statement',
+     f:[['place','Building','a block in Reigate'],['issue','Concern','a concern raised about fire doors'],['action','Action','We have carried out a full inspection and are replacing two doors this week']],
+     x:'The safety of our customers is our priority. Following {issue} at {place}, {action}.\n\nResidents have been written to directly and can contact us on 0300 123 3399 with any questions.'},
+    {id:'vuln',g:'Crisis',ic:'🤝',t:'Holding statement: incident involving a vulnerable customer',s:'Pre-approved - version 1',label:'Holding statement',
+     f:[['place','Location','one of our sheltered schemes'],['what','What happened','an incident on Tuesday']],
+     x:'We are aware of {what} at {place}. Our thoughts are with the people affected.\n\nWe are supporting the household and working with the relevant agencies. Out of respect for those involved, we are not able to comment further at this time.'},
+    {id:'release',g:'Media',ic:'📰',t:'Press release',s:'House style - version 2',label:'Press release',
+     f:[['head','Headline','Raven welcomes first customers to 48 new homes in Redhill'],['lead','First line','Raven Housing Trust has handed over the keys to 48 new affordable homes in Redhill'],['quote','Quote','"Every one of these homes is a fresh start for a local family," said Raven\'s Chief Executive']],
+     x:'{head}\n\n{lead}.\n\n{quote}.\n\nENDS\n\nNotes to editors: Raven Housing Trust owns or manages over 9,500 homes across Surrey, Sussex and outer London. Media enquiries: [Teil press office number].'},
+    {id:'member',g:'Stakeholder',ic:'🏛',t:'Councillor and MP briefing',s:'House style - version 2',label:'Stakeholder briefing',
+     f:[['who','Dear','Councillor'],['what','Subject','the fire at a block of flats in Redhill on Saturday evening'],['update','Update','All residents are safe and those who could not return home were given emergency accommodation the same night']],
+     x:'Dear {who},\n\nI am writing to update you on {what}. {update}.\n\nWe will keep you updated, and you may receive questions from constituents. Please contact me directly on the number below if you need anything.\n\nYours sincerely,\n\n[Name], Raven Housing Trust'},
+    {id:'resident',g:'Customer',ic:'✉',t:'Resident update letter',s:'House style - version 3',label:'Resident update',
+     f:[['who','Dear','Resident'],['what','Update on','the repairs to your building following the fire'],['next','What happens next','Scaffolding goes up on Monday and works are due to finish by the end of July']],
+     x:'Dear {who},\n\nThis is an update on {what}. {next}.\n\nIf you have any questions, or need any support, please call us on 0300 123 3399.\n\nThank you for your patience.'},
+    {id:'colleague',g:'Stakeholder',ic:'👥',t:'Colleague message',s:'Agreed with internal comms',label:'Colleague message',
+     f:[['what','Subject','the fire in Redhill on Saturday'],['ask','What we ask','If you are contacted by a journalist, please pass them to the press office straight away']],
+     x:'You may have seen news about {what}. Everyone is safe, and our teams are supporting the residents affected.\n\n{ask}. Thank you to everyone who helped over the weekend.'},
+    {id:'qa',g:'Media',ic:'❓',t:'Reactive Q&A',s:'House style - version 1',label:'Reactive Q&A',
+     f:[['q','Question','Why did it take so long to fix?'],['a','Answer','We inspected within 24 hours and booked the works for the first available date. We are sorry it has taken longer than the customer expected']],
+     x:'Q: {q}\nA: {a}.\n\nFor internal use. Agreed with the Head of Marketing and Communications before use.'},
+    {id:'linkedin',g:'LinkedIn',ic:'in',t:'LinkedIn post: welcome to Raven',s:'House style - version 2',label:'LinkedIn post',
+     f:[['area','Area','Worthing'],['team','Local team line','Your local team is here to help, and you can reach us on 0300 123 3399']],
+     x:'Welcome to Raven, {area}.\n\nThis month our neighbourhood team met customers in {area} who joined us in October. {team}.\n\n#RavenHousingTrust #SocialHousing'},
+    {id:'news',g:'LinkedIn',ic:'in',t:'LinkedIn post: news story',s:'House style - version 1',label:'LinkedIn post',
+     f:[['head','Headline','48 new homes in Redhill'],['line','One line','Keys handed over to 48 local families this week'],['link','Link','[link]']],
+     x:'{head}.\n\n{line}.\n\n👉 Read more: {link}\n\n#RavenHousingTrust #BuildingHomesChangingLives'}
+  ]
+};
+
+/* ── PEOPLE: stakeholders, media contacts, spokespeople ─────── */
+var PEOPLE = {
+  stats:[['Stakeholder groups','24',''],['Media contacts','38','+6 since April'],['Spokespeople','20',''],['Media trained','8/20','12 booked']],
+  rel:{Strong:'p-grn',Building:'p-amb',New:'p-navy'},
+  stake:[
+    {t:'Housing portfolio holder',s:'Reigate and Banstead Borough Council',area:'Reigate and Banstead',rel:'Strong',last:'Wed 9 June',next:'Brief on housing strategy response',interest:'New supply, regeneration, temporary accommodation.'},
+    {t:'Local MP',s:'Reigate constituency',area:'Reigate and Banstead',rel:'Strong',last:'Fri 28 May',next:'Site visit to Redhill new homes, July',interest:'Damp and mould casework, new homes, cost of living.'},
+    {t:'Ward councillors (12)',s:'London Borough of Croydon',area:'Croydon',rel:'Building',last:'Wed 9 June',next:'Area manager meeting follow-up',interest:'Repair times in homes transferred from Orbit.'},
+    {t:'Ward councillors (8)',s:'London Borough of Sutton',area:'Sutton',rel:'New',last:'Thu 20 May',next:'Welcome briefing pack',interest:'Who to contact at Raven, local investment plans.'},
+    {t:'Local MP',s:'Worthing constituency',area:'Worthing',rel:'New',last:'Tue 1 June',next:'Invite to Worthing welcome event',interest:'Housing need, homelessness.'},
+    {t:'Housing lead',s:'Brighton and Hove City Council',area:'Brighton and Hove',rel:'Building',last:'Mon 24 May',next:'Quarterly liaison meeting',interest:'Temporary accommodation, nominations.'},
+    {t:'Regulator of Social Housing',s:'Relationship manager',area:'National',rel:'Strong',last:'Via Raven governance',next:'No action',interest:'Consumer standards, transparency.'},
+    {t:'Tenant and resident associations',s:'Areas that joined from Orbit',area:'Nine authorities',rel:'Building',last:'Ongoing',next:'Welcome meetings in each area',interest:'Service standards, local contacts.'}
+  ],
+  media:[
+    {t:'Surrey Live',s:'Regional news website',area:'Surrey',rel:'Strong',last:'Today',next:'Respond to ENQ-041',interest:'Repairs, damp and mould, local housing need. Prefers short statements with a named spokesperson.'},
+    {t:'BBC Surrey',s:'Regional radio',area:'Surrey',rel:'Strong',last:'Mon 14 June',next:'Offer retrofit case study',interest:'Human stories, interviews with residents and leaders.'},
+    {t:'BBC South East Today',s:'Regional television',area:'Sussex and Kent',rel:'Building',last:'Thu 27 May',next:'Pitch solar homes story',interest:'Visual stories, needs a filming location and a resident.'},
+    {t:'Your Local Guardian',s:'Local news website',area:'Sutton, Epsom and Banstead',rel:'Strong',last:'Thu 10 June',next:'No action',interest:'Rents, neighbourhood issues, council news.'},
+    {t:'The Argus',s:'Local newspaper and website',area:'Brighton and Hove',rel:'New',last:'Tue 1 June',next:'Introduce Raven after the transfer',interest:'Housing, homelessness, local politics.'},
+    {t:'Inside Housing',s:'Housing trade',area:'National',rel:'Strong',last:'Tue 8 June',next:'Opinion piece, July',interest:'Regulation, transparency, stock transfers, leadership comment.'},
+    {t:'Housing Today',s:'Housing trade',area:'National',rel:'Building',last:'Mon 17 May',next:'Offer comment on excess cold',interest:'Development, asset management, retrofit.'},
+    {t:'24housing',s:'Housing trade',area:'National',rel:'Building',last:'Fri 7 May',next:'Better Connected case study',interest:'Customer service, digital transformation.'}
+  ],
+  spokes:[
+    {t:'Chief Executive',s:'Strategy, growth, transparency',area:'Lead spokesperson',rel:'Trained',last:'Mon 14 June',next:'Housing 2027 panel briefing',interest:'Trained April 2027. Recorded mock broadcast interview. On the crisis rota as the senior voice for major incidents.'},
+    {t:'Executive Director of Customer Services',s:'Repairs, complaints, damp and mould',area:'Crisis spokesperson',rel:'Trained',last:'Wed 2 June',next:'Refresher before autumn',interest:'Trained April 2027. Most likely to be needed for repairs stories.'},
+    {t:'Director of Assets',s:'Building safety, retrofit, compliance',area:'Crisis spokesperson',rel:'Trained',last:'Thu 27 May',next:'Retrofit roundtable, July',interest:'Trained April 2027.'},
+    {t:'Director of Development',s:'New homes, regeneration',area:'Spokesperson',rel:'Trained',last:'Mon 14 June',next:'None',interest:'BBC Surrey interview on Redhill homes, 14 June.'},
+    {t:'Head of Neighbourhoods',s:'Estates, antisocial behaviour',area:'Spokesperson',rel:'Booked',last:'Not yet',next:'Group 2 training, Tue 6 July',interest:'Booked into the second group session.'},
+    {t:'Area managers (6)',s:'Local issues in each area',area:'Local spokespeople',rel:'Booked',last:'Not yet',next:'Group 3 training, September',interest:'Short session focused on local radio and resident meetings.'}
+  ],
+  cols:'minmax(0,1.6fr) minmax(0,1fr) 96px 110px',
+  head:['Who','Area','Relationship','Last contact']
+};
+
+/* ── SOCIAL VALUE ───────────────────────────────────────────── */
+var SV = {
+  kpis:[
+    ['Digital skills workshops',2,4,'this contract year','2 delivered, Redhill and Croydon'],
+    ['Workshop beneficiaries',23,40,'this contract year','Unemployed customers and community members'],
+    ['Mentoring days or placements',1,2,'this contract year','6 young customers on the first day'],
+    ['Fire safety and wellbeing sessions',1,2,'with London Fire Brigade FC','First session at a school in Merstham'],
+    ['Recycled chairs donated',0,null,'quantity agreed with Raven','With 4 Front Furniture, planned for September'],
+    ['Raven customers in Teil vacancies',0,null,'priority on every vacancy','No vacancies this quarter']
+  ],
+  rows:[
+    {t:'Digital skills workshop: LinkedIn and CVs',s:'Redhill community hub',date:'Thu 13 May',n:12,st:['p-grn','Delivered'],kpi:'Digital skills workshops',
+     out:'12 customers attended. 9 now have a LinkedIn profile, 3 have applied for jobs since. Average rating 4.7 out of 5.'},
+    {t:'Digital skills workshop: confidence online',s:'Croydon library',date:'Wed 9 June',n:11,st:['p-grn','Delivered'],kpi:'Digital skills workshops',
+     out:'11 attended, including 4 customers who joined Raven from Orbit. All set up a MyRaven account on the day.'},
+    {t:'Housing and media careers mentoring day',s:'Teil, Epsom, and a visit to a local newsroom',date:'Fri 28 May',n:6,st:['p-grn','Delivered'],kpi:'Mentoring days or placements',
+     out:'6 young customers shadowed the team, met a local journalist and each wrote a short news story. Two asked to come back for work experience.'},
+    {t:'Fire safety and football session',s:'Primary school, Merstham, with London Fire Brigade FC',date:'Fri 21 May',n:64,st:['p-grn','Delivered'],kpi:'Fire safety and wellbeing sessions',
+     out:'64 pupils took part. Fire safety leaflets went home to families, including 22 Raven households.'},
+    {t:'Digital skills workshop: job searching',s:'Worthing, venue to confirm',date:'Thu 15 July',n:0,st:['p-amb','Booked'],kpi:'Digital skills workshops',out:'Booked with the Worthing neighbourhood team. Promoted through Raven\'s customer channels.'},
+    {t:'Recycled chair donation',s:'Community centre chosen by Raven',date:'September',n:0,st:['p-grey','Planned'],kpi:'Recycled chairs donated',out:'Quantity and venue to be agreed with Raven. Chairs are UK-made from recycled plastic.'}
+  ],
+  cols:'minmax(0,1.9fr) 100px 90px 100px',
+  head:['Activity','Date','People','Status']
+};
+
+/* ── REPORTS ────────────────────────────────────────────────── */
+var REP = {
+  stats:[['Measures on track','10/11',''],['Coverage in priority media','14','since April'],['Opportunities converted','9 of 16',''],['Next quarterly review','Tue 6 July','']],
+  measures:[
+    ['Quality and relevance of coverage','80% positive or neutral','91%','p-grn','On track'],
+    ['Coverage in priority media','4 a month','6 in June','p-grn','On track'],
+    ['Thought leadership secured','2 a quarter','3 this quarter','p-grn','On track'],
+    ['Speaker opportunities secured','4 a year','2 so far','p-grn','On track'],
+    ['Proactive opportunities converted','50%','56%','p-grn','On track'],
+    ['New or stronger media relationships','6 a quarter','8 this quarter','p-grn','On track'],
+    ['Reactive enquiries answered before deadline','100%','100%','p-grn','On track'],
+    ['Time to first advice on an enquiry','Within 60 minutes','38 minutes','p-grn','On track'],
+    ['Emerging issues flagged the same day','100%','100%','p-grn','On track'],
+    ['Spokespeople media trained','20 by March 2028','8, 12 booked','p-amb','Booked'],
+    ['Out-of-hours call answered or returned','Within 15 minutes','9 minutes','p-grn','On track']
+  ],
+  days:[['Apr',6,6],['May',6,6.5],['Jun',6,3.5]],
+  sentiment:[['Positive',58,'#008A88'],['Neutral',33,'#9FD3D0'],['Negative',9,'#D60057']],
+  reports:[['Monthly report: May 2027','Sent Tue 8 June'],['Monthly report: April 2027','Sent Mon 10 May'],['Mobilisation close-out','Sent Wed 31 March']]
+};
+
+/* ── ASK BAR: example questions and answers, per section ────── */
+var ASK = {
+  overview:['What needs my approval today?','Three items: the Merstham damp and mould statement (due 2pm for Surrey Live), the Worthing welcome post for Thursday, and the Inside Housing opinion piece for Friday.'],
+  linkedin:['Which posts did best this quarter?','"Welcome to Raven, Croydon" led with 12.4K impressions and a 7.9% engagement rate, followed by the Chief Executive\'s "Open by default" post. Area welcome posts are averaging twice the reach of other posts.'],
+  horizon:['What should we comment on this week?','Two items: the STAIRs story in Inside Housing (Chief Executive offered for comment) and Reigate and Banstead\'s housing strategy consultation. The storm warning needs action but no comment.'],
+  calendar:['What is coming up in the next month?','Housing 2027 on Monday 21 June (Chief Executive on a panel), the Inside Housing opinion piece on Thursday 1 July and the retrofit roundtable on Wednesday 14 July.'],
+  press:['How quickly are we answering enquiries?','All 9 enquiries this month were answered before deadline. First advice took 38 minutes on average, against a 60-minute target.'],
+  crisis:['What did we learn from the Redhill fire?','The holding statement was approved in 34 minutes. The MP\'s out-of-hours number was out of date and has been fixed, and the fire template now includes a line about pets.'],
+  templates:['Which templates are ready to use tonight?','Eight are pre-approved by Raven, including holding statements for fire, flood, building safety and incidents involving vulnerable customers.'],
+  people:['Who have we not spoken to since the transfer?','Councillors in two of the nine authorities that joined from Orbit have only had the welcome pack. Introductions are planned for July.'],
+  social:['How are we doing on social value?','On track: 2 of 4 workshops (23 of 40 beneficiaries), 1 of 2 mentoring days and 1 of 2 fire safety sessions delivered in the first quarter.'],
+  reports:['Summarise June so far.','10 of 11 measures on track. 6 pieces of coverage in priority media, 9 enquiries answered on time, and 3.5 of 6 planned days delivered with half the month to go.']
+};
+
+(function () {
+  var root = document.getElementById('rvx');
+  if (!root) return;
+  var view = document.getElementById('rvView');
+  var BUILDER = window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html';
+  var LOGO = root.querySelector('.brand img').src;
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pill(c, t) { return '<span class="pill ' + c + '">' + esc(t) + '</span>'; }
+  function ico(d) { return '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; }
+
+  var NAV = [
+    ['overview', 'Overview', ico('<rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/>'), 3],
+    ['linkedin', 'LinkedIn', ico('<rect x="2" y="2" width="12" height="12" rx="2"/><path d="M5 7v4M5 5v.01M8 11V7.5M8 9a2 2 0 0 1 4 0v2"/>')],
+    ['horizon', 'Horizon scan', ico('<circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12"/>')],
+    ['calendar', 'Calendar', ico('<rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 7h12M5 1.5v3M11 1.5v3"/>')],
+    ['press', 'Press office', ico('<path d="M3 3h8v10H4a1 1 0 0 1-1-1zM11 6h2v6a1 1 0 0 1-2 0M5 6h4M5 9h4"/>'), 1],
+    ['crisis', 'Incidents', ico('<path d="M8 2l6 11H2z"/><path d="M8 6.5v3M8 11.5v.01"/>')],
+    ['templates', 'Templates', ico('<rect x="3" y="2" width="10" height="12" rx="1.5"/><path d="M6 5h4M6 8h4M6 11h2"/>')],
+    ['people', 'People', ico('<circle cx="6" cy="6" r="2.5"/><path d="M1.5 13a4.5 4.5 0 0 1 9 0M11 4a2 2 0 0 1 0 4M12 10.5a3.5 3.5 0 0 1 2.5 2.5"/>')],
+    ['social', 'Social value', ico('<path d="M8 13.5S2 10 2 6a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 4-6 7.5-6 7.5z"/>')],
+    ['reports', 'Reports', ico('<path d="M2 14h12M4 11V7M8 11V3M12 11V8"/>')]
+  ];
+
+  var S = { tab: 'overview', sub: {}, sel: {}, f: {}, tpl: 'fire', vals: {} };
+
+  /* ── building blocks ─────────────────────────────────────── */
+  function stats(a) {
+    return '<div class="stats">' + a.map(function (s) {
+      return '<div class="stat"><div class="l">' + esc(s[0]) + '</div><div class="v">' + esc(s[1]) +
+        (s[2] ? ' <small' + (s[3] ? ' class="warn"' : '') + '>' + esc(s[2]) + '</small>' : '') + '</div></div>';
+    }).join('') + '</div>';
+  }
+  function head(t, sub, st) {
+    return '<div class="head"><div><h1>' + esc(t) + '<span class="eg">Example data</span></h1><div class="sub">' + esc(sub) + '</div></div>' + (st ? stats(st) : '') + '</div>';
+  }
+  function subrow(key, tabs, right) {
+    var cur = S.sub[key] || tabs[0][0];
+    return '<div class="subrow"><div class="subtabs">' + tabs.map(function (t) {
+      return '<button type="button" data-sub="' + key + ':' + t[0] + '" class="' + (t[0] === cur ? 'on' : '') + '">' + esc(t[1]) + (t[2] != null ? ' <span class="n">' + t[2] + '</span>' : '') + '</button>';
+    }).join('') + '</div><div class="filters">' + (right || '') + '</div></div>';
+  }
+  function chips(key, list) {
+    var cur = S.f[key] || list[0];
+    return list.map(function (x) { return '<button type="button" class="chip' + (x === cur ? ' on' : '') + '" data-filter="' + key + ':' + esc(x) + '">' + esc(x) + '</button>'; }).join('');
+  }
+  function table(key, cols, headers, rows, cells) {
+    var sel = S.sel[key] || 0;
+    if (sel >= rows.length) sel = S.sel[key] = 0;
+    return '<div class="tbl"><div class="thead" style="grid-template-columns:' + cols + '">' + headers.map(function (h, i) { return '<div' + (i > 1 ? ' class="hm"' : '') + '>' + esc(h) + '</div>'; }).join('') + '</div>' +
+      rows.map(function (r, i) {
+        var c = cells(r);
+        return '<div class="row' + (i === sel && key !== 'rp' && key !== 'rk' ? ' sel' : '') + '" data-row="' + key + ':' + i + '" style="grid-template-columns:' + cols + '" tabindex="0">' +
+          c.map(function (x, j) { return '<div class="' + (j > 1 && j < c.length - 1 ? 'hm' : '') + '">' + x + '</div>'; }).join('') + '</div>';
+      }).join('') + (rows.length ? '' : '<p style="padding:16px;color:#7A7E86">Nothing matches this filter.</p>') + '</div>';
+  }
+  function tt(t, s, thumb) {
+    return '<div class="tt">' + (thumb || '') + '<div><div class="t">' + esc(t) + '</div>' + (s ? '<div class="s">' + esc(s) + '</div>' : '') + '</div></div>';
+  }
+  function thumb(ch, bg, fg) { return '<span class="thumb" style="background:' + (bg || '#E4F3F2') + ';color:' + (fg || '#00736F') + '">' + ch + '</span>'; }
+  function boxes(a) {
+    return '<div class="boxes">' + a.map(function (b) { return '<div class="box"><span class="ic">' + b[0] + '</span><div style="min-width:0"><div class="l">' + esc(b[1]) + '</div><div class="v" title="' + esc(b[2]) + '">' + esc(b[2]) + '</div></div></div>'; }).join('') + '</div>';
+  }
+  function chain(a, title) {
+    return '<div class="cap">' + (title || 'Approval chain') + '</div><div class="chain">' + a.map(function (c) {
+      var p = P[c[0]] || { n: 'Journalist', r: 'External', c: '#C9CBCF' };
+      var ini = c[0] || '→';
+      return '<div class="who"><span class="av" style="background:' + p.c + '">' + esc(ini) + '</span><div><div class="nm">' + esc(c[0] ? p.n : c[1] === 'Next' ? 'Release' : p.n) + '</div><div class="rl">' + esc(p.r) + '</div></div><div class="st">' + pill(c[2], c[1]) + '<small>' + esc(c[3]) + '</small></div></div>';
+    }).join('') + '</div>';
+  }
+  function dtop(ref, p) { return '<div class="dtop"><span class="ref">' + esc(ref) + '</span>' + (p || '') + '<button type="button" class="x" data-act="close" aria-label="Close">&times;</button></div>'; }
+  function actions(a) { return '<div class="actions">' + a.map(function (b) { return '<button type="button" class="btn ' + (b[2] || '') + '" data-act="' + b[1] + '">' + esc(b[0]) + '</button>'; }).join('') + '</div>'; }
+  function grid(left, right) { return '<div class="grid"><div>' + left + '</div><div class="card detail">' + right + '</div></div>'; }
+  function stack(items, total) {
+    var sum = total || items.reduce(function (a, b) { return a + b[1]; }, 0);
+    return '<div class="stack">' + items.map(function (x) { return '<i style="flex:' + x[1] + ';background:' + x[2] + '"></i>'; }).join('') + '</div><div class="legend">' +
+      items.map(function (x) { return '<span><i style="background:' + x[2] + '"></i>' + esc(x[0]) + ' <b>' + x[1] + (total === 100 ? '%' : '') + '</b></span>'; }).join('') + '</div>';
+  }
+  function note(t) { return '<div class="note"><svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l1.8 5.2L15 7l-5.2 1.8L8 14l-1.8-5.2L1 7l5.2-1.8z"/></svg><span>' + t + '</span></div>'; }
+  function cap(t) { return '<div class="cap">' + esc(t) + '</div>'; }
+  function para(t) { return '<p class="body">' + esc(t) + '</p>'; }
+  function selRow(key, rows) { return rows[Math.min(S.sel[key] || 0, rows.length - 1)]; }
+
+  /* ── sections ───────────────────────────────────────────── */
+  var R = {};
+
+  R.overview = function () {
+    var rows = OVERVIEW.rows, r = selRow('ov', rows);
+    var left = '<div class="card">' + table('ov', OVERVIEW.cols, OVERVIEW.head, rows, function (x) {
+      return ['<span class="ref">' + x.ref + '</span>', tt(x.t, x.s, thumb(x.ic)), '<span class="m">' + esc(x.type) + '</span>', '<span class="m">' + esc(x.due) + '</span>', pill(x.st[0], x.st[1])];
+    }) + '<div class="sumbar"><div class="sumhd"><b>This month by area of work</b><span>31 items delivered against the June plan</span></div>' +
+      stack([['Press office', 9, '#00548B'], ['LinkedIn', 9, '#008A88'], ['Proactive stories', 6, '#D60057'], ['Horizon actions', 4, '#B26A00'], ['Stakeholders', 3, '#BDBDB6']]) +
+      note('The Merstham statement is due with Surrey Live at 4pm. Approving by 2pm leaves time for the journalist to check facts with us.') + '</div></div>';
+    var right = dtop(r.ref, pill(r.st[0], r.st[1])) + '<h2>' + esc(r.t) + '</h2><div class="meta">' + esc(r.s) + '</div>' +
+      boxes([['✎', 'Type', r.type], ['⏱', 'Due', r.due], ['★', 'Prepared by', 'Teil']]) + para(r.body) + cap('Draft') + '<div class="quote">' + esc(r.quote) + '</div>' + chain(r.chain) +
+      actions([['Send back', 'back'], ['Approve', 'approve', 'dark']]);
+    var tri = '<div class="tri">' +
+      '<div class="card mini"><div class="cardh"><h3>Horizon flags today</h3><button class="btn" data-tab="horizon">Open</button></div>' + HORIZON.rows.slice(0, 3).map(function (h) { return '<div class="li">' + pill(HORIZON.rec[h.rec], h.rec) + '<div><div class="t">' + esc(h.t) + '</div><div class="s">' + esc(h.s) + '</div></div></div>'; }).join('') + '</div>' +
+      '<div class="card mini"><div class="cardh"><h3>Next in the calendar</h3><button class="btn" data-tab="calendar">Open</button></div>' + CAL.rows.filter(function (c) { return c.st !== 'Done'; }).slice(0, 3).map(function (c) { return '<div class="li">' + pill(CAL.type[c.type], c.type) + '<div><div class="t">' + esc(c.t) + '</div><div class="s">' + esc(c.d) + '</div></div></div>'; }).join('') + '</div>' +
+      '<div class="card mini"><div class="cardh"><h3>On call now</h3><button class="btn" data-tab="crisis" data-sub="crisis:oncall">Escalation</button></div>' +
+      '<div class="li"><span class="thumb" style="background:#00548B;color:#fff;font-size:10px;font-weight:700">OS</span><div><div class="t">Oliver Shaw, lead</div><div class="s">Call answered or returned within 15 minutes</div></div></div>' +
+      '<div class="li"><span class="thumb" style="background:#008A88;color:#fff;font-size:10px;font-weight:700">AC</span><div><div class="t">Anca Cotfas, cover</div><div class="s">15 June to 21 June</div></div></div>' +
+      '<div class="li"><span class="thumb">✓</span><div><div class="t">Protocol last tested</div><div class="s">Thursday 25 March, during mobilisation</div></div></div></div></div>';
+    return head('Good morning', 'Tuesday 15 June 2027 - three items are waiting on you', OVERVIEW.stats) + grid(left, right) + tri;
+  };
+
+  R.linkedin = function () {
+    var sub = S.sub.linkedin || 'plan';
+    var out = head('LinkedIn', 'Corporate LinkedIn, led by Teil. Customer channels stay with the Customer Communications Manager.', LINKEDIN.stats) +
+      subrow('linkedin', [['plan', 'Content plan', LINKEDIN.rows.length], ['graphic', 'Create a graphic'], ['perf', 'Performance']], sub === 'plan' ? '<button class="btn dark" data-sub="linkedin:graphic">+ New graphic</button>' : '');
+    if (sub === 'graphic') {
+      return out + '<div class="card" style="padding:8px"><iframe class="frame" id="rvBuilder" title="Raven graphic builder" src="' + BUILDER + '" loading="lazy"></iframe></div>' +
+        note('Graphics are built to Raven\'s brand: the logo as supplied, the teal and navy colourways and fixed layouts, so every post looks the same whoever makes it. Your in-house team can use this too.');
+    }
+    if (sub === 'perf') {
+      var k = '<div class="kpis">' + LINKEDIN.stats.map(function (s) { return '<div class="kpi"><div class="l">' + esc(s[0]) + '</div><div class="v">' + esc(s[1]) + '</div><div class="s">' + esc(s[2] || 'on plan') + (s[2] ? ' on last month' : '') + '</div></div>'; }).join('') + '</div>';
+      var top = '<div class="card">' + cap('Top posts this quarter') + LINKEDIN.perf.map(function (p, i) { return '<div class="kv"><span>' + (i + 1) + '. ' + esc(p[0]) + '</span><b>' + esc(p[1]) + ' - ' + esc(p[2]) + '</b></div>'; }).join('') +
+        cap('Reach by month') + '<div class="chart">' + [['Apr', 28], ['May', 35], ['Jun', 41]].map(function (m) { return '<div class="c"><b>' + m[1] + 'K</b><i style="height:' + (m[1] * 2) + 'px"></i><span>' + m[0] + '</span></div>'; }).join('') + '</div></div>';
+      var adv = '<div class="card">' + cap('What to post next') + '<ul class="ticks">' + LINKEDIN.advice.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>' + note('Refreshed on the 1st and 14th of each month from Raven\'s own posts.') + '</div>';
+      return out + k + '<div class="grid" style="margin-top:14px"><div>' + top + '</div><div>' + adv + '</div></div>';
+    }
+    var rows = LINKEDIN.rows, r = selRow('li', rows);
+    var left = '<div class="card">' + table('li', LINKEDIN.cols, LINKEDIN.head, rows, function (x) {
+      return ['<span class="ref">' + x.ref + '</span>', tt(x.t, x.s, thumb('in', x.img, '#fff')), '<span class="m">' + esc(x.date) + '</span>', pill(x.st[0], x.st[1])];
+    }) + '<div class="sumbar"><div class="sumhd"><b>June posts by Raven outcome</b><span>Every post is linked to one of Raven\'s three outcomes</span></div>' +
+      stack([['Knowing our customers', 4, '#008A88'], ['Good quality homes', 3, '#00548B'], ['More affordable homes', 2, '#D60057'], ['One Raven', 3, '#BDBDB6']]) +
+      note('The content plan is shared with the Customer Communications Manager so corporate and customer posts never clash.') + '</div></div>';
+    var ch = r.st[1] === 'Published' ? [['EC', 'Drafted', 'p-grn', ''], ['HM', 'Approved', 'p-grn', ''], ['', 'Published', 'p-grn', r.date]] :
+      r.st[1] === 'Draft' ? [['EC', 'Drafting', 'p-amb', 'Due Fri 18 June'], ['OS', 'Review', 'p-grey', 'Next'], ['HM', 'Approval', 'p-grey', 'After']] :
+      [['EC', 'Drafted', 'p-grn', 'Mon 14 June'], ['OS', 'Reviewed', 'p-grn', 'Mon 14 June'], ['HM', 'Your approval', 'p-amb', 'Due Wed 16 June']];
+    var right = dtop(r.ref, pill(r.st[0], r.st[1])) + '<h2>' + esc(r.t) + '</h2><div class="meta">' + esc(r.s) + ' - ' + esc(r.date) + '</div>' + cap('Preview') +
+      '<div class="lnk"><div class="lt"><span class="lg"><img src="' + LOGO + '" alt=""></span><div><b>Raven Housing Trust</b><small>8,420 followers</small></div></div><div class="lx">' + esc(r.copy) + '</div>' +
+      '<div class="li" style="background:' + r.img + '">' + esc(r.head) + '</div><div class="lr"><span>Like</span><span>Comment</span><span>Repost</span><span>Send</span></div></div>' + chain(ch) +
+      actions(r.st[1] === 'Published' ? [['View results', 'perf']] : [['Edit graphic', 'graphic'], ['Approve', 'approve', 'dark']]);
+    return out + grid(left, right);
+  };
+
+  R.horizon = function () {
+    var sub = S.sub.horizon || 'news';
+    var out = head('Horizon scan', 'Scanned daily. Every item carries advice: act, comment, prepare or monitor.', HORIZON.stats);
+    if (sub === 'risk') {
+      return out + subrow('horizon', [['news', 'News scan', HORIZON.rows.length], ['risk', 'Reputation risk register', HORIZON.risks.length]]) +
+        '<div class="card">' + table('rk', 'minmax(0,2fr) 96px 96px 120px', ['Risk', 'Likelihood', 'Impact', 'Prepared lines'], HORIZON.risks, function (x) {
+          var lv = { High: 'p-red', Medium: 'p-amb', Low: 'p-grey' };
+          return [tt(x[0], 'Owner: Head of Marketing and Communications'), pill(lv[x[1]], x[1]), pill(lv[x[2]], x[2]), pill(x[4], x[3])];
+        }) + note('Reviewed monthly with the Head of Marketing and Communications, and the same day when a horizon item changes a risk.') + '</div>';
+    }
+    var f = S.f.horizon || 'All';
+    var rows = HORIZON.rows.filter(function (h) { return f === 'All' || h.scope === f; }), r = selRow('hz', rows);
+    var left = '<div class="card">' + table('hz', HORIZON.cols, HORIZON.head, rows, function (x) {
+      return ['<span class="ref">' + x.ref + '</span>', tt(x.t, x.s), '<span class="m">' + esc(x.area) + '</span>', pill(HORIZON.rec[x.rec], x.rec), '<span class="m">' + esc(x.time) + '</span>'];
+    }) + '<div class="sumbar"><div class="sumhd"><b>Today\'s scan</b><span>64 sources: national, regional and local news, trade press, councils, Parliament, the Regulator and social media</span></div>' +
+      stack([['Act', 1, '#D60057'], ['Comment', 2, '#00548B'], ['Prepare', 2, '#B26A00'], ['Monitor', 1, '#BDBDB6']]) + '</div></div>';
+    var right = !r ? '<p>No items.</p>' : dtop(r.ref, pill(HORIZON.rec[r.rec], r.rec)) + '<h2>' + esc(r.t) + '</h2><div class="meta">' + esc(r.s) + ' - ' + esc(r.time) + '</div>' +
+      boxes([['⌖', 'Area', r.area], ['➜', 'Advice', r.rec], ['◎', 'Raven outcome', r.outcome]]) + cap('Why it matters to Raven') + para(r.why) + cap('What we recommend') + para(r.action) +
+      actions([['Monitor only', 'monitor'], ['Add to plan', 'plan', 'dark']]);
+    return out + subrow('horizon', [['news', 'News scan', HORIZON.rows.length], ['risk', 'Reputation risk register', HORIZON.risks.length]], chips('horizon', ['All', 'Local', 'National', 'Trade', 'Political'])) + grid(left, right);
+  };
+
+  R.calendar = function () {
+    var f = S.f.calendar || 'All';
+    var rows = CAL.rows.filter(function (c) { return f === 'All' || c.m === f; }), r = selRow('cal', rows);
+    var left = '<div class="card">' + table('cal', CAL.cols, CAL.head, rows, function (x) {
+      return ['<span class="m"><b>' + esc(x.d) + '</b></span>', tt(x.t, x.note.length > 70 ? x.note.slice(0, 68) + '...' : x.note), pill(CAL.type[x.type], x.type), '<span class="m">' + esc(x.st) + '</span>'];
+    }) + '<div class="sumbar"><div class="sumhd"><b>June to December 2027</b><span>Events, speaker slots, awards, awareness days, legislation and Raven milestones</span></div>' +
+      stack([['Raven', 4, '#008A88'], ['Speaker', 2, '#D60057'], ['Awareness', 6, '#BDBDB6'], ['Awards', 1, '#B26A00'], ['Legislation', 1, '#C2261C']]) +
+      note('Awareness day and conference dates are confirmed each year. Raven\'s 25th year is the biggest proactive opportunity in 2027.') + '</div></div>';
+    var right = !r ? '<p>No dates this month.</p>' : dtop(r.type, pill(CAL.type[r.type], r.st)) + '<h2>' + esc(r.t) + '</h2><div class="meta">' + esc(r.d) + '</div>' +
+      boxes([['◷', 'When', r.d], ['◇', 'Type', r.type], ['●', 'Status', r.st]]) + cap('Opportunity for Raven') + para(r.note) +
+      cap('Lead time') + para(r.type === 'Speaker' ? 'Briefing note, key messages and slides prepared two weeks before.' : r.type === 'Awards' ? 'Entry drafted six weeks before the deadline, with evidence from Raven\'s teams.' : 'Content planned a month ahead in the LinkedIn plan and press office pack.') +
+      actions([['Add to LinkedIn plan', 'plan'], ['Brief spokesperson', 'brief', 'dark']]);
+    return head('Calendar', 'Key dates for the next six months, each with a plan for how Raven can use it.', CAL.stats) +
+      subrow('calendar', [['list', 'All dates', CAL.rows.length]], chips('calendar', ['All'].concat(CAL.months))) + grid(left, right);
+  };
+
+  R.press = function () {
+    var rows = PRESS.rows, r = selRow('pr', rows);
+    var left = '<div class="card">' + table('pr', PRESS.cols, PRESS.head, rows, function (x) {
+      return ['<span class="ref">' + x.ref + '</span>', tt(x.t, x.s), '<span class="m">' + esc(x.topic) + '</span>', '<span class="m">' + esc(x.dl) + '</span>', pill(x.st[0], x.st[1])];
+    }) + '<div class="sumbar"><div class="sumhd"><b>Enquiries this month by topic</b><span>All responsive enquiries come through Teil and are agreed with the Head of Marketing and Communications</span></div>' +
+      stack(PRESS.mix) + note('Repairs facts are confirmed with Raven\'s repairs team within 30 minutes of an enquiry, so statements are right first time.') + '</div></div>';
+    var right = dtop(r.ref, pill(r.st[0], r.st[1])) + '<h2>' + esc(r.t) + '</h2><div class="meta">' + esc(r.s) + '</div>' +
+      boxes([['⏱', 'Deadline', r.dl], ['➜', 'Our advice', r.advice], ['✓', 'First advice in', r.first]]) +
+      cap('What they asked') + para(r.ask) + cap('Facts checked with Raven') + para(r.facts) + chain(r.chain) +
+      actions(r.st[1] === 'Raven approval' ? [['Send back', 'back'], ['Approve statement', 'approve', 'dark']] : [['Open coverage', 'coverage']]);
+    return head('Press office', 'Every media enquiry, from first call to coverage, in one log.', PRESS.stats) +
+      subrow('press', [['log', 'Enquiry log', rows.length]], '<button class="btn dark" data-act="newenq">+ Log an enquiry</button>') + grid(left, right);
+  };
+
+  R.crisis = function () {
+    var sub = S.sub.crisis || 'log';
+    var out = head('Incidents and crisis', '24 hours a day, 365 days a year. Past incidents shape the templates, contacts and protocol.', CRISIS.stats) +
+      subrow('crisis', [['log', 'Incident log', CRISIS.rows.length], ['oncall', 'On call and escalation']], '<button class="btn dark" data-act="newinc">+ Open an incident</button>');
+    if (sub === 'oncall') {
+      var steps = '<div class="card">' + cap('Escalation protocol') + '<div class="timeline">' + CRISIS.steps.map(function (s) { return '<div><b>' + esc(s[0]) + '</b><br>' + esc(s[1]) + '</div>'; }).join('') + '</div>' +
+        note('Agreed with the Head of Marketing and Communications during mobilisation and tested on Thursday 25 March. Reviewed after every incident.') + '</div>';
+      var rota = '<div class="card">' + cap('Teil on-call rota') + '<div class="chain">' + CRISIS.rota.map(function (x) { var p = P[x[1]]; return '<div class="who"><span class="av" style="background:' + p.c + '">' + x[1] + '</span><div><div class="nm">' + esc(p.n) + '</div><div class="rl">' + esc(x[2]) + '</div></div><div class="st">' + pill(x[0] === 'This week' ? 'p-teal' : 'p-grey', x[0]) + '<small>' + esc(x[3]) + '</small></div></div>'; }).join('') + '</div>' +
+        cap('Contact sheet') + [['Teil on-call line', 'One number, 24 hours'], ['Raven on-call manager', 'Rota held by Raven'], ['Head of Marketing and Communications', 'Approves statements'], ['Named deputy', 'Approves when unavailable'], ['Executive on call', 'Senior spokesperson']].map(function (k) { return '<div class="kv"><span>' + esc(k[0]) + '</span><b>' + esc(k[1]) + '</b></div>'; }).join('') +
+        actions([['Test the protocol', 'test'], ['Call Teil on call', 'call', 'dark']]) + '</div>';
+      return out + '<div class="grid"><div>' + steps + '</div><div>' + rota + '</div></div>';
+    }
+    var rows = CRISIS.rows, r = selRow('inc', rows);
+    var left = '<div class="card">' + table('inc', CRISIS.cols, CRISIS.head, rows, function (x) {
+      return ['<span class="ref">' + x.ref + '</span>', tt(x.t, x.when + (x.ooh ? ' - out of hours' : '')), '<span class="m">' + esc(x.type) + '</span>', pill(x.sev[0], x.sev[1]), pill(x.st[0], x.st[1])];
+    }) + '<div class="sumbar"><div class="sumhd"><b>Incidents by type, last 24 months</b><span>INC-003 to INC-005 were imported from Raven\'s own records during mobilisation</span></div>' +
+      stack([['Fire', 2, '#C2261C'], ['Damp and mould', 2, '#00548B'], ['Flood', 1, '#008A88'], ['Vulnerable residents', 1, '#B26A00'], ['Building safety', 1, '#BDBDB6']]) +
+      note('Lessons from past incidents have already changed three templates and the contact sheet.') + '</div></div>';
+    var right = dtop(r.ref, pill(r.st[0], r.st[1])) + '<h2>' + esc(r.t) + '</h2><div class="meta">' + esc(r.s) + '</div>' +
+      boxes([['⚑', 'Type', r.type], ['◷', 'When', r.when], ['☾', 'Out of hours', r.ooh ? 'Yes' : 'No']]) +
+      cap('Timeline') + '<div class="timeline">' + r.tl.map(function (t) { return '<div><b>' + esc(t[0]) + '</b> ' + esc(t[1]) + '</div>'; }).join('') + '</div>' +
+      cap('What Raven said') + para(r.said) + cap('Lessons and changes made') + para(r.lessons) +
+      actions([['Open templates', 'templates'], ['Download review', 'review', 'dark']]);
+    return out + grid(left, right);
+  };
+
+  function fill(t) {
+    var v = S.vals[t.id] || {};
+    return t.x.replace(/\{(\w+)\}/g, function (m, k) { var f = t.f.filter(function (z) { return z[0] === k; })[0]; return v[k] != null ? v[k] : (f ? f[2] : m); });
+  }
+  R.templates = function () {
+    var g = S.f.templates || 'All';
+    var list = TPL.list.filter(function (t) { return g === 'All' || t.g === g; });
+    var t = TPL.list.filter(function (z) { return z.id === S.tpl; })[0] || TPL.list[0];
+    var v = S.vals[t.id] || {};
+    var left = '<div class="card"><div class="tgrid">' + list.map(function (x) {
+      return '<button type="button" class="tcard' + (x.id === t.id ? ' sel' : '') + '" data-tpl="' + x.id + '">' + thumb(x.ic) + '<div class="t">' + esc(x.t) + '</div><div class="s">' + esc(x.g) + ' - ' + esc(x.s) + '</div></button>';
+    }).join('') + '</div>' + note('Holding statements are agreed with Raven in advance, so a first statement can go out within 30 minutes of a call, at any hour.') + '</div>';
+    var right = dtop(t.g, pill(/Pre-approved/.test(t.s) ? 'p-grn' : 'p-grey', t.s)) + '<h2>' + esc(t.t) + '</h2><div class="meta">Fill in the details and the wording updates as you type.</div>' +
+      '<div class="form">' + t.f.map(function (f) { return '<div><label for="rvf-' + f[0] + '">' + esc(f[1]) + '</label><input id="rvf-' + f[0] + '" data-field="' + t.id + ':' + f[0] + '" value="' + esc(v[f[0]] != null ? v[f[0]] : f[2]) + '"></div>'; }).join('') + '</div>' +
+      '<div class="letter"><div class="lh"><img src="' + LOGO + '" alt="Raven Housing Trust"><span>' + esc(t.label) + '</span></div><div class="lb" id="rvLetter">' + esc(fill(t)) + '</div><div class="lf">Raven Housing Trust, Raven House, Redhill. 0300 123 3399. ravenht.org.uk</div></div>' +
+      actions([['Copy text', 'copy'], ['Send for approval', 'approve', 'dark']]);
+    return head('Templates', 'Statements, briefings and posts in Raven\'s voice and branding, ready in minutes.', TPL.stats) +
+      subrow('templates', [['all', 'Template library', TPL.list.length]], chips('templates', TPL.groups)) + grid(left, right);
+  };
+
+  R.people = function () {
+    var sub = S.sub.people || 'stake';
+    var data = sub === 'media' ? PEOPLE.media : sub === 'spokes' ? PEOPLE.spokes : PEOPLE.stake;
+    var key = 'pp-' + sub, r = selRow(key, data);
+    var rel = function (x) { return pill(PEOPLE.rel[x] || (x === 'Trained' ? 'p-grn' : 'p-amb'), x); };
+    var hd = sub === 'spokes' ? ['Spokesperson', 'Role', 'Training', 'Last used'] : sub === 'media' ? ['Outlet', 'Area', 'Relationship', 'Last contact'] : PEOPLE.head;
+    var left = '<div class="card">' + table(key, PEOPLE.cols, hd, data, function (x) {
+      return [tt(x.t, x.s), '<span class="m">' + esc(x.area) + '</span>', rel(x.rel), '<span class="m">' + esc(x.last) + '</span>'];
+    }) + note(sub === 'spokes' ? 'Media training is delivered once in the contract for around 20 senior staff, in three groups. Each spokesperson also gets one-to-one preparation before significant interviews.' :
+      sub === 'media' ? 'Contacts and notes belong to Raven, not to individuals, so relationships stay with Raven whoever is on the account.' :
+      'Covers Raven\'s core area and the nine local authorities that joined through the transfer from Orbit.') + '</div>';
+    var right = dtop(sub === 'spokes' ? 'Spokesperson' : sub === 'media' ? 'Media' : 'Stakeholder', rel(r.rel)) + '<h2>' + esc(r.t) + '</h2><div class="meta">' + esc(r.s) + '</div>' +
+      boxes([['⌖', sub === 'spokes' ? 'Role' : 'Area', r.area], ['◷', sub === 'spokes' ? 'Last used' : 'Last contact', r.last], ['➜', 'Next', r.next]]) +
+      cap(sub === 'spokes' ? 'Preparedness' : sub === 'media' ? 'What they cover' : 'Key interests') + para(r.interest) +
+      actions([['Log contact', 'log'], [sub === 'spokes' ? 'Book preparation' : 'Plan next contact', 'plan', 'dark']]);
+    return head('People', 'Stakeholders, journalists and Raven\'s spokespeople, with every contact logged.', PEOPLE.stats) +
+      subrow('people', [['stake', 'Stakeholders', PEOPLE.stake.length], ['media', 'Media contacts', PEOPLE.media.length], ['spokes', 'Spokespeople and training', PEOPLE.spokes.length]]) + grid(left, right);
+  };
+
+  R.social = function () {
+    var k = '<div class="kpis">' + SV.kpis.map(function (x) {
+      var pc = x[2] ? Math.round(x[1] / x[2] * 100) : 0;
+      return '<div class="kpi"><div class="l">' + esc(x[0]) + '</div><div class="v">' + x[1] + (x[2] ? ' <small>of ' + x[2] + '</small>' : '') + '</div><div class="bar"><i style="width:' + pc + '%"></i></div><div class="s">' + esc(x[3]) + '. ' + esc(x[4]) + '</div></div>';
+    }).join('') + '</div>';
+    var rows = SV.rows, r = selRow('sv', rows);
+    var left = '<div class="card">' + table('sv', SV.cols, SV.head, rows, function (x) {
+      return [tt(x.t, x.s), '<span class="m">' + esc(x.date) + '</span>', '<span class="m num">' + (x.n || '-') + '</span>', pill(x.st[0], x.st[1])];
+    }) + note('Every commitment is a contract KPI, reported quarterly and recorded on Raven\'s Social Value Offer Schedule.') + '</div>';
+    var right = dtop('Social value', pill(r.st[0], r.st[1])) + '<h2>' + esc(r.t) + '</h2><div class="meta">' + esc(r.s) + '</div>' +
+      boxes([['◷', 'Date', r.date], ['☺', 'People', r.n ? String(r.n) : 'To come'], ['◎', 'Counts towards', r.kpi]]) + cap('Outcomes and feedback') + para(r.out) +
+      actions([['Add evidence', 'evidence'], ['Quarterly report', 'review', 'dark']]);
+    return head('Social value', 'Commitments to Raven\'s customers and communities, tracked as contract KPIs.', null) + k +
+      '<div style="height:14px"></div>' + subrow('social', [['act', 'Activity log', rows.length]]) + grid(left, right);
+  };
+
+  R.reports = function () {
+    var m = '<div class="card">' + cap('Performance framework') + table('rp', 'minmax(0,1.6fr) minmax(0,1fr) 110px 96px', ['Measure', 'Target', 'This period', 'Status'], REP.measures, function (x) {
+      return [tt(x[0]), '<span class="m">' + esc(x[1]) + '</span>', '<span class="m"><b>' + esc(x[2]) + '</b></span>', pill(x[3], x[4])];
+    }) + note('Measures were agreed with Raven during mobilisation and focus on impact and value, not the volume of coverage.') + '</div>';
+    var days = '<div class="card">' + cap('Days delivered against plan') + '<div class="chart">' + REP.days.map(function (d) {
+      return '<div class="c"><b>' + d[2] + ' / ' + d[1] + '</b><div class="bars2" style="height:100px"><i class="plan" style="height:' + (d[1] * 14) + 'px;border-radius:6px 6px 2px 2px;display:block"></i><i style="height:' + (d[2] * 14) + 'px;background:#008A88;border-radius:6px 6px 2px 2px;display:block"></i></div><span>' + d[0] + '</span></div>';
+    }).join('') + '</div><div class="legend"><span><i style="background:#E3E3DE"></i>Planned</span><span><i style="background:#008A88"></i>Delivered</span></div>' +
+      cap('Coverage sentiment since April') + stack(REP.sentiment, 100) +
+      cap('Reports') + REP.reports.map(function (x) { return '<div class="kv"><span>' + esc(x[0]) + '</span><b><button type="button" class="btn" data-act="report">' + esc(x[1]) + '</button></b></div>'; }).join('') + '</div>';
+    return head('Reports', 'Activity, outcomes, learning and next steps, live between the monthly reports.', REP.stats) + '<div class="grid"><div>' + m + '</div><div>' + days + '</div></div>';
+  };
+
+  /* ── render and events ───────────────────────────────────── */
+  var nav = document.getElementById('rvNav');
+  function renderNav() {
+    nav.innerHTML = NAV.map(function (n) {
+      return '<button type="button" data-tab="' + n[0] + '" class="' + (S.tab === n[0] ? 'on' : '') + '">' + n[2] + esc(n[1]) + (n[3] ? '<span class="dot">' + n[3] + '</span>' : '') + '</button>';
+    }).join('');
+  }
+  var ask = document.getElementById('rvAskIn'), answer = document.getElementById('rvAnswer');
+  function render() {
+    renderNav();
+    view.innerHTML = R[S.tab]();
+    var q = ASK[S.tab === 'social' ? 'social' : S.tab];
+    ask.placeholder = q ? q[0] : 'Ask the toolkit';
+    answer.hidden = true;
+    var f = document.getElementById('rvBuilder');
+    if (f && lastH) f.style.height = lastH + 'px';
+  }
+  var toastEl = document.getElementById('rvToast'), tt0 = null;
+  function toast(t) {
+    toastEl.querySelector('span').textContent = t; toastEl.classList.add('on');
+    clearTimeout(tt0); tt0 = setTimeout(function () { toastEl.classList.remove('on'); }, 2600);
+  }
+  var MSG = {
+    approve: 'Approved and sent on. Logged in the toolkit.', back: 'Sent back to Teil with your comments.',
+    plan: 'Added to the plan.', monitor: 'Marked as monitor only.', brief: 'Briefing requested from Teil.',
+    newenq: 'In the live toolkit this opens a new enquiry form.', newinc: 'In the live toolkit this opens the incident log and calls the on-call lead.',
+    test: 'Protocol test booked with the Head of Marketing and Communications.', call: 'In the live toolkit this dials the Teil on-call line.',
+    review: 'Example: reviews and reports download as Raven-branded PDFs.', report: 'Example: reports download as Raven-branded PDFs.',
+    coverage: 'Example: coverage opens with the published article.', log: 'Contact logged.', evidence: 'Evidence added.'
+  };
+
+  root.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-tab],[data-sub],[data-row],[data-filter],[data-act],[data-tpl]');
+    if (!el || !root.contains(el)) return;
+    if (el.hasAttribute('data-tab')) { S.tab = el.getAttribute('data-tab'); }
+    if (el.hasAttribute('data-sub')) { var s = el.getAttribute('data-sub').split(':'); S.sub[s[0]] = s[1]; if (!el.hasAttribute('data-tab') && s[0] !== S.tab) S.tab = s[0]; }
+    if (el.hasAttribute('data-tab') || el.hasAttribute('data-sub')) { render(); if (el.closest('.nav')) window.scrollTo({ top: root.getBoundingClientRect().top + window.scrollY - 10, behavior: 'smooth' }); return; }
+    if (el.hasAttribute('data-row')) {
+      var r = el.getAttribute('data-row').split(':'); S.sel[r[0]] = +r[1]; render();
+      if (window.innerWidth < 1180) { var d = view.querySelector('.detail'); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      return;
+    }
+    if (el.hasAttribute('data-filter')) { var f = el.getAttribute('data-filter').split(':'); S.f[f[0]] = f.slice(1).join(':'); S.sel[{ horizon: 'hz', calendar: 'cal' }[f[0]]] = 0; render(); return; }
+    if (el.hasAttribute('data-tpl')) { S.tpl = el.getAttribute('data-tpl'); render(); return; }
+    var a = el.getAttribute('data-act');
+    if (a === 'close') { var row = view.querySelector('.row.sel'); if (row) row.classList.remove('sel'); return; }
+    if (a === 'graphic') { S.sub.linkedin = 'graphic'; render(); return; }
+    if (a === 'perf') { S.sub.linkedin = 'perf'; render(); return; }
+    if (a === 'templates') { S.tab = 'templates'; render(); return; }
+    if (a === 'copy') {
+      var txt = (document.getElementById('rvLetter') || {}).textContent || '';
+      var done = function () { toast('Copied. Paste it wherever you need it.'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, done); else done();
+      return;
+    }
+    if (MSG[a]) toast(MSG[a]);
+  });
+  root.addEventListener('keydown', function (e) {
+    var row = e.target.closest && e.target.closest('[data-row]');
+    if (row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); row.click(); }
+  });
+  root.addEventListener('input', function (e) {
+    var k = e.target.getAttribute('data-field');
+    if (k) {
+      var p = k.split(':'); (S.vals[p[0]] = S.vals[p[0]] || {})[p[1]] = e.target.value;
+      var t = TPL.list.filter(function (z) { return z.id === p[0]; })[0];
+      var out = document.getElementById('rvLetter'); if (t && out) out.textContent = fill(t);
+      return;
+    }
+    if (e.target.id === 'rvSearch') {
+      var q = e.target.value.toLowerCase();
+      view.querySelectorAll('.row,.tcard').forEach(function (r) { r.style.display = !q || r.textContent.toLowerCase().indexOf(q) > -1 ? '' : 'none'; });
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && !/input|textarea|select/i.test((document.activeElement || {}).tagName || '')) { var s = document.getElementById('rvSearch'); if (s && s.offsetParent) { e.preventDefault(); s.focus(); } }
+  });
+  document.getElementById('rvAsk').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var q = ASK[S.tab] || ASK.overview, typed = ask.value.trim();
+    answer.innerHTML = '<button type="button" class="x" aria-label="Close">&times;</button><b>' + esc(typed || q[0]) + '</b><br>' +
+      esc(typed && typed !== q[0] ? 'Example answer for this section. ' + q[1] : q[1]) +
+      '<div style="margin-top:8px;font-size:11px;color:#7A7E86">In the live toolkit, answers come from Raven\'s own logs, coverage and plans.</div>';
+    answer.hidden = false; ask.value = '';
+    answer.querySelector('.x').addEventListener('click', function () { answer.hidden = true; });
+  });
+
+  /* the graphic builder reports its height; desktop widths fill the window */
+  var lastH = 0;
+  window.addEventListener('message', function (e) {
+    var d = e.data; if (!d || !d.ravenBuilderHeight) return;
+    var f = document.getElementById('rvBuilder'); if (!f) return;
+    lastH = d.wide ? Math.max(760, Math.min(window.innerHeight - 40, 980)) : Math.max(600, d.ravenBuilderHeight);
+    f.style.height = lastH + 'px';
+  });
+
+  render();
+})();
+
+</script>
