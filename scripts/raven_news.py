@@ -17,7 +17,11 @@ from datetime import datetime, timedelta, timezone
 
 UA = 'Mozilla/5.0 (compatible; TeilHorizonScan/1.0; +https://teil.uk)'
 NOW = datetime.now(timezone.utc)
-MAX_AGE = timedelta(days=7)
+MAX_AGE = {'Raven': 30, 'Political': 30}   # days; everything else 7
+CAP = {'Raven': 10, 'Local': 15, 'Political': 10, 'National': 12, 'Trade': 15}
+JOBS = re.compile(r'\b(jobs?|vacanc\w*|full time|part time|salary|recruiting for)\b|\|\s*\d{5,}|\d{6,}', re.I)
+HOUSING = re.compile(r'hous|home|tenant|resident|landlord|damp|mould|repair|rent|council|regulat|estate|flat|ombudsman|evict|homeless|retrofit|building safety|cladding|fire', re.I)
+OFFTOPIC = re.compile(r'€|\bTD\b|Ireland|Irish|Scotland|Scottish|Wales|Welsh|Northern Ireland|by-election|college', re.I)
 
 # (scope, area, search) - Google News, last 7 days
 GOOGLE = [
@@ -67,7 +71,8 @@ def parse_date(s):
 
 
 def google(scope, area, q):
-    url = 'https://news.google.com/rss/search?' + urllib.parse.urlencode({'q': q + ' when:7d', 'hl': 'en-GB', 'gl': 'GB', 'ceid': 'GB:en'})
+    days = MAX_AGE.get(scope, 7)
+    url = 'https://news.google.com/rss/search?' + urllib.parse.urlencode({'q': q + ' when:%dd' % days, 'hl': 'en-GB', 'gl': 'GB', 'ceid': 'GB:en'})
     root = ET.fromstring(get(url))
     out = []
     for it in root.iter('item'):
@@ -76,6 +81,7 @@ def google(scope, area, q):
         source = clean(src_el.text) if src_el is not None else ''
         if source and title.endswith(' - ' + source):
             title = title[: -len(source) - 3]
+        title = re.sub(r'^(News|Home|Opinion|Analysis|Insight)\s+-\s+', '', title)
         out.append({'t': title, 'src': source or 'Google News', 'url': it.findtext('link') or '',
                     'd': parse_date(it.findtext('pubDate')), 'scope': scope, 'area': area})
     return out
@@ -115,7 +121,17 @@ def main(path):
     items.sort(key=lambda x: (order.get(x['scope'], 9), -(x['d'].timestamp() if x['d'] else 0)))
     for it in items:
         k = key(it['t'])
-        if not it['t'] or k in seen or not it['d'] or NOW - it['d'] > MAX_AGE:
+        if not it['t'] or k in seen or not it['d'] or NOW - it['d'] > timedelta(days=MAX_AGE.get(it['scope'], 7)):
+            continue
+        t = it['t']
+        if JOBS.search(t) or re.match(r'(sign in|log in|subscribe)\b', t, re.I) or len(t.split()) < 4 or 'Inside Housing Living' in it['src']:
+            continue
+        if it['scope'] in ('Local', 'National') and (not HOUSING.search(t) or OFFTOPIC.search(t)):
+            continue
+        if it['scope'] == 'Trade' and OFFTOPIC.search(t):
+            continue
+        per = sum(1 for x in keep if x['scope'] == it['scope'])
+        if per >= CAP.get(it['scope'], 10):
             continue
         seen.add(k)
         it['d'] = it['d'].strftime('%Y-%m-%dT%H:%M:%SZ')
