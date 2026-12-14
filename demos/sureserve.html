@@ -1967,13 +1967,13 @@ footer.sections,
 </script>
 
 <script>
-/* The date, top right, DD.MM.YYYY - the hub's format. */
+/* The date, top right, in words - e.g. 14 December. */
 (function () {
   var el = document.getElementById("tx-today");
   if (!el) return;
   var d = new Date();
-  var p = function (n) { return (n < 10 ? "0" : "") + n; };
-  el.textContent = p(d.getDate()) + "." + p(d.getMonth() + 1) + "." + d.getFullYear();
+  var m = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  el.textContent = d.getDate() + " " + m[d.getMonth()];
 })();
 </script>
 
