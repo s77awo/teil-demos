@@ -717,7 +717,7 @@ var ASK = {
   var root = document.getElementById('rvx');
   if (!root) return;
   var view = document.getElementById('rvView');
-  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261215015225';
+  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261215015736';
   var LOGO = root.querySelector('.brand img').src;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -857,7 +857,7 @@ var ASK = {
   function liSave() {
     try {
       var keep = LINKEDIN.rows.filter(function (r) { return r.mine || r.edited; }).map(function (r) {
-        return { ref: r.ref, t: r.t, s: r.s, off: r.off, time: r.time, st: r.st, img: r.img, head: r.head, copy: r.copy, gfx: r.gfx || null, mine: !!r.mine, edited: true };
+        return { ref: r.ref, t: r.t, s: r.s, off: r.off, time: r.time, st: r.st, img: r.img, head: r.head, copy: r.copy, gfx: r.gfx || null, mine: !!r.mine, edited: true, at: r.at || null };
       });
       localStorage.setItem(LI_KEY, JSON.stringify(keep));
     } catch (e) {}
@@ -925,7 +925,8 @@ var ASK = {
   }
   function liQueueHtml() {
     var rows = LINKEDIN.rows;
-    var by = function (ss) { return rows.filter(function (x) { return ss.indexOf(x.st[1]) > -1; }).sort(function (a, b) { return a.off - b.off; }); };
+    /* newest additions first, then everything else by date */
+    var by = function (ss) { return rows.filter(function (x) { return ss.indexOf(x.st[1]) > -1; }).sort(function (a, b) { return ((b.at || 0) - (a.at || 0)) || (a.off - b.off); }); };
     return '<div class="cardh"><h3>Queue</h3><span>Click a post to see it in full</span></div>' +
       liGroup('Awaiting approval', by(['Changes requested', 'Awaiting approval']), 'Nothing waiting for Raven.', 'with Raven') +
       liGroup('Approved', by(['Approved']), 'Nothing waiting to be scheduled.', 'to be scheduled') +
@@ -951,13 +952,13 @@ var ASK = {
     if (d.ravenSubmit) {
       var p = d.ravenSubmit, r = S.liedit && liFind(S.liedit);
       if (r) {
-        r.t = p.title || r.t; r.copy = p.copy; r.gfx = p.url; r.edited = true;
+        r.t = p.title || r.t; r.copy = p.copy; r.gfx = p.url; r.edited = true; r.at = Date.now();
         liSetStatus(r, 'Awaiting approval');
         toast('Updated and sent to Raven for approval.');
       } else {
         var n = 1; while (liFind('NEW-' + n)) n++;
         r = { ref: 'NEW-' + n, t: p.title || p.headline || 'New Post', s: p.kicker || 'Knowing our customers', off: 3, time: '8:30am',
-          st: [LI_ST['Awaiting approval'], 'Awaiting approval'], img: '#008A88', head: '', copy: p.copy, gfx: p.url, mine: true };
+          st: [LI_ST['Awaiting approval'], 'Awaiting approval'], img: '#008A88', head: '', copy: p.copy, gfx: p.url, mine: true, at: Date.now() };
         LINKEDIN.rows.push(r); liSave();
         toast('Added to the queue for Raven\'s approval.');
       }
