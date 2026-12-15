@@ -660,6 +660,10 @@ html.rvx-app .sqs-cookie-banner-v2,html.rvx-app .sqs-cookie-banner-v2-cta-contai
 #rvx.short .band .brand img{height:52px}
 @media (max-width:760px){#rvx .band .brand img{height:50px}}
 #rvx.fit:not(.short) .ovpost .ovgfx{min-height:322px}
+#rvx .band .bandeg{position:absolute;right:40px;bottom:28px;margin:0;z-index:2}
+#rvx.short .band .bandeg{bottom:19px}
+@media (max-width:1300px) and (min-width:761px){#rvx .band .nav{padding-right:120px}}
+@media (max-width:760px){#rvx .band .bandeg{top:22px;bottom:auto;right:16px}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -674,6 +678,7 @@ html.rvx-app .sqs-cookie-banner-v2,html.rvx-app .sqs-cookie-banner-v2-cta-contai
     </div>
     <div class="bandmid"><div class="bandhi"><div class="kick" id="rvKick"></div><h1 id="rvHi"></h1><div class="bandacts" id="rvActs"></div></div><div class="bandside" id="rvSide"></div></div>
     <nav class="nav" id="rvNav" aria-label="Toolkit sections"></nav>
+    <span class="egb bandeg">Example data</span>
   </header>
   <div class="shell">
     <div id="rvView"></div>
@@ -1030,7 +1035,7 @@ var ASK = {
   var root = document.getElementById('rvx');
   if (!root) return;
   var view = document.getElementById('rvView');
-  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261215133036';
+  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261215133714';
   var LOGO = root.querySelector('.brand img').src;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -1584,7 +1589,7 @@ var ASK = {
   var nav = document.getElementById('rvNav');
   function renderHi() {
     var now = new Date(), hr = now.getHours(), k = document.getElementById('rvKick'), h = document.getElementById('rvHi');
-    if (k) k.innerHTML = '<span class="egb">Example data</span>' + esc(now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', ''));
+    if (k) k.innerHTML = esc(now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', ''));
     if (h) h.innerHTML = (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + ', <em>Raven</em>';
   }
   function renderNav() {
