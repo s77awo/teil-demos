@@ -909,7 +909,7 @@ var ASK = {
   var root = document.getElementById('rvx');
   if (!root) return;
   var view = document.getElementById('rvView');
-  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261215130456';
+  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261215130922';
   var LOGO = root.querySelector('.brand img').src;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -1478,13 +1478,23 @@ var ASK = {
     hideCookies();
     try { new MutationObserver(hideCookies).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
   }
+  /* Overview: the horizon scan ends level with the bottom of the graphic */
+  function ovAlign() {
+    var m = view.querySelector('.ovmain'), g = view.querySelector('.ovpost .ovgfx');
+    if (!m || !g) return;
+    m.style.gridTemplateRows = '';
+    if (window.innerWidth < 1180) return;
+    var h = Math.round(g.getBoundingClientRect().bottom - m.getBoundingClientRect().top);
+    if (h > 120) m.style.gridTemplateRows = h + 'px minmax(0,1fr)';
+  }
   function fit() {
     var on = S.tab === 'overview' && window.innerWidth >= 1180 && window.innerHeight >= 600;
     root.classList.toggle('fit', on);
-    if (!on) { if (!APP) root.style.height = ''; root.classList.remove('short'); return; }
+    if (!on) { if (!APP) root.style.height = ''; root.classList.remove('short'); ovAlign(); return; }
     var hgt = APP ? window.innerHeight : Math.max(560, window.innerHeight - (root.getBoundingClientRect().top + window.scrollY));
     if (!APP) root.style.height = hgt + 'px';
     root.classList.toggle('short', hgt < 840);
+    ovAlign();
   }
   function render() {
     renderNav();
