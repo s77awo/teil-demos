@@ -303,6 +303,11 @@
 #rvx .ovcard .cardh.ovh{height:34px;margin-bottom:12px}
 #rvx .ovcard .cardh.ovh h3{font-size:13px;line-height:20px;height:20px;display:flex;align-items:center}
 #rvx .ovcard .cardh.ovh .eg{margin-left:6px}
+/* news and LinkedIn rows line up across the two cards */
+#rvx .ovcard .ovf{height:32px;margin:0 0 10px;padding:0;display:flex;align-items:center;flex:none}
+#rvx .ovcard .cap.ovf{margin-top:0}
+#rvx .nrow,#rvx .lrow{height:48px;margin-bottom:5px;padding-top:0;padding-bottom:0}
+#rvx .ovcard .lcap2{height:48px;margin:0 0 5px;display:flex;align-items:flex-end;padding-bottom:7px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -365,9 +370,9 @@ var LINKEDIN = {
   stats:[['Followers','8,420','+126'],['Impressions this month','41.2K','+18%'],['Engagement rate','5.4%','+0.6 pts'],['Posts this month','9/12','']],
   /* off = days from today, so the plan always looks current */
   rows:[
-    {ref:'LI-118',t:'Welcome to Raven, Worthing',s:'Knowing our customers',off:1,time:'8:30am',st:['p-amb','Raven review'],img:'#008A88',head:'Welcome to Raven, Worthing',
+    {ref:'LI-118',t:'Welcome to Raven, Worthing',s:'Knowing our customers',off:1,time:'8:30am',st:['p-teal','Scheduled'],img:'#008A88',head:'Welcome to Raven, Worthing',
      copy:'Welcome to Raven, Worthing.\n\nThis month our neighbourhood team met customers in Worthing who joined us from Orbit. Your local team is here to help, and you can reach us on 0300 123 3399.\n\n#RavenHousingTrust #SocialHousing #Sussex'},
-    {ref:'LI-119',t:'720 homes with solar panels',s:'Good quality homes',off:3,time:'12:00pm',st:['p-grey','Draft'],img:'#00548B',head:'720 homes, warmer for less',
+    {ref:'LI-119',t:'720 homes with solar panels',s:'Good quality homes',off:3,time:'12:00pm',st:['p-teal','Scheduled'],img:'#00548B',head:'720 homes, warmer for less',
      copy:'720 homes, warmer for less.\n\nSolar panels are now fitted to over 720 Raven homes, and a further 300 homes will be retrofitted by 2028. We asked three customers what difference it has made.\n\n➡️ Read their stories: [link]\n\n#RavenHousingTrust #NetZero #Retrofit'},
     {ref:'LI-120',t:'Winter ready: keeping homes warm',s:'Good quality homes',off:6,time:'8:30am',st:['p-teal','Scheduled'],img:'#008A88',head:'Winter ready',
      copy:'Winter ready.\n\nOur teams have serviced heating systems in over 6,000 homes this year. If your heating stops working, call us on 0300 123 3399, day or night.\n\n#RavenHousingTrust #WarmHomes'},
@@ -749,7 +754,7 @@ var ASK = {
     var dl = LIVE.data, items = dl ? dl.items : [], f = S.f.ov || 'All';
     var list = items.filter(function (x) { return f === 'All' || x.scope === f; }).slice(0, 30);
     var news = '<div class="card ovcard"><div class="cardh ovh"><h3>Live horizon scan <span class="eg" style="color:#00736F;background:#E4F3F2">Live</span></h3><button class="btn" data-tab="horizon">Open horizon scan</button></div>' +
-      '<div class="filters" style="margin:0 0 10px;padding:0">' + chips('ov', ['All', 'Raven', 'Local', 'Political', 'National', 'Trade']) + '<span id="rvUpd" style="margin-left:auto;font-size:11px;color:#7A7E86">' + (dl ? esc(updText()) : 'Loading...') + '</span></div>' +
+      '<div class="filters ovf">' + chips('ov', ['All', 'Raven', 'Local', 'Political', 'National', 'Trade']) + '<span id="rvUpd" style="margin-left:auto;font-size:11px;color:#7A7E86">' + (dl ? esc(updText()) : 'Loading...') + '</span></div>' +
       '<div class="scrollbox">' + (!dl ? '<p class="body">' + (LIVE.err ? 'The live scan could not be reached just now. It will try again in 5 minutes.' : 'Loading the latest headlines...') + '</p>' :
         list.length ? list.map(function (x) {
           return '<a class="nrow" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + pill(SCOPE[x.scope] || 'p-grey', x.scope) +
@@ -763,8 +768,8 @@ var ASK = {
         '<span class="nt"><b>' + esc(x.t) + '</b><small>' + esc(dayL(x.off)) + ', ' + esc(x.time) + '</small></span><span class="na">' + right + '</span></button>';
     };
     var link = '<div class="card ovcard"><div class="cardh ovh"><h3>LinkedIn</h3><button class="btn" data-tab="linkedin">Open LinkedIn</button></div><div class="scrollbox">' +
-      '<div class="cap" style="margin-top:0">Next scheduled</div>' + nxt.map(function (x) { return li(x, pill(x.st[0], x.st[1])); }).join('') +
-      '<div class="cap">Latest posts</div>' + pub.map(function (x) { return li(x, '<b>' + esc(x.views) + '</b> views - ' + esc(x.eng)); }).join('') + '</div></div>';
+      '<div class="cap ovf">Next scheduled</div>' + nxt.map(function (x) { return li(x, pill(x.st[0], x.st[1])); }).join('') +
+      '<div class="cap lcap2">Latest posts</div>' + pub.map(function (x) { return li(x, '<b>' + esc(x.views) + '</b> views - ' + esc(x.eng)); }).join('') + '</div></div>';
     var tri = '<div class="tri">' +
       '<div class="card mini"><div class="cardh"><h3>Horizon flags today</h3><button class="btn" data-tab="horizon" data-sub="horizon:news">Open</button></div>' + HORIZON.rows.slice(0, 3).map(function (h) { return '<div class="li">' + pill(HORIZON.rec[h.rec], h.rec) + '<div><div class="t">' + esc(h.t) + '</div><div class="s">' + esc(h.s) + '</div></div></div>'; }).join('') + '</div>' +
       '<div class="card mini"><div class="cardh"><h3>Next in the calendar</h3><button class="btn" data-tab="calendar">Open</button></div>' + CAL.rows.filter(function (c) { return c.st !== 'Done'; }).slice(0, 3).map(function (c) { return '<div class="li">' + pill(CAL.type[c.type], c.type) + '<div><div class="t">' + esc(c.t) + '</div><div class="s">' + esc(c.d) + '</div></div></div>'; }).join('') + '</div>' +
