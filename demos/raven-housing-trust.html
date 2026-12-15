@@ -794,7 +794,7 @@ var ASK = {
     }
     var rows = LINKEDIN.rows, r = selRow('li', rows);
     var left = '<div class="card">' + table('li', LINKEDIN.cols, LINKEDIN.head, rows, function (x) {
-      return ['<span class="ref">' + x.ref + '</span>', tt(x.t, x.s, thumb('in', x.img, '#fff')), '<span class="m">' + esc(dayL(x.off)) + '</span>', pill(x.st[0], x.st[1])];
+      return ['<span class="ref">' + x.ref + '</span>', tt(x.t, x.s, thumb('in', '#00548B', '#fff')), '<span class="m">' + esc(dayL(x.off)) + '</span>', pill(x.st[0], x.st[1])];
     }) + '<div class="sumbar"><div class="sumhd"><b>June posts by Raven outcome</b><span>Every post is linked to one of Raven\'s three outcomes</span></div>' +
       stack([['Knowing our customers', 4, '#008A88'], ['Good quality homes', 3, '#00548B'], ['More affordable homes', 2, '#D60057'], ['One Raven', 3, '#BDBDB6']]) +
       note('The content plan is shared with the Customer Communications Manager so corporate and customer posts never clash.') + '</div></div>';
