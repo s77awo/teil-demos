@@ -300,6 +300,9 @@
 #rvx.short .head{margin:10px 0 8px}
 @media (max-width:1400px) and (min-width:761px){#rvx .nav button{padding:6px 8px;gap:5px}#rvx .brand span{display:none}}
 @media (max-width:1320px) and (min-width:761px){#rvx .nav button svg{display:none}}
+#rvx .ovcard .cardh.ovh{height:34px;margin-bottom:12px}
+#rvx .ovcard .cardh.ovh h3{font-size:13px;line-height:20px;height:20px;display:flex;align-items:center}
+#rvx .ovcard .cardh.ovh .eg{margin-left:6px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -745,9 +748,8 @@ var ASK = {
     /* live horizon scan */
     var dl = LIVE.data, items = dl ? dl.items : [], f = S.f.ov || 'All';
     var list = items.filter(function (x) { return f === 'All' || x.scope === f; }).slice(0, 30);
-    var news = '<div class="card ovcard"><div class="cardh"><h3>Live horizon scan <span class="eg" style="color:#00736F;background:#E4F3F2">Live</span></h3>' +
-      '<span id="rvUpd">' + (dl ? esc(updText()) : 'Loading...') + '</span></div>' +
-      '<div class="filters" style="margin:0 0 10px;padding:0">' + chips('ov', ['All', 'Raven', 'Local', 'Political', 'National', 'Trade']) + '<button class="btn" data-tab="horizon" style="margin-left:auto">Open horizon scan</button></div>' +
+    var news = '<div class="card ovcard"><div class="cardh ovh"><h3>Live horizon scan <span class="eg" style="color:#00736F;background:#E4F3F2">Live</span></h3><button class="btn" data-tab="horizon">Open horizon scan</button></div>' +
+      '<div class="filters" style="margin:0 0 10px;padding:0">' + chips('ov', ['All', 'Raven', 'Local', 'Political', 'National', 'Trade']) + '<span id="rvUpd" style="margin-left:auto;font-size:11px;color:#7A7E86">' + (dl ? esc(updText()) : 'Loading...') + '</span></div>' +
       '<div class="scrollbox">' + (!dl ? '<p class="body">' + (LIVE.err ? 'The live scan could not be reached just now. It will try again in 5 minutes.' : 'Loading the latest headlines...') + '</p>' :
         list.length ? list.map(function (x) {
           return '<a class="nrow" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + pill(SCOPE[x.scope] || 'p-grey', x.scope) +
@@ -760,7 +762,7 @@ var ASK = {
       return '<button type="button" class="lrow" data-lipost="' + x.ref + '"><span class="thumb" style="background:' + x.img + ';color:#fff;font-size:10px;font-weight:700">in</span>' +
         '<span class="nt"><b>' + esc(x.t) + '</b><small>' + esc(dayL(x.off)) + ', ' + esc(x.time) + '</small></span><span class="na">' + right + '</span></button>';
     };
-    var link = '<div class="card ovcard"><div class="cardh"><h3>LinkedIn</h3><button class="btn" data-tab="linkedin">Open LinkedIn</button></div><div class="scrollbox">' +
+    var link = '<div class="card ovcard"><div class="cardh ovh"><h3>LinkedIn</h3><button class="btn" data-tab="linkedin">Open LinkedIn</button></div><div class="scrollbox">' +
       '<div class="cap" style="margin-top:0">Next scheduled</div>' + nxt.map(function (x) { return li(x, pill(x.st[0], x.st[1])); }).join('') +
       '<div class="cap">Latest posts</div>' + pub.map(function (x) { return li(x, '<b>' + esc(x.views) + '</b> views - ' + esc(x.eng)); }).join('') + '</div></div>';
     var tri = '<div class="tri">' +
