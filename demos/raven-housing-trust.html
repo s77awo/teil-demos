@@ -759,7 +759,7 @@ var ASK = {
     var pub = LINKEDIN.rows.filter(function (x) { return x.off < 0; }).sort(function (a, b) { return b.off - a.off; }).slice(0, 5);
     var nxt = LINKEDIN.rows.filter(function (x) { return x.off >= 0; }).sort(function (a, b) { return a.off - b.off; }).slice(0, 3);
     var li = function (x, right) {
-      return '<button type="button" class="lrow" data-lipost="' + x.ref + '"><span class="thumb" style="background:' + x.img + ';color:#fff;font-size:10px;font-weight:700">in</span>' +
+      return '<button type="button" class="lrow" data-lipost="' + x.ref + '"><span class="thumb" style="background:#00548B;color:#fff;font-size:10px;font-weight:700">in</span>' +
         '<span class="nt"><b>' + esc(x.t) + '</b><small>' + esc(dayL(x.off)) + ', ' + esc(x.time) + '</small></span><span class="na">' + right + '</span></button>';
     };
     var link = '<div class="card ovcard"><div class="cardh ovh"><h3>LinkedIn</h3><button class="btn" data-tab="linkedin">Open LinkedIn</button></div><div class="scrollbox">' +
