@@ -345,6 +345,16 @@ html.rvx-app .sqs-cookie-banner-v2,html.rvx-app .sqs-cookie-banner-v2-cta-contai
 #rvx .liedit b{display:block;font-size:12.5px;margin-bottom:2px}
 #rvx .liedit span{display:block;font-size:11.5px;color:var(--mute)}
 #rvx .liedit em{display:block;font-style:normal;font-size:11.5px;color:var(--ink2);margin-top:6px;white-space:pre-wrap}
+#rvx img.lthumb{width:28px;height:28px;border-radius:5px;object-fit:cover;flex:none;display:block}
+#rvx .ligroup .cap .capsub{font-weight:500;text-transform:none;letter-spacing:0;color:var(--mute2)}
+#rvx .editlbl{font-size:12px;color:var(--mute);font-weight:500}
+#rvx .ligroup .lrow.editing{box-shadow:inset 3px 0 0 var(--teal)}
+#rvx .lisched{display:flex;align-items:flex-end;gap:10px;margin:12px 0 2px;padding:10px;border:1px solid #BFE3E0;border-radius:10px;background:var(--tealbg2);flex-wrap:wrap}
+#rvx .lisched .form{display:flex;gap:10px;margin:0;flex:1;min-width:0}
+#rvx .lisched .form>div{flex:1;min-width:120px}
+#rvx #liQueue .cardh{margin-bottom:4px}
+#rvx #liQueue .lexp .lgfx{max-width:360px;margin:0 auto 10px}
+#rvx #liQueue .lexp .li{aspect-ratio:auto;height:160px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -407,13 +417,13 @@ var LINKEDIN = {
   stats:[['Followers','8,420','+126'],['Impressions this month','41.2K','+18%'],['Engagement rate','5.4%','+0.6 pts'],['Posts this month','9/12','']],
   /* off = days from today, so the plan always looks current */
   rows:[
-    {ref:'LI-121',t:'Christmas And New Year Opening Hours',s:'Knowing our customers',off:2,time:'12:00pm',st:['p-amb','Awaiting review'],img:'#008A88',head:'Here over the holidays',
+    {ref:'LI-121',t:'Christmas And New Year Opening Hours',s:'Knowing our customers',off:2,time:'12:00pm',st:['p-amb','Awaiting approval'],img:'#008A88',head:'Here over the holidays',
      copy:'Here over the holidays.\n\nOur offices close from 24 December and reopen on 2 January. Our emergency repairs line stays open on 0300 123 3399, day or night.\n\n#RavenHousingTrust'},
-    {ref:'LI-122',t:'Retrofit Works Start In Redhill',s:'Good quality homes',off:8,time:'8:30am',st:['p-amb','Awaiting review'],img:'#008A88',head:'Warmer homes in Redhill',
+    {ref:'LI-122',t:'Retrofit Works Start In Redhill',s:'Good quality homes',off:8,time:'8:30am',st:['p-amb','Awaiting approval'],img:'#008A88',head:'Warmer homes in Redhill',
      copy:'Warmer homes in Redhill.\n\nThis month we start insulation and heating upgrades to 40 homes in Redhill, part of our programme to retrofit 300 homes by 2028.\n\n➡️ Find out more: [link]\n\n#RavenHousingTrust #Retrofit #NetZero'},
-    {ref:'LI-123',t:'Gas Safety: What To Do If You Smell Gas',s:'Knowing our customers',off:14,time:'8:30am',st:['p-grey','Draft'],img:'#008A88',head:'If you smell gas',
+    {ref:'LI-123',t:'Gas Safety: What To Do If You Smell Gas',s:'Knowing our customers',off:14,time:'8:30am',st:['p-navy','Approved'],img:'#008A88',head:'If you smell gas',
      copy:'If you smell gas.\n\n[Three short steps, then the National Gas Emergency number and our repairs line.]\n\n#RavenHousingTrust #GasSafety'},
-    {ref:'LI-124',t:'Meet Your Neighbourhood Officer',s:'One Raven',off:16,time:'12:00pm',st:['p-grey','Draft'],img:'#008A88',head:'Meet your neighbourhood officer',
+    {ref:'LI-124',t:'Meet Your Neighbourhood Officer',s:'One Raven',off:16,time:'12:00pm',st:['p-navy','Approved'],img:'#008A88',head:'Meet your neighbourhood officer',
      copy:'Meet [first name], neighbourhood officer for [area].\n\n[One line on what they do for customers and what they enjoy about it.]\n\n#OneRaven #RavenHousingTrust'},
     {ref:'LI-118',t:'Welcome To Raven, Worthing',s:'Knowing our customers',off:1,time:'8:30am',st:['p-teal','Scheduled'],img:'#008A88',head:'Welcome to Raven, Worthing',
      copy:'Welcome to Raven, Worthing.\n\nThis month our neighbourhood team met customers in Worthing who joined us from Orbit. Your local team is here to help, and you can reach us on 0300 123 3399.\n\n#RavenHousingTrust #SocialHousing #Sussex'},
@@ -707,7 +717,7 @@ var ASK = {
   var root = document.getElementById('rvx');
   if (!root) return;
   var view = document.getElementById('rvView');
-  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261215013936';
+  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261215015225';
   var LOGO = root.querySelector('.brand img').src;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -839,8 +849,11 @@ var ASK = {
     return head(hi, day, OVERVIEW.stats) + '<div class="ovgrid">' + news + link + '</div>' + tri;
   };
 
-  /* ── LinkedIn: posts built here are kept in this browser ─────── */
-  var LI_KEY = 'raven-toolkit-linkedin-v1', LI_ST = { 'Draft': 'p-grey', 'Awaiting review': 'p-amb', 'Scheduled': 'p-teal', 'Published': 'p-grn' };
+  /* ── LinkedIn: create on the left, queue on the right ───────────
+     Posts made here are kept in this browser for the demo. */
+  var LI_KEY = 'raven-toolkit-linkedin-v2';
+  var LI_ST = { 'Awaiting approval': 'p-amb', 'Changes requested': 'p-red', 'Approved': 'p-navy', 'Scheduled': 'p-teal', 'Published': 'p-grn' };
+  var LI_TIMES = ['8:30am', '12:00pm', '5:00pm'];
   function liSave() {
     try {
       var keep = LINKEDIN.rows.filter(function (r) { return r.mine || r.edited; }).map(function (r) {
@@ -851,8 +864,7 @@ var ASK = {
   }
   (function liLoad() {
     try {
-      var saved = JSON.parse(localStorage.getItem(LI_KEY) || '[]');
-      saved.forEach(function (sv) {
+      JSON.parse(localStorage.getItem(LI_KEY) || '[]').forEach(function (sv) {
         var r = LINKEDIN.rows.filter(function (x) { return x.ref === sv.ref; })[0];
         if (r) { for (var k in sv) r[k] = sv[k]; } else if (sv.mine) LINKEDIN.rows.push(sv);
       });
@@ -860,110 +872,106 @@ var ASK = {
   })();
   function liFind(ref) { return LINKEDIN.rows.filter(function (x) { return x.ref === ref; })[0]; }
   function liSetStatus(r, s) { r.st = [LI_ST[s], s]; r.edited = true; liSave(); }
-  function liNew(fromGfx) {
-    var n = 1; while (liFind('NEW-' + n)) n++;
-    var r = { ref: 'NEW-' + n, t: fromGfx && fromGfx.headline ? fromGfx.headline : 'New Post', s: fromGfx && fromGfx.kicker ? fromGfx.kicker : 'Knowing our customers',
-      off: 7, time: '8:30am', st: ['p-grey', 'Draft'], img: '#008A88', head: '', copy: '', gfx: fromGfx ? fromGfx.url : null, mine: true };
-    LINKEDIN.rows.push(r); liSave(); return r;
-  }
-  function liEditable(r) { return r.st[1] === 'Draft' || r.st[1] === 'Awaiting review'; }
+  function liBuilder() { var f = document.getElementById('rvBuilder'); return f && f.contentWindow; }
+  function liTell(msg) { var w = liBuilder(); if (w) try { w.postMessage(msg, '*'); } catch (e) {} }
 
-  /* one LinkedIn post: a row, and when open its preview, history and actions */
   function liChain(r) {
-    var s = r.st[1];
-    if (s === 'Draft') return [['EC', 'Drafting', 'p-amb', 'Due ' + dayL(Math.max(0, r.off - 5))], ['OS', 'Review', 'p-grey', 'Next'], ['HM', 'Approval', 'p-grey', 'After']];
-    if (s === 'Awaiting review') return [['EC', 'Drafted', 'p-grn', r.mine ? 'Today' : dayL(-2)], ['OS', 'Reviewed', 'p-grn', r.mine ? 'Today' : dayL(-1)], ['HM', 'Your approval', 'p-amb', 'Due ' + dayL(Math.max(0, r.off - 1))]];
+    var s = r.st[1], made = r.mine ? 'Today' : dayL(-2);
+    if (s === 'Awaiting approval') return [['EC', 'Drafted', 'p-grn', made], ['OS', 'Reviewed', 'p-grn', r.mine ? 'Today' : dayL(-1)], ['HM', 'Your approval', 'p-amb', 'Due ' + dayL(Math.max(1, r.off - 1))]];
+    if (s === 'Changes requested') return [['EC', 'Drafted', 'p-grn', made], ['HM', 'Changes requested', 'p-red', 'Today'], ['EC', 'Updating', 'p-amb', 'Next']];
+    if (s === 'Approved') return [['EC', 'Drafted', 'p-grn', made], ['HM', 'Approved', 'p-grn', r.mine ? 'Today' : dayL(-1)], ['LI', 'To be scheduled', 'p-grey', 'Next']];
     if (s === 'Scheduled') return [['EC', 'Drafted', 'p-grn', r.mine ? 'Today' : dayL(r.off - 4)], ['HM', 'Approved', 'p-grn', r.mine ? 'Today' : dayL(r.off - 2)], ['LI', 'Scheduled', 'p-teal', dayL(r.off) + ', ' + r.time]];
     return [['EC', 'Drafted', 'p-grn', dayL(r.off - 4)], ['HM', 'Approved', 'p-grn', dayL(r.off - 2)], ['LI', 'Published', 'p-grn', dayL(r.off) + ', ' + r.time]];
   }
   function liActs(r) {
     var s = r.st[1];
-    if (s === 'Draft') return [['Edit graphic', 'graphic'], ['Send to Raven', 'sendraven', 'dark']];
-    if (s === 'Awaiting review') return [['Send back', 'back'], ['Approve', 'approve', 'dark']];
-    if (s === 'Scheduled') return [['Edit graphic', 'graphic'], ['Change date', 'reschedule']];
+    if (s === 'Awaiting approval') return [['Edit', 'liedit'], ['Send back', 'back'], ['Approve', 'approve', 'dark']];
+    if (s === 'Changes requested') return [['Edit', 'liedit', 'dark']];
+    if (s === 'Approved') return [['Edit', 'liedit']];
+    if (s === 'Scheduled') return [['Edit', 'liedit'], ['Unschedule', 'unschedule']];
     return [];
+  }
+  function liWhen(r) {
+    var s = r.st[1];
+    if (s === 'Scheduled' || s === 'Published') return dayL(r.off) + ', ' + r.time;
+    if (s === 'Approved') return 'Proposed for ' + dayL(r.off);
+    return r.mine ? 'Added today' : 'Added ' + dayL(-1).toLowerCase();
+  }
+  function isoDay(off) { var d = new Date(); d.setDate(d.getDate() + off); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function liSchedForm(r) {
+    return '<div class="lisched"><div class="form"><div><label for="ls-d">Post on</label><input type="date" id="ls-d" value="' + isoDay(Math.max(1, r.off)) + '" min="' + isoDay(1) + '"></div>' +
+      '<div><label for="ls-t">At</label><select id="ls-t">' + LI_TIMES.map(function (x) { return '<option' + (x === r.time ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></div></div>' +
+      '<button type="button" class="btn teal" data-act="doschedule">Schedule post</button></div>';
   }
   function liPost(r) {
     var open = S.lisel === r.ref;
     var right = r.re != null ? socials(r) : pill(r.st[0], r.st[1]);
-    var row = '<button type="button" class="lrow' + (open ? ' open' : '') + '" id="lp-' + r.ref + '" data-lisel="' + r.ref + '">' + liLogo(28) +
-      '<span class="nt"><b>' + esc(r.t) + '</b><small>' + esc(dayL(r.off)) + ', ' + esc(r.time) + ' - ' + esc(r.s) + '</small></span><span class="na">' + right + '</span></button>';
+    var row = '<button type="button" class="lrow' + (open ? ' open' : '') + (S.liedit === r.ref ? ' editing' : '') + '" id="lp-' + r.ref + '" data-lisel="' + r.ref + '">' +
+      (r.gfx ? '<img class="lthumb" src="' + r.gfx + '" alt="">' : liLogo(28)) +
+      '<span class="nt"><b>' + esc(r.t) + '</b><small>' + esc(liWhen(r)) + ' - ' + esc(r.s) + '</small></span><span class="na">' + right + '</span></button>';
     if (!open) return row;
-    var ed = liEditable(r), a = liActs(r);
-    if (ed) {
-      return row + '<div class="lexp">' +
-        '<div class="form" style="margin:0 0 10px"><div><label>Post title</label><input data-ptitle="' + r.ref + '" value="' + esc(r.t) + '" placeholder="Give the post a short title"></div></div>' +
-        '<div class="liedit">' + (r.gfx ? '<img src="' + r.gfx + '" alt="Post graphic">' : '<span class="nog">No graphic yet</span>') +
-        '<div><b>Editing in the post preview</b><span>Write the post copy and build the graphic in the preview on the right, then press "Save to post".</span>' +
-        (r.copy ? '<em>' + esc(r.copy.length > 140 ? r.copy.slice(0, 138) + '...' : r.copy) + '</em>' : '') + '</div></div>' +
-        chain(liChain(r)) + actions(a) + (r.mine ? '<div style="text-align:right;margin-top:6px"><button type="button" class="linkbtn" data-act="delpost">Delete this post</button></div>' : '') + '</div>';
-    }
     var pic = r.gfx ? '<img class="lgfx" src="' + r.gfx + '" alt="Post graphic">' : '<div class="li" style="background:' + r.img + '">' + esc(r.head) + '</div>';
+    var a = liActs(r);
     return row + '<div class="lexp">' +
       '<div class="lnk"><div class="lt"><span class="lg"><img src="' + LOGO + '" alt=""></span><div><b>Raven Housing Trust</b><small>8,420 followers</small></div></div><div class="lx">' + esc(r.copy) + '</div>' +
       pic + '<div class="lr">' + (r.re != null ? '<span>' + esc(r.views) + ' impressions</span>' + socials(r) : '<span>Like</span><span>Comment</span><span>Repost</span><span>Send</span>') + '</div></div>' +
-      chain(liChain(r)) + (a.length ? actions(a) : '') + '</div>';
+      (r.st[1] === 'Approved' ? liSchedForm(r) : '') +
+      chain(liChain(r)) + (a.length ? actions(a) : '') +
+      (r.mine ? '<div style="text-align:right;margin-top:6px"><button type="button" class="linkbtn" data-act="delpost">Delete this post</button></div>' : '') + '</div>';
   }
-  function liGroup(title, list, empty, extra) {
-    return '<div class="ligroup"><div class="cap">' + esc(title) + ' <span class="n">' + list.length + '</span>' + (extra || '') + '</div>' +
-      (list.length ? list.map(liPost).join('') : '<p class="body" style="color:#7A7E86">' + esc(empty) + '</p>') + '</div>';
+  function liGroup(title, list, empty, sub) {
+    return '<div class="ligroup"><div class="cap">' + esc(title) + ' <span class="n">' + list.length + '</span>' + (sub ? '<span class="capsub">' + esc(sub) + '</span>' : '') + '</div>' +
+      (list.length ? list.map(liPost).join('') : '<p class="body" style="color:#7A7E86;margin:0 0 6px">' + esc(empty) + '</p>') + '</div>';
   }
+  function liQueueHtml() {
+    var rows = LINKEDIN.rows;
+    var by = function (ss) { return rows.filter(function (x) { return ss.indexOf(x.st[1]) > -1; }).sort(function (a, b) { return a.off - b.off; }); };
+    return '<div class="cardh"><h3>Queue</h3><span>Click a post to see it in full</span></div>' +
+      liGroup('Awaiting approval', by(['Changes requested', 'Awaiting approval']), 'Nothing waiting for Raven.', 'with Raven') +
+      liGroup('Approved', by(['Approved']), 'Nothing waiting to be scheduled.', 'to be scheduled') +
+      liGroup('Scheduled', by(['Scheduled']), 'Nothing scheduled yet.') +
+      note('Posts made here are kept in this browser for the demo. On a live account they are saved for Teil and Raven, and each approval is recorded with a name and time.');
+  }
+  /* redraw the queue only, so the builder keeps whatever is being made */
+  function liRefresh() {
+    var el = document.getElementById('liQueue');
+    if (el && S.tab === 'linkedin') el.innerHTML = liQueueHtml(); else render();
+    var lbl = document.getElementById('liEditLbl');
+    if (lbl) { var er = S.liedit && liFind(S.liedit); lbl.textContent = er ? 'Editing "' + er.t + '"' : 'New post'; }
+  }
+  function liStartNew() { S.liedit = null; liTell({ ravenReset: true }); liRefresh(); }
 
-  /* the builder and the plan talk to each other */
-  function liSync() {
-    var f = document.getElementById('rvBuilder'); if (!f || !f.contentWindow) return;
-    var r = S.lisel && liFind(S.lisel);
-    var load = r && liEditable(r) ? { title: r.t, copy: r.copy } : { title: '', copy: '' };
-    try { f.contentWindow.postMessage({ ravenLoad: load }, '*'); } catch (e) {}
-  }
-  function liLeftHtml() {
-    var by = function (s) { return LINKEDIN.rows.filter(function (x) { return x.st[1] === s; }).sort(function (a, b) { return a.off - b.off; }); };
-    return liGroup('Draft content', by('Draft'), 'No drafts at the moment.', '<button type="button" class="btn dark newpost" data-act="newpost">+ New post</button>') +
-      liGroup('Awaiting review', by('Awaiting review'), 'Nothing waiting for Raven.') +
-      liGroup('Scheduled', by('Scheduled'), 'Nothing scheduled yet.') +
-      note('Posts built here are kept in this browser for the demo. On a live account they are saved for Teil and Raven, and approvals are recorded with names and times.');
-  }
-  /* redraw the plan only, so the builder keeps whatever is being made */
-  function liRefresh(sync) {
-    var el = document.getElementById('liLeft');
-    if (el && S.tab === 'linkedin') el.innerHTML = liLeftHtml(); else render();
-    if (sync) liSync();
-  }
-  function liCurrent(create) {
-    var r = S.lisel && liFind(S.lisel);
-    if (r && liEditable(r)) return r;
-    if (!create) return null;
-    r = liNew(null); S.lisel = r.ref; return r;
-  }
   window.addEventListener('message', function (e) {
     var d = e.data; if (!d) return;
-    if (d.ravenBuilderReady) { liSync(); return; }
-    if (d.ravenCopy != null) {
-      var r = liCurrent(d.ravenCopy.trim() !== ''); if (!r) return;
-      var isNew = r.copy === '' && !document.getElementById('lp-' + r.ref);
-      r.copy = d.ravenCopy; r.edited = true; liSave();
-      if (isNew) { liRefresh(true); toast('New draft started.'); }
-      else { var em = document.querySelector('#lp-' + r.ref + ' + .lexp .liedit em'); if (em) em.textContent = r.copy.length > 140 ? r.copy.slice(0, 138) + '...' : r.copy; else liRefresh(false); }
+    if (d.ravenBuilderReady) {
+      var er = S.liedit && liFind(S.liedit);
+      if (er) liTell({ ravenLoad: { title: er.t, copy: er.copy, mode: 'edit' } });
       return;
     }
-    if (d.ravenGraphic) {
-      var g = liCurrent(false), made = false;
-      if (!g) { g = liNew({ url: d.ravenGraphic, headline: d.headline, kicker: d.kicker }); S.lisel = g.ref; made = true; }
-      g.gfx = d.ravenGraphic; if (d.copy != null) g.copy = d.copy; g.edited = true; liSave();
-      toast(made ? 'Saved as a new draft.' : 'Saved to "' + g.t + '".');
-      liRefresh(true);
-      var el = document.getElementById('lp-' + g.ref); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (d.ravenSubmit) {
+      var p = d.ravenSubmit, r = S.liedit && liFind(S.liedit);
+      if (r) {
+        r.t = p.title || r.t; r.copy = p.copy; r.gfx = p.url; r.edited = true;
+        liSetStatus(r, 'Awaiting approval');
+        toast('Updated and sent to Raven for approval.');
+      } else {
+        var n = 1; while (liFind('NEW-' + n)) n++;
+        r = { ref: 'NEW-' + n, t: p.title || p.headline || 'New Post', s: p.kicker || 'Knowing our customers', off: 3, time: '8:30am',
+          st: [LI_ST['Awaiting approval'], 'Awaiting approval'], img: '#008A88', head: '', copy: p.copy, gfx: p.url, mine: true };
+        LINKEDIN.rows.push(r); liSave();
+        toast('Added to the queue for Raven\'s approval.');
+      }
+      S.liedit = null; S.lisel = r.ref; liTell({ ravenReset: true }); liRefresh();
+      var el = document.getElementById('lp-' + r.ref); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   });
 
   R.linkedin = function () {
     var sub = S.sub.linkedin || 'plan';
-    var rows = LINKEDIN.rows;
-    var by = function (s) { return rows.filter(function (x) { return x.st[1] === s; }).sort(function (a, b) { return a.off - b.off; }); };
-    var pub = rows.filter(function (x) { return x.st[1] === 'Published'; }).sort(function (a, b) { return b.off - a.off; });
-    if (S.lisel === undefined) S.lisel = (by('Awaiting review')[0] || {}).ref;
+    var pub = LINKEDIN.rows.filter(function (x) { return x.st[1] === 'Published'; }).sort(function (a, b) { return b.off - a.off; });
+    if (S.lisel === undefined) S.lisel = null;
     var out = head('LinkedIn', 'Corporate LinkedIn, led by Teil. Customer channels stay with the Customer Communications Manager.', LINKEDIN.stats) +
-      subrow('linkedin', [['plan', 'Create and plan'], ['perf', 'Performance']]);
+      subrow('linkedin', [['plan', 'Create and queue'], ['perf', 'Performance']]);
     if (sub === 'perf') {
       var k = '<div class="kpis">' + LINKEDIN.stats.map(function (s) { return '<div class="kpi"><div class="l">' + esc(s[0]) + '</div><div class="v">' + esc(s[1]) + '</div><div class="s">' + esc(s[2] || 'on plan') + (s[2] ? ' on last month' : '') + '</div></div>'; }).join('') + '</div>';
       var list = '<div class="card">' + liGroup('Published', pub, 'Nothing published yet.') + '</div>';
@@ -971,10 +979,13 @@ var ASK = {
         cap('What to post next') + '<ul class="ticks">' + LINKEDIN.advice.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>' + note('Refreshed on the 1st and 14th of each month from Raven\'s own posts.') + '</div>';
       return out + k + '<div class="grid" style="margin-top:14px"><div>' + list + '</div><div>' + adv + '</div></div>';
     }
-    var left = '<div class="card" id="liLeft">' + liLeftHtml() + '</div>';
-    var builder = '<div class="card" style="padding:8px"><div class="cardh" style="padding:8px 8px 0"><h3>Create a graphic</h3><span>Raven\'s logo, colours and layouts built in</span></div>' +
-      '<iframe class="frame" id="rvBuilder" title="Raven graphic builder" src="' + BUILDER + '"></iframe></div>';
-    return out + '<div class="ligrid"><div>' + left + '</div><div>' + builder + '</div></div>';
+    var er = S.liedit && liFind(S.liedit);
+    var create = '<div class="card" style="padding:8px"><div class="cardh" style="padding:6px 8px 0;justify-content:flex-start;gap:12px">' +
+      '<button type="button" class="btn dark" data-act="newpost">+ New post</button>' +
+      '<span id="liEditLbl" class="editlbl">' + (er ? 'Editing "' + esc(er.t) + '"' : 'New post') + '</span></div>' +
+      '<iframe class="frame" id="rvBuilder" title="Raven post builder" src="' + BUILDER + '"></iframe></div>';
+    var queue = '<div class="card" id="liQueue">' + liQueueHtml() + '</div>';
+    return out + '<div class="ligrid"><div>' + create + '</div><div>' + queue + '</div></div>';
   };
 
   /* ── Horizon scan: live headlines, reviewed examples, risk register ── */
@@ -1231,7 +1242,7 @@ var ASK = {
     }
     var ls = e.target.closest('[data-lisel]');
     if (ls && root.contains(ls)) {
-      var r2 = ls.getAttribute('data-lisel'); S.lisel = S.lisel === r2 ? null : r2; liRefresh(true);
+      var r2 = ls.getAttribute('data-lisel'); S.lisel = S.lisel === r2 ? null : r2; liRefresh();
       var el2 = document.getElementById('lp-' + r2); if (el2 && el2.getBoundingClientRect().top < 0) el2.scrollIntoView({ block: 'start' });
       return;
     }
@@ -1260,11 +1271,19 @@ var ASK = {
     }
     if (S.tab === 'linkedin') {
       var lr = S.lisel && liFind(S.lisel);
-      if (a === 'newpost') { var np = liNew(null); S.lisel = np.ref; liRefresh(true); var ne = document.getElementById('lp-' + np.ref); if (ne) ne.scrollIntoView({ behavior: 'smooth', block: 'center' }); toast('New draft started. Write the copy and build the graphic in the preview on the right.'); return; }
-      if (lr && a === 'sendraven') { liSetStatus(lr, 'Awaiting review'); liRefresh(true); toast('Sent to Raven for review.'); return; }
-      if (lr && a === 'approve') { liSetStatus(lr, 'Scheduled'); liRefresh(true); toast('Approved and scheduled for ' + dayL(lr.off) + ', ' + lr.time + '.'); return; }
-      if (lr && a === 'back') { liSetStatus(lr, 'Draft'); liRefresh(true); toast('Sent back to Teil with your comments.'); return; }
-      if (lr && a === 'delpost' && lr.mine) { LINKEDIN.rows.splice(LINKEDIN.rows.indexOf(lr), 1); S.lisel = null; liSave(); liRefresh(true); toast('Post deleted.'); return; }
+      if (a === 'newpost') { liStartNew(); var bf0 = document.getElementById('rvBuilder'); if (bf0) bf0.scrollIntoView({ behavior: 'smooth', block: 'start' }); toast('New post started. Add a title, the copy and the graphic, then press "Add to queue".'); return; }
+      if (lr && a === 'liedit') { S.liedit = lr.ref; liTell({ ravenLoad: { title: lr.t, copy: lr.copy, mode: 'edit' } }); liRefresh(); var bf1 = document.getElementById('rvBuilder'); if (bf1) bf1.scrollIntoView({ behavior: 'smooth', block: 'start' }); toast('Loaded into the builder. Rebuild the graphic if needed, then press "Update post".'); return; }
+      if (lr && a === 'approve') { liSetStatus(lr, 'Approved'); liRefresh(); toast('Approved. Choose a date to schedule it.'); return; }
+      if (lr && a === 'back') { liSetStatus(lr, 'Changes requested'); liRefresh(); toast('Sent back to Teil for changes.'); return; }
+      if (lr && a === 'doschedule') {
+        var dv = (document.getElementById('ls-d') || {}).value, tv = (document.getElementById('ls-t') || {}).value || '8:30am';
+        if (!dv) { toast('Choose a date first.'); return; }
+        var t0 = new Date(); t0.setHours(0, 0, 0, 0); var p = dv.split('-'); var t1 = new Date(+p[0], +p[1] - 1, +p[2]);
+        lr.off = Math.round((t1 - t0) / 86400000); lr.time = tv; liSetStatus(lr, 'Scheduled'); liRefresh();
+        toast('Scheduled for ' + dayL(lr.off) + ', ' + lr.time + '.'); return;
+      }
+      if (lr && a === 'unschedule') { liSetStatus(lr, 'Approved'); liRefresh(); toast('Moved back to Approved.'); return; }
+      if (lr && a === 'delpost' && lr.mine) { LINKEDIN.rows.splice(LINKEDIN.rows.indexOf(lr), 1); if (S.liedit === lr.ref) liStartNew(); S.lisel = null; liSave(); liRefresh(); toast('Post deleted.'); return; }
     }
     if (MSG[a]) toast(MSG[a]);
   });
