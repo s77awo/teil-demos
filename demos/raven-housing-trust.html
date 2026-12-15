@@ -476,6 +476,30 @@ html.rvx-app .sqs-cookie-banner-v2,html.rvx-app .sqs-cookie-banner-v2-cta-contai
 #rvx .ovdue.blue .drow .nt small{color:rgba(255,255,255,.65)}
 #rvx .ovdue.blue .pill{background:#fff}
 #rvx .ovdue.blue .dic{color:var(--ink)}
+/* overview: words, graphic, queue */
+#rvx .ovrow2{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+#rvx .ovstep{font-size:10.5px!important;font-weight:600;color:var(--teal2)!important;background:var(--tealbg);border-radius:99px;padding:2px 9px}
+#rvx .ovwords{display:flex;flex-direction:column}
+#rvx .ovlbl{font-size:11px;font-weight:600;color:var(--mute);margin:0 0 4px}
+#rvx .ovin{width:100%;border:1px solid var(--line2);border-radius:10px;padding:8px 10px;font:500 12.5px Inter,sans-serif;color:var(--ink);background:#FBFBF9;outline:0;margin-bottom:10px}
+#rvx .ovin:focus{border-color:var(--teal);background:#fff;box-shadow:0 0 0 3px var(--tealbg)}
+#rvx .ovta{flex:1;min-height:90px;resize:none;font-weight:400;line-height:1.5}
+#rvx .ovwb{display:flex;align-items:center;gap:8px;flex:none}
+#rvx .ovwb span{font-size:11px;color:var(--mute);margin-left:auto;text-align:right}
+#rvx .ovgfx .scrollbox{margin:0 -16px -14px;padding:0}
+#rvx .ovgfx iframe{display:block;width:100%;border:0;height:900px}
+#rvx .ovq .cap.ovqc{display:flex;align-items:center;gap:6px;margin:4px 0 6px}
+#rvx .ovq .cap.ovqc .n{background:#E4E4DF;color:var(--ink2);border-radius:99px;font-size:10px;padding:0 6px;letter-spacing:0}
+#rvx .ovq .lrow{height:auto!important;min-height:48px;padding:7px 10px!important}
+#rvx .ovq .lrow .nt{flex:1;min-width:0}
+#rvx .ovq .lrow .nt b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rvx .ovq .lrow .nt small{display:block;font-size:11px;color:var(--mute)}
+#rvx .ovdue{display:flex;flex-direction:column}
+#rvx:not(.fit) .ovrow2>.card{height:420px}
+#rvx:not(.fit) .ovrow3>.card{height:520px}
+#rvx.fit .ovrow2{flex:1 1 0}
+#rvx.fit .ovrow3{flex:1.25 1 0}
+#rvx .ovq .lrow .nt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -844,7 +868,7 @@ var ASK = {
   var root = document.getElementById('rvx');
   if (!root) return;
   var view = document.getElementById('rvView');
-  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261215122847';
+  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261215123358';
   var LOGO = root.querySelector('.brand img').src;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -943,6 +967,18 @@ var ASK = {
   function socials(x) {
     return '<span class="soc" title="Reactions">' + IC.re + '<b>' + x.re + '</b></span><span class="soc" title="Comments">' + IC.co + '<b>' + x.co + '</b></span><span class="soc" title="Reposts">' + IC.rp + '<b>' + x.rp + '</b></span>';
   }
+  function ovQueueHtml() {
+    var rows = LINKEDIN.rows;
+    var aw = rows.filter(function (x) { return x.st[1] === 'Awaiting approval' || x.st[1] === 'Changes requested'; }).sort(function (a, b) { return ((b.at || 0) - (a.at || 0)) || (a.off - b.off); });
+    var sc = rows.filter(function (x) { return x.st[1] === 'Scheduled'; }).sort(function (a, b) { return a.off - b.off; }).slice(0, 5);
+    var row = function (x, when) {
+      return '<button type="button" class="lrow" data-lipost="' + x.ref + '">' + liLogo(28) + '<span class="nt"><b>' + esc(x.t) + '</b><small>' + esc(when) + '</small></span><span class="na">' + pill(x.st[0], x.st[1]) + '</span></button>';
+    };
+    return '<div class="cap ovqc">Awaiting approval <span class="n">' + aw.length + '</span></div>' +
+      (aw.length ? aw.map(function (x) { return row(x, x.mine && x.at ? 'Added just now' : 'Proposed for ' + dayL(x.off)); }).join('') : '<p class="body" style="color:#7A7E86">Nothing waiting for Raven.</p>') +
+      '<div class="cap ovqc">Going live next</div>' +
+      sc.map(function (x) { return row(x, dayL(x.off) + ', ' + x.time); }).join('');
+  }
   R.overview = function () {
     /* live horizon scan */
     var dl = LIVE.data, items = dl ? dl.items : [], f = S.f.ov || 'All';
@@ -977,7 +1013,7 @@ var ASK = {
       '<div class="ovkick">Raven Housing Trust <i></i> ' + esc(day) + ' <i></i> Live as of ' + esc(clock) + '<span class="eg">Example data</span></div>' +
       '<h1>' + hi + ', <em>Raven</em></h1>' +
       '<p class="ovlede">' + wait + (wait === 1 ? ' item is' : ' items are') + ' waiting on you.' + (soon ? ' The next LinkedIn post goes out ' + esc(dayL(soon.off).toLowerCase()) + ' at ' + esc(soon.time) + '.' : '') + '</p>' +
-      '<div class="ovbtns"><button class="btn teal big" data-tab="linkedin"><b>+</b> New post</button><button class="btn big" data-tab="press">' + IC.co + ' Log media enquiry</button><button class="btn big" data-tab="crisis">' +
+      '<div class="ovbtns"><button class="btn teal big" data-act="ovfocus"><b>+</b> New post</button><button class="btn big" data-tab="press">' + IC.co + ' Log media enquiry</button><button class="btn big" data-tab="crisis">' +
       '<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M8 2 14.5 13.5h-13zM8 6.5v3.2M8 11.6v.1"/></svg> Report an incident</button></div></div>' +
       '<div class="card ovsum"><div class="ovsumh">' + liLogo(18) + ' LinkedIn followers <span class="ovup">&#8599; ' + esc(LINKEDIN.stats[0][2]) + ' this month</span></div>' +
       '<div class="ovbig">' + esc(LINKEDIN.stats[0][1]) + '</div>' +
@@ -1005,7 +1041,15 @@ var ASK = {
       OVERVIEW.rows.map(function (r, i) {
         return '<button type="button" class="drow" data-tab="' + (TAB[r.type] || 'press') + '"><span class="dic">' + (r.ic === 'in' ? liLogo(26) : esc(r.ic)) + '</span><span class="nt"><b>' + esc(r.t.replace(/^LinkedIn: /, '')) + '</b><small>' + esc(r.type) + ', ' + esc(dayL(OFF[i] || 0)) + '</small></span>' + pill(r.st[0], r.st[1]) + '</button>';
       }).join('') + '</div></div>';
-    return '<div class="ovwrap">' + hero + '<div class="ovrow2">' + news + tiles + '</div><div class="ovrow3">' + ins + link + due + '</div></div>';
+    /* create a post: words, graphic, queue */
+    var words = '<div class="card ovcard ovwords"><div class="cardh ovh"><h3>New post</h3><span class="ovstep">1. Words</span></div>' +
+      '<label class="ovlbl" for="ovTitle">Title, for the queue</label><input id="ovTitle" class="ovin" maxlength="80" placeholder="e.g. Winter Ready: Keeping Homes Warm" value="' + esc(S.ovt || '') + '">' +
+      '<label class="ovlbl" for="ovCopy">Post copy</label><textarea id="ovCopy" class="ovin ovta" placeholder="Punchy opening line.&#10;&#10;A short paragraph.&#10;&#10;A line introducing the checklist:&#10;&#9989; Point one&#10;&#9989; Point two&#10;&#10;Closing line.&#10;&#10;#RavenHousingTrust">' + esc(S.ovc || '') + '</textarea>' +
+      '<div class="ovwb"><button class="btn teal" data-act="ovadd">Add to queue</button><button class="btn" data-act="ovclear">Clear</button><span>The graphic comes from box 2</span></div></div>';
+    var gfx = '<div class="card ovcard ovgfx"><div class="cardh ovh"><h3>Graphic</h3><span class="ovstep">2. Graphic</span></div>' +
+      '<div class="scrollbox"><iframe class="frame" id="rvBuilder" title="Raven graphic builder" src="' + BUILDER + '&compact=1"></iframe></div></div>';
+    var queue = '<div class="card ovcard ovq"><div class="cardh ovh"><h3>Queue</h3><button class="btn" data-tab="linkedin">Open LinkedIn</button></div><div class="scrollbox" id="ovQueue">' + ovQueueHtml() + '</div></div>';
+    return '<div class="ovwrap">' + hero + '<div class="ovrow2">' + news + due + '</div><div class="ovrow3">' + words + gfx + queue + '</div></div>';
   };
 
   /* ── LinkedIn: create on the left, queue on the right ───────────
@@ -1097,7 +1141,10 @@ var ASK = {
   /* redraw the queue only, so the builder keeps whatever is being made */
   function liRefresh() {
     var el = document.getElementById('liQueue');
-    if (el && S.tab === 'linkedin') { el.innerHTML = liQueueHtml(); liClamp(); } else render();
+    var oq = document.getElementById('ovQueue');
+    if (el && S.tab === 'linkedin') { el.innerHTML = liQueueHtml(); liClamp(); }
+    else if (oq && S.tab === 'overview') oq.innerHTML = ovQueueHtml();
+    else render();
     var lbl = document.getElementById('liEditLbl');
     if (lbl) { var er = S.liedit && liFind(S.liedit); lbl.textContent = er ? 'Editing "' + er.t + '"' : 'New post'; }
   }
@@ -1139,7 +1186,9 @@ var ASK = {
         LINKEDIN.rows.push(r); liSave();
         toast('Added to the queue for Raven\'s approval.');
       }
-      S.liedit = null; S.lisel = r.ref; liTell({ ravenReset: true }); liRefresh();
+      S.liedit = null; S.lisel = r.ref; S.ovt = S.ovc = '';
+      ['ovTitle', 'ovCopy'].forEach(function (id) { var f = document.getElementById(id); if (f) f.value = ''; });
+      liTell({ ravenReset: true }); liRefresh();
       var el = document.getElementById('lp-' + r.ref); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   });
@@ -1448,6 +1497,15 @@ var ASK = {
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, done); else done();
       return;
     }
+    if (S.tab === 'overview') {
+      if (a === 'ovadd') {
+        var ot = document.getElementById('ovTitle').value.trim(), oc = document.getElementById('ovCopy').value;
+        if (!ot && !oc.trim()) { toast('Add a title or some post copy first.'); document.getElementById('ovTitle').focus(); return; }
+        S.liedit = null; liTell({ ravenGrab: { title: ot, copy: oc } }); return;
+      }
+      if (a === 'ovfocus') { var ft = document.getElementById('ovTitle'); if (ft) { ft.scrollIntoView({ behavior: 'smooth', block: 'center' }); ft.focus(); } return; }
+      if (a === 'ovclear') { S.ovt = S.ovc = ''; document.getElementById('ovTitle').value = ''; document.getElementById('ovCopy').value = ''; liTell({ ravenReset: true }); return; }
+    }
     if (S.tab === 'linkedin') {
       var lr = S.lisel && liFind(S.lisel);
       if (a === 'newpost') { liStartNew(); var bf0 = document.getElementById('rvBuilder'); if (bf0) bf0.scrollIntoView({ behavior: 'smooth', block: 'start' }); toast('New post started. Add a title, the copy and the graphic, then press "Add to queue".'); return; }
@@ -1471,6 +1529,8 @@ var ASK = {
     if (row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); row.click(); }
   });
   root.addEventListener('input', function (e) {
+    if (e.target.id === 'ovTitle') { S.ovt = e.target.value; return; }
+    if (e.target.id === 'ovCopy') { S.ovc = e.target.value; return; }
     var pt = e.target.getAttribute('data-ptitle'), pc = e.target.getAttribute('data-pcopy');
     if (pt || pc) {
       var pr = liFind(pt || pc); if (!pr) return;
