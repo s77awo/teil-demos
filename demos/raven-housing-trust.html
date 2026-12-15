@@ -512,6 +512,14 @@ html.rvx-app .sqs-cookie-banner-v2,html.rvx-app .sqs-cookie-banner-v2-cta-contai
 #rvx.short .ovpost .ovgfx{height:200px;margin-bottom:8px}
 #rvx.short .ovpost .ovlbl{display:none}
 @media (max-width:1180px){#rvx .ovmain{grid-template-columns:minmax(0,1fr);grid-template-rows:none}#rvx .ovmain .ovpost{grid-column:1;grid-row:auto;min-height:640px}#rvx .ovmain>.card{height:auto;max-height:460px}#rvx .ovmain>.ovpost{max-height:none}}
+/* bigger graphic, smaller copy box */
+#rvx .ovmain{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+#rvx .ovpost .ovgfx{flex:1 1 auto;height:auto;min-height:260px;margin:0 0 10px}
+#rvx .ovpost .ovta{flex:none;height:76px;min-height:0;resize:vertical}
+#rvx .ovpost .ovin{margin-bottom:8px}
+#rvx.short .ovpost .ovgfx{height:auto;min-height:200px}
+#rvx.short .ovpost .ovta{height:58px}
+#rvx:not(.fit) .ovmain .ovpost .ovgfx{min-height:430px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -880,7 +888,7 @@ var ASK = {
   var root = document.getElementById('rvx');
   if (!root) return;
   var view = document.getElementById('rvView');
-  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261215125058';
+  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261215125158';
   var LOGO = root.querySelector('.brand img').src;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -1064,8 +1072,8 @@ var ASK = {
     /* one box: the graphic follows the title as it is typed */
     var post = '<div class="card ovcard ovpost"><div class="cardh ovh"><h3>New post</h3><span>The headline on the graphic follows your title</span></div>' +
       '<div class="ovgfx"><iframe id="rvBuilder" title="Raven graphic builder" src="' + BUILDER + '&compact=1"></iframe></div>' +
-      '<label class="ovlbl" for="ovTitle">Title and headline</label><input id="ovTitle" class="ovin" maxlength="80" placeholder="e.g. Winter ready: keeping homes warm" value="' + esc(S.ovt || '') + '">' +
-      '<label class="ovlbl" for="ovCopy">Post copy</label><textarea id="ovCopy" class="ovin ovta" placeholder="Write the post copy here...">' + esc(S.ovc || '') + '</textarea>' +
+      '<input id="ovTitle" class="ovin" maxlength="80" placeholder="Title and headline, e.g. Winter ready: keeping homes warm" aria-label="Title and headline" value="' + esc(S.ovt || '') + '">' +
+      '<textarea id="ovCopy" class="ovin ovta" placeholder="Write the post copy here..." aria-label="Post copy">' + esc(S.ovc || '') + '</textarea>' +
       '<div class="ovwb"><button class="btn teal" data-act="ovadd">Add to queue</button><button class="btn" data-act="ovclear">Clear</button><span>Goes to Raven for approval</span></div></div>';
     return '<div class="ovwrap">' + hero + '<div class="ovmain">' + news + due + post + '</div></div>';
   };
