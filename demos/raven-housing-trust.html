@@ -799,7 +799,7 @@ var ASK = {
       '<div class="li"><span class="thumb">✓</span><div><div class="t">Protocol last tested</div><div class="s">During mobilisation</div></div></div></div></div>';
     var hi = new Date().getHours(); hi = hi < 12 ? 'Good morning' : hi < 18 ? 'Good afternoon' : 'Good evening';
     var day = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '');
-    return head(hi, day + ' - the latest news and LinkedIn activity for Raven', OVERVIEW.stats) + '<div class="ovgrid">' + news + link + '</div>' + tri;
+    return head(hi, day, OVERVIEW.stats) + '<div class="ovgrid">' + news + link + '</div>' + tri;
   };
 
   R.linkedin = function () {
