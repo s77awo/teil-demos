@@ -880,7 +880,7 @@ var ASK = {
   var root = document.getElementById('rvx');
   if (!root) return;
   var view = document.getElementById('rvView');
-  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261215124111';
+  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261215125058';
   var LOGO = root.querySelector('.brand img').src;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -1065,7 +1065,7 @@ var ASK = {
     var post = '<div class="card ovcard ovpost"><div class="cardh ovh"><h3>New post</h3><span>The headline on the graphic follows your title</span></div>' +
       '<div class="ovgfx"><iframe id="rvBuilder" title="Raven graphic builder" src="' + BUILDER + '&compact=1"></iframe></div>' +
       '<label class="ovlbl" for="ovTitle">Title and headline</label><input id="ovTitle" class="ovin" maxlength="80" placeholder="e.g. Winter ready: keeping homes warm" value="' + esc(S.ovt || '') + '">' +
-      '<label class="ovlbl" for="ovCopy">Post copy</label><textarea id="ovCopy" class="ovin ovta" placeholder="Punchy opening line.&#10;&#10;A short paragraph.&#10;&#10;A line introducing the checklist:&#10;&#9989; Point one&#10;&#9989; Point two&#10;&#10;Closing line.&#10;&#10;#RavenHousingTrust">' + esc(S.ovc || '') + '</textarea>' +
+      '<label class="ovlbl" for="ovCopy">Post copy</label><textarea id="ovCopy" class="ovin ovta" placeholder="Write the post copy here...">' + esc(S.ovc || '') + '</textarea>' +
       '<div class="ovwb"><button class="btn teal" data-act="ovadd">Add to queue</button><button class="btn" data-act="ovclear">Clear</button><span>Goes to Raven for approval</span></div></div>';
     return '<div class="ovwrap">' + hero + '<div class="ovmain">' + news + due + post + '</div></div>';
   };
