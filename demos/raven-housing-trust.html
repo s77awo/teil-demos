@@ -520,6 +520,27 @@ html.rvx-app .sqs-cookie-banner-v2,html.rvx-app .sqs-cookie-banner-v2-cta-contai
 #rvx.short .ovpost .ovgfx{height:auto;min-height:200px}
 #rvx.short .ovpost .ovta{height:58px}
 #rvx:not(.fit) .ovmain .ovpost .ovgfx{min-height:430px}
+/* slightly smaller graphic, larger text boxes */
+#rvx .ovpost .ovgfx{flex:2.1 1 0;min-height:230px}
+#rvx .ovpost .ovta{flex:1 1 0;height:auto;min-height:96px}
+#rvx .ovpost #ovTitle{height:42px;font-size:13px}
+#rvx.short .ovpost .ovgfx{min-height:200px}
+#rvx.short .ovpost .ovta{min-height:60px}
+#rvx:not(.fit) .ovmain .ovpost .ovgfx{min-height:360px}
+#rvx:not(.fit) .ovmain .ovpost .ovta{min-height:160px}
+#rvx.fit:not(.short) .ovpost .ovgfx{flex:0 0 334px;min-height:0}
+@media (min-height:1000px){#rvx.fit:not(.short) .ovpost .ovgfx{flex-basis:400px}}
+/* Waiting on Raven: faded Raven teal */
+#rvx .ovdue.soft{background:#E8F5F4;border-color:#CFE8E6}
+#rvx .ovdue.soft .cardh h3{color:#00534F}
+#rvx .ovdue.soft .ovn{background:#008A88;color:#fff}
+#rvx .ovdue.soft .cardh .btn{background:#fff;border-color:#CFE8E6}
+#rvx .ovdue.soft .drow{border-top-color:#D3EAE8}
+#rvx .ovdue.soft .drow:hover{background:rgba(255,255,255,.55)}
+#rvx .ovdue.soft .dic{background:#fff;border-color:#D3EAE8;color:var(--ink)}
+#rvx .ovdue.soft .drow .nt small{color:#4F7472}
+#rvx .ovdue.soft .pill{background:#fff}
+#rvx.fit.short .ovpost .ovgfx{flex:0 0 244px;min-height:0}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -888,7 +909,7 @@ var ASK = {
   var root = document.getElementById('rvx');
   if (!root) return;
   var view = document.getElementById('rvView');
-  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261215125525';
+  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261215130456';
   var LOGO = root.querySelector('.brand img').src;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -1068,7 +1089,7 @@ var ASK = {
     /* waiting on you */
     var TAB = { 'Media statement': 'press', 'LinkedIn post': 'linkedin', 'Opinion article': 'press', 'Recommendation': 'horizon' };
     var OFF = [0, 1, 3, 2];
-    var due = '<div class="card ovcard ovdue blue"><div class="cardh ovh"><h3>Waiting on Raven <span class="ovn" id="ovDueN">' + ovDueCount() + '</span></h3><button class="btn" data-tab="press">View all</button></div><div class="scrollbox" id="ovDue">' + ovDueHtml() + '</div></div>';
+    var due = '<div class="card ovcard ovdue soft"><div class="cardh ovh"><h3>Waiting on Raven <span class="ovn" id="ovDueN">' + ovDueCount() + '</span></h3><button class="btn" data-tab="press">View all</button></div><div class="scrollbox" id="ovDue">' + ovDueHtml() + '</div></div>';
     /* one box: the graphic follows the title as it is typed */
     var post = '<div class="card ovcard ovpost"><div class="cardh ovh"><h3>New post</h3><span>The headline on the graphic follows your title</span></div>' +
       '<div class="ovgfx"><iframe id="rvBuilder" title="Raven graphic builder" src="' + BUILDER + '&compact=1"></iframe></div>' +
