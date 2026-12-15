@@ -500,6 +500,18 @@ html.rvx-app .sqs-cookie-banner-v2,html.rvx-app .sqs-cookie-banner-v2-cta-contai
 #rvx.fit .ovrow2{flex:1 1 0}
 #rvx.fit .ovrow3{flex:1.25 1 0}
 #rvx .ovq .lrow .nt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* overview: scan and Waiting on Raven on the left, one New post box on the right */
+#rvx .ovmain{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:14px}
+#rvx .ovmain>*{min-width:0;margin:0!important}
+#rvx .ovmain .ovpost{grid-column:2;grid-row:1/3;display:flex;flex-direction:column}
+#rvx .ovpost .ovgfx{flex:none;height:250px;margin:0 0 12px}
+#rvx .ovpost .ovgfx iframe{display:block;width:100%;height:100%;border:0}
+#rvx .ovpost .ovta{min-height:70px}
+#rvx:not(.fit) .ovmain{grid-template-rows:380px 380px}
+#rvx.fit .ovmain{flex:1;min-height:0}
+#rvx.short .ovpost .ovgfx{height:200px;margin-bottom:8px}
+#rvx.short .ovpost .ovlbl{display:none}
+@media (max-width:1180px){#rvx .ovmain{grid-template-columns:minmax(0,1fr);grid-template-rows:none}#rvx .ovmain .ovpost{grid-column:1;grid-row:auto;min-height:640px}#rvx .ovmain>.card{height:auto;max-height:460px}#rvx .ovmain>.ovpost{max-height:none}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -868,7 +880,7 @@ var ASK = {
   var root = document.getElementById('rvx');
   if (!root) return;
   var view = document.getElementById('rvView');
-  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261215123358';
+  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261215124111';
   var LOGO = root.querySelector('.brand img').src;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -967,6 +979,17 @@ var ASK = {
   function socials(x) {
     return '<span class="soc" title="Reactions">' + IC.re + '<b>' + x.re + '</b></span><span class="soc" title="Comments">' + IC.co + '<b>' + x.co + '</b></span><span class="soc" title="Reposts">' + IC.rp + '<b>' + x.rp + '</b></span>';
   }
+  var OV_TAB = { 'Media statement': 'press', 'LinkedIn post': 'linkedin', 'Opinion article': 'press', 'Recommendation': 'horizon' }, OV_OFF = [0, 1, 3, 2];
+  function ovMine() { return LINKEDIN.rows.filter(function (x) { return x.mine && (x.st[1] === 'Awaiting approval' || x.st[1] === 'Changes requested'); }).sort(function (a, b) { return (b.at || 0) - (a.at || 0); }); }
+  function ovDueCount() { return ovMine().length + OVERVIEW.rows.filter(function (r) { return r.st[1] === 'Your approval'; }).length; }
+  function ovDueHtml() {
+    var n = document.getElementById('ovDueN'); if (n) n.textContent = ovDueCount();
+    return ovMine().map(function (x) {
+      return '<button type="button" class="drow" data-lipost="' + x.ref + '"><span class="dic">' + liLogo(26) + '</span><span class="nt"><b>' + esc(x.t) + '</b><small>LinkedIn post, added ' + (x.at && Date.now() - x.at < 864e5 ? 'today' : 'recently') + '</small></span>' + pill(x.st[0], x.st[1]) + '</button>';
+    }).join('') + OVERVIEW.rows.map(function (r, i) {
+      return '<button type="button" class="drow" data-tab="' + (OV_TAB[r.type] || 'press') + '"><span class="dic">' + (r.ic === 'in' ? liLogo(26) : esc(r.ic)) + '</span><span class="nt"><b>' + esc(r.t.replace(/^LinkedIn: /, '')) + '</b><small>' + esc(r.type) + ', ' + esc(dayL(OV_OFF[i] || 0)) + '</small></span>' + pill(r.st[0], r.st[1]) + '</button>';
+    }).join('');
+  }
   function ovQueueHtml() {
     var rows = LINKEDIN.rows;
     var aw = rows.filter(function (x) { return x.st[1] === 'Awaiting approval' || x.st[1] === 'Changes requested'; }).sort(function (a, b) { return ((b.at || 0) - (a.at || 0)) || (a.off - b.off); });
@@ -1037,19 +1060,14 @@ var ASK = {
     /* waiting on you */
     var TAB = { 'Media statement': 'press', 'LinkedIn post': 'linkedin', 'Opinion article': 'press', 'Recommendation': 'horizon' };
     var OFF = [0, 1, 3, 2];
-    var due = '<div class="card ovcard ovdue blue"><div class="cardh ovh"><h3>Waiting on Raven <span class="ovn">' + wait + '</span></h3><button class="btn" data-tab="press">View all</button></div><div class="scrollbox">' +
-      OVERVIEW.rows.map(function (r, i) {
-        return '<button type="button" class="drow" data-tab="' + (TAB[r.type] || 'press') + '"><span class="dic">' + (r.ic === 'in' ? liLogo(26) : esc(r.ic)) + '</span><span class="nt"><b>' + esc(r.t.replace(/^LinkedIn: /, '')) + '</b><small>' + esc(r.type) + ', ' + esc(dayL(OFF[i] || 0)) + '</small></span>' + pill(r.st[0], r.st[1]) + '</button>';
-      }).join('') + '</div></div>';
-    /* create a post: words, graphic, queue */
-    var words = '<div class="card ovcard ovwords"><div class="cardh ovh"><h3>New post</h3><span class="ovstep">1. Words</span></div>' +
-      '<label class="ovlbl" for="ovTitle">Title, for the queue</label><input id="ovTitle" class="ovin" maxlength="80" placeholder="e.g. Winter Ready: Keeping Homes Warm" value="' + esc(S.ovt || '') + '">' +
+    var due = '<div class="card ovcard ovdue blue"><div class="cardh ovh"><h3>Waiting on Raven <span class="ovn" id="ovDueN">' + ovDueCount() + '</span></h3><button class="btn" data-tab="press">View all</button></div><div class="scrollbox" id="ovDue">' + ovDueHtml() + '</div></div>';
+    /* one box: the graphic follows the title as it is typed */
+    var post = '<div class="card ovcard ovpost"><div class="cardh ovh"><h3>New post</h3><span>The headline on the graphic follows your title</span></div>' +
+      '<div class="ovgfx"><iframe id="rvBuilder" title="Raven graphic builder" src="' + BUILDER + '&compact=1"></iframe></div>' +
+      '<label class="ovlbl" for="ovTitle">Title and headline</label><input id="ovTitle" class="ovin" maxlength="80" placeholder="e.g. Winter ready: keeping homes warm" value="' + esc(S.ovt || '') + '">' +
       '<label class="ovlbl" for="ovCopy">Post copy</label><textarea id="ovCopy" class="ovin ovta" placeholder="Punchy opening line.&#10;&#10;A short paragraph.&#10;&#10;A line introducing the checklist:&#10;&#9989; Point one&#10;&#9989; Point two&#10;&#10;Closing line.&#10;&#10;#RavenHousingTrust">' + esc(S.ovc || '') + '</textarea>' +
-      '<div class="ovwb"><button class="btn teal" data-act="ovadd">Add to queue</button><button class="btn" data-act="ovclear">Clear</button><span>The graphic comes from box 2</span></div></div>';
-    var gfx = '<div class="card ovcard ovgfx"><div class="cardh ovh"><h3>Graphic</h3><span class="ovstep">2. Graphic</span></div>' +
-      '<div class="scrollbox"><iframe class="frame" id="rvBuilder" title="Raven graphic builder" src="' + BUILDER + '&compact=1"></iframe></div></div>';
-    var queue = '<div class="card ovcard ovq"><div class="cardh ovh"><h3>Queue</h3><button class="btn" data-tab="linkedin">Open LinkedIn</button></div><div class="scrollbox" id="ovQueue">' + ovQueueHtml() + '</div></div>';
-    return '<div class="ovwrap">' + hero + '<div class="ovrow2">' + news + due + '</div><div class="ovrow3">' + words + gfx + queue + '</div></div>';
+      '<div class="ovwb"><button class="btn teal" data-act="ovadd">Add to queue</button><button class="btn" data-act="ovclear">Clear</button><span>Goes to Raven for approval</span></div></div>';
+    return '<div class="ovwrap">' + hero + '<div class="ovmain">' + news + due + post + '</div></div>';
   };
 
   /* ── LinkedIn: create on the left, queue on the right ───────────
@@ -1141,9 +1159,9 @@ var ASK = {
   /* redraw the queue only, so the builder keeps whatever is being made */
   function liRefresh() {
     var el = document.getElementById('liQueue');
-    var oq = document.getElementById('ovQueue');
+    var oq = document.getElementById('ovDue');
     if (el && S.tab === 'linkedin') { el.innerHTML = liQueueHtml(); liClamp(); }
-    else if (oq && S.tab === 'overview') oq.innerHTML = ovQueueHtml();
+    else if (oq && S.tab === 'overview') oq.innerHTML = ovDueHtml();
     else render();
     var lbl = document.getElementById('liEditLbl');
     if (lbl) { var er = S.liedit && liFind(S.liedit); lbl.textContent = er ? 'Editing "' + er.t + '"' : 'New post'; }
@@ -1171,6 +1189,7 @@ var ASK = {
     if (d.ravenBuilderReady) {
       var er = S.liedit && liFind(S.liedit);
       if (er) liTell({ ravenLoad: { title: er.t, copy: er.copy, mode: 'edit' } });
+      if (S.tab === 'overview' && S.ovt) liTell({ ravenHead: S.ovt });
       return;
     }
     if (d.ravenSubmit) {
@@ -1445,7 +1464,7 @@ var ASK = {
     fit();
     if (typeof liClamp === 'function') liClamp();
     var f = document.getElementById('rvBuilder');
-    if (f && lastH) f.style.height = lastH + 'px';
+    if (f && lastH && S.tab !== 'overview') f.style.height = lastH + 'px';
   }
   var toastEl = document.getElementById('rvToast'), tt0 = null;
   function toast(t) {
@@ -1529,7 +1548,7 @@ var ASK = {
     if (row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); row.click(); }
   });
   root.addEventListener('input', function (e) {
-    if (e.target.id === 'ovTitle') { S.ovt = e.target.value; return; }
+    if (e.target.id === 'ovTitle') { S.ovt = e.target.value; liTell({ ravenHead: S.ovt }); return; }
     if (e.target.id === 'ovCopy') { S.ovc = e.target.value; return; }
     var pt = e.target.getAttribute('data-ptitle'), pc = e.target.getAttribute('data-pcopy');
     if (pt || pc) {
@@ -1557,7 +1576,7 @@ var ASK = {
   var lastH = 0;
   window.addEventListener('message', function (e) {
     var d = e.data; if (!d || !d.ravenBuilderHeight) return;
-    var f = document.getElementById('rvBuilder'); if (!f) return;
+    var f = document.getElementById('rvBuilder'); if (!f || S.tab === 'overview') return;
     lastH = d.wide ? Math.max(760, Math.min(window.innerHeight - 40, 980)) : Math.max(600, d.ravenBuilderHeight);
     f.style.height = lastH + 'px';
   });
