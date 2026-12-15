@@ -677,7 +677,7 @@ var ASK = {
   var root = document.getElementById('rvx');
   if (!root) return;
   var view = document.getElementById('rvView');
-  var BUILDER = window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html';
+  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261215012157';
   var LOGO = root.querySelector('.brand img').src;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
