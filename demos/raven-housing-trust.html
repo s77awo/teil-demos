@@ -308,6 +308,12 @@
 #rvx .ovcard .cap.ovf{margin-top:0}
 #rvx .nrow,#rvx .lrow{height:48px;margin-bottom:5px;padding-top:0;padding-bottom:0}
 #rvx .ovcard .lcap2{height:48px;margin:0 0 5px;display:flex;align-items:flex-end;padding-bottom:7px}
+
+/* ── full-window app (not inside the Squarespace editor) ── */
+html.rvx-app,html.rvx-app body{overflow:hidden!important;height:100%}
+html.rvx-app #header,html.rvx-app header.header,html.rvx-app .header-announcement-bar-wrapper,html.rvx-app #footer-sections{display:none!important}
+#rvx.app{position:fixed!important;top:0;left:0;right:0;bottom:0;width:auto!important;max-width:none!important;margin:0!important;height:100vh;height:100dvh;overflow-y:auto;overflow-x:hidden;z-index:2147483000;-webkit-overflow-scrolling:touch}
+#rvx.app.fit{overflow:hidden}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1015,13 +1021,19 @@ var ASK = {
     }).join('');
   }
   /* the Overview fits one screen on desktop: no page scrolling */
+  /* full-window app: covers the Squarespace header and page, except inside the Squarespace editor */
+  var APP = window.self === window.top;
+  if (APP) {
+    root.classList.add('app');
+    document.documentElement.classList.add('rvx-app');
+    root.style.width = ''; root.style.marginLeft = ''; root.style.marginRight = '';
+  }
   function fit() {
     var on = S.tab === 'overview' && window.innerWidth >= 1180 && window.innerHeight >= 600;
     root.classList.toggle('fit', on);
-    if (!on) { root.style.height = ''; root.classList.remove('short'); return; }
-    var top = root.getBoundingClientRect().top + window.scrollY;
-    var hgt = Math.max(560, window.innerHeight - top);
-    root.style.height = hgt + 'px';
+    if (!on) { if (!APP) root.style.height = ''; root.classList.remove('short'); return; }
+    var hgt = APP ? window.innerHeight : Math.max(560, window.innerHeight - (root.getBoundingClientRect().top + window.scrollY));
+    if (!APP) root.style.height = hgt + 'px';
     root.classList.toggle('short', hgt < 760);
   }
   function render() {
@@ -1056,7 +1068,7 @@ var ASK = {
     if (!el || !root.contains(el)) return;
     if (el.hasAttribute('data-tab')) { S.tab = el.getAttribute('data-tab'); }
     if (el.hasAttribute('data-sub')) { var s = el.getAttribute('data-sub').split(':'); S.sub[s[0]] = s[1]; if (!el.hasAttribute('data-tab') && s[0] !== S.tab) S.tab = s[0]; }
-    if (el.hasAttribute('data-tab') || el.hasAttribute('data-sub')) { render(); if (el.closest('.nav')) window.scrollTo({ top: root.getBoundingClientRect().top + window.scrollY - 10, behavior: 'smooth' }); return; }
+    if (el.hasAttribute('data-tab') || el.hasAttribute('data-sub')) { render(); if (el.closest('.nav')) { if (APP) root.scrollTo({ top: 0, behavior: 'smooth' }); else window.scrollTo({ top: root.getBoundingClientRect().top + window.scrollY - 10, behavior: 'smooth' }); } return; }
     if (el.hasAttribute('data-row')) {
       var r = el.getAttribute('data-row').split(':'); S.sel[r[0]] = +r[1]; render();
       if (window.innerWidth < 1180) { var d = view.querySelector('.detail'); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
@@ -1108,6 +1120,7 @@ var ASK = {
 
   /* fill the browser width whatever Squarespace's content width is */
   function bleed() {
+    if (APP) return;
     var host = root.parentElement; if (!host) return;
     var cw = document.documentElement.clientWidth, left = host.getBoundingClientRect().left;
     root.style.width = cw + 'px'; root.style.maxWidth = 'none';
