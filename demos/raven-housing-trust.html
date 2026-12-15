@@ -106,6 +106,7 @@
 #rvx .p-red{color:var(--red);background:var(--redbg)}
 #rvx .p-grn{color:var(--grn);background:var(--grnbg)}
 #rvx .p-teal{color:var(--teal2);background:var(--tealbg)}
+#rvx .p-raven{color:#fff;background:var(--teal)}
 #rvx .p-navy{color:var(--navy);background:var(--navybg)}
 #rvx .p-mag{color:var(--mag);background:var(--magbg)}
 #rvx .p-grey{color:#61656C;background:#EEEEEA}
@@ -837,7 +838,7 @@ var ASK = {
   /* ── Horizon scan: live headlines, reviewed examples, risk register ── */
   var NEWS_URL = window.RAVEN_NEWS_URL || 'https://raw.githubusercontent.com/s77awo/teil-demos/data/raven-news.json';
   var LIVE = { data: null, err: false, busy: false };
-  var SCOPE = { Raven: 'p-teal', Local: 'p-navy', Political: 'p-mag', National: 'p-grey', Trade: 'p-amb' };
+  var SCOPE = { Raven: 'p-raven', Local: 'p-navy', Political: 'p-mag', National: 'p-grey', Trade: 'p-teal' };
   function liveOpen() { return S.tab === 'overview' || (S.tab === 'horizon' && (S.sub.horizon || 'live') === 'live'); }
   function loadLive() {
     if (LIVE.busy) return; LIVE.busy = true;
