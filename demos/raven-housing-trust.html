@@ -315,6 +315,11 @@ html.rvx-app #header,html.rvx-app header.header,html.rvx-app .header-announcemen
 #rvx.app{position:fixed!important;top:0;left:0;right:0;bottom:0;width:auto!important;max-width:none!important;margin:0!important;height:100vh;height:100dvh;overflow-y:auto;overflow-x:hidden;z-index:2147483000;-webkit-overflow-scrolling:touch}
 #rvx.app.fit{overflow:hidden}
 #rvx .ovgrid>*,#rvx .tri>*{min-width:0}
+#rvx .soc{display:inline-flex;align-items:center;gap:4px;margin-left:12px;color:var(--mute);font-size:11.5px}
+#rvx .soc svg{color:#00548B}
+#rvx .soc b{color:var(--ink);font-weight:600}
+#rvx .lnk .lr{align-items:center}
+#rvx .lrow .soc{min-width:52px;justify-content:flex-end;margin-left:4px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -376,26 +381,26 @@ var LINKEDIN = {
   stats:[['Followers','8,420','+126'],['Impressions this month','41.2K','+18%'],['Engagement rate','5.4%','+0.6 pts'],['Posts this month','9/12','']],
   /* off = days from today, so the plan always looks current */
   rows:[
-    {ref:'LI-118',t:'Welcome to Raven, Worthing',s:'Knowing our customers',off:1,time:'8:30am',st:['p-teal','Scheduled'],img:'#008A88',head:'Welcome to Raven, Worthing',
+    {ref:'LI-118',t:'Welcome To Raven, Worthing',s:'Knowing our customers',off:1,time:'8:30am',st:['p-teal','Scheduled'],img:'#008A88',head:'Welcome to Raven, Worthing',
      copy:'Welcome to Raven, Worthing.\n\nThis month our neighbourhood team met customers in Worthing who joined us from Orbit. Your local team is here to help, and you can reach us on 0300 123 3399.\n\n#RavenHousingTrust #SocialHousing #Sussex'},
-    {ref:'LI-119',t:'720 homes with solar panels',s:'Good quality homes',off:3,time:'12:00pm',st:['p-teal','Scheduled'],img:'#00548B',head:'720 homes, warmer for less',
+    {ref:'LI-119',t:'720 Homes With Solar Panels',s:'Good quality homes',off:3,time:'12:00pm',st:['p-teal','Scheduled'],img:'#00548B',head:'720 homes, warmer for less',
      copy:'720 homes, warmer for less.\n\nSolar panels are now fitted to over 720 Raven homes, and a further 300 homes will be retrofitted by 2028. We asked three customers what difference it has made.\n\n➡️ Read their stories: [link]\n\n#RavenHousingTrust #NetZero #Retrofit'},
-    {ref:'LI-120',t:'Winter ready: keeping homes warm',s:'Good quality homes',off:6,time:'8:30am',st:['p-teal','Scheduled'],img:'#008A88',head:'Winter ready',
+    {ref:'LI-120',t:'Winter Ready: Keeping Homes Warm',s:'Good quality homes',off:6,time:'8:30am',st:['p-teal','Scheduled'],img:'#008A88',head:'Winter ready',
      copy:'Winter ready.\n\nOur teams have serviced heating systems in over 6,000 homes this year. If your heating stops working, call us on 0300 123 3399, day or night.\n\n#RavenHousingTrust #WarmHomes'},
-    {ref:'LI-117',t:'How to report a repair out of hours',s:'Knowing our customers',off:-1,time:'8:30am',st:['p-grn','Published'],img:'#008A88',head:'Repairs, day or night',views:'3.1K',eng:'4.8%',
+    {ref:'LI-117',t:'How To Report A Repair Out Of Hours',s:'Knowing our customers',off:-1,time:'8:30am',st:['p-grn','Published'],img:'#008A88',head:'Repairs, day or night',views:'3.1K',eng:'4.8%',re:64,co:9,rp:6,
      copy:'Repairs, day or night.\n\nIf something urgent goes wrong at home out of hours, call our emergency repairs line on 0300 123 3399. For everything else, report it online any time.\n\n👉 Report a repair: [link]\n\n#RavenHousingTrust #Repairs'},
-    {ref:'LI-116',t:'Meet the Chief Executive: open by default',s:'Most trusted landlord',off:-3,time:'12:00pm',st:['p-grn','Published'],img:'#00548B',head:'Open by default',views:'9.8K',eng:'6.6%',
+    {ref:'LI-116',t:'Meet The Chief Executive: Open By Default',s:'Most trusted landlord',off:-3,time:'12:00pm',st:['p-grn','Published'],img:'#00548B',head:'Open by default',views:'9.8K',eng:'6.6%',re:212,co:31,rp:24,
      copy:'Open by default.\n\nCustomers have new rights to ask how their landlord is run. Our Chief Executive explains why we are publishing more, before we are asked.\n\n👉 Read more: [link]\n\n#STAIRs #Transparency #SocialHousing'},
-    {ref:'LI-115',t:'We are recruiting: neighbourhood officers',s:'One Raven',off:-6,time:'8:30am',st:['p-grn','Published'],img:'#008A88',head:'Join our neighbourhood team',views:'4.6K',eng:'3.9%',
+    {ref:'LI-115',t:'We Are Recruiting: Neighbourhood Officers',s:'One Raven',off:-6,time:'8:30am',st:['p-grn','Published'],img:'#008A88',head:'Join our neighbourhood team',views:'4.6K',eng:'3.9%',re:88,co:7,rp:19,
      copy:'Join our neighbourhood team.\n\nWe are recruiting neighbourhood officers across Surrey and Sussex. Put customers first, stay curious and make it happen with us.\n\n✅ Apply: [careers link]\n\n#OneRaven #Careers #HousingJobs'},
-    {ref:'LI-114',t:'Investors in People Gold, again',s:'One Raven',off:-8,time:'12:00pm',st:['p-grn','Published'],img:'#00548B',head:'Investors in People Gold',views:'8.1K',eng:'6.1%',
+    {ref:'LI-114',t:'Investors In People Gold, Again',s:'One Raven',off:-8,time:'12:00pm',st:['p-grn','Published'],img:'#00548B',head:'Investors in People Gold',views:'8.1K',eng:'6.1%',re:247,co:38,rp:12,
      copy:'Investors in People Gold, again.\n\nWe are proud to have kept our Gold accreditation. Thank you to every colleague who makes Raven a great place to work.\n\n#OneRaven #InvestorsInPeople'},
-    {ref:'LI-113',t:'Welcome to Raven, Croydon',s:'Knowing our customers',off:-10,time:'8:30am',st:['p-grn','Published'],img:'#008A88',head:'Welcome to Raven, Croydon',views:'12.4K',eng:'7.9%',
+    {ref:'LI-113',t:'Welcome To Raven, Croydon',s:'Knowing our customers',off:-10,time:'8:30am',st:['p-grn','Published'],img:'#008A88',head:'Welcome to Raven, Croydon',views:'12.4K',eng:'7.9%',re:318,co:46,rp:41,
      copy:'Welcome to Raven, Croydon.\n\nThis month our neighbourhood team met customers in Croydon who joined us from Orbit. Your local team is here to help, and you can reach us on 0300 123 3399.\n\n#RavenHousingTrust #SocialHousing #Croydon'}
   ],
   cols:'76px minmax(0,1.7fr) 110px 120px',
   head:['Post','Title and theme','Date','Status'],
-  perf:[['Welcome to Raven, Croydon','12.4K impressions','7.9%'],['Open by default','9.8K impressions','6.6%'],['Investors in People Gold','8.1K impressions','6.1%']],
+  perf:[['Welcome To Raven, Croydon','12.4K impressions','7.9%'],['Meet The Chief Executive: Open By Default','9.8K impressions','6.6%'],['Investors In People Gold, Again','8.1K impressions','6.1%']],
   advice:['Welcome posts for new areas are your strongest content. Keep one a fortnight until every area has had one.','Retrofit stories land best with a named customer and a bill figure.','Tag the local council and MP on area posts: reach doubles when they share.','Keep recruitment to two posts a month so it does not crowd out customer stories.']
 };
 
@@ -755,6 +760,14 @@ var ASK = {
   /* ── sections ───────────────────────────────────────────── */
   var R = {};
 
+  var IC = {
+    re: '<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M5 7.5V14H2.5V7.5zM5 7.5l2.6-5c1.2 0 1.9.9 1.6 2.1L8.8 6.5h3.9c.9 0 1.5.8 1.3 1.7l-1.1 4.6c-.2.7-.8 1.2-1.5 1.2H5"/></svg>',
+    co: '<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2.5 3.5h11v7.5H7L4 13.5V11H2.5z"/></svg>',
+    rp: '<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5V5.5a2 2 0 0 1 2-2h7.5M10.5 1.5l2 2-2 2M13 9.5v1a2 2 0 0 1-2 2H3.5M5.5 14.5l-2-2 2-2"/></svg>'
+  };
+  function socials(x) {
+    return '<span class="soc" title="Reactions">' + IC.re + '<b>' + x.re + '</b></span><span class="soc" title="Comments">' + IC.co + '<b>' + x.co + '</b></span><span class="soc" title="Reposts">' + IC.rp + '<b>' + x.rp + '</b></span>';
+  }
   R.overview = function () {
     /* live horizon scan */
     var dl = LIVE.data, items = dl ? dl.items : [], f = S.f.ov || 'All';
@@ -775,7 +788,7 @@ var ASK = {
     };
     var link = '<div class="card ovcard"><div class="cardh ovh"><h3>LinkedIn</h3><button class="btn" data-tab="linkedin">Open LinkedIn</button></div><div class="scrollbox">' +
       '<div class="cap ovf">Next scheduled</div>' + nxt.map(function (x) { return li(x, pill(x.st[0], x.st[1])); }).join('') +
-      '<div class="cap lcap2">Latest posts</div>' + pub.map(function (x) { return li(x, '<b>' + esc(x.views) + '</b> views - ' + esc(x.eng)); }).join('') + '</div></div>';
+      '<div class="cap lcap2">Latest posts</div>' + pub.map(function (x) { return li(x, socials(x)); }).join('') + '</div></div>';
     var tri = '<div class="tri">' +
       '<div class="card mini"><div class="cardh"><h3>Horizon flags today</h3><button class="btn" data-tab="horizon" data-sub="horizon:news">Open</button></div>' + HORIZON.rows.slice(0, 3).map(function (h) { return '<div class="li">' + pill(HORIZON.rec[h.rec], h.rec) + '<div><div class="t">' + esc(h.t) + '</div><div class="s">' + esc(h.s) + '</div></div></div>'; }).join('') + '</div>' +
       '<div class="card mini"><div class="cardh"><h3>Next in the calendar</h3><button class="btn" data-tab="calendar">Open</button></div>' + CAL.rows.filter(function (c) { return c.st !== 'Done'; }).slice(0, 3).map(function (c) { return '<div class="li">' + pill(CAL.type[c.type], c.type) + '<div><div class="t">' + esc(c.t) + '</div><div class="s">' + esc(c.d) + '</div></div></div>'; }).join('') + '</div>' +
@@ -815,7 +828,7 @@ var ASK = {
       [['EC', 'Drafted', 'p-grn', dayL(-1)], ['OS', 'Reviewed', 'p-grn', dayL(-1)], ['HM', 'Your approval', 'p-amb', 'Due ' + dayL(0)]];
     var right = dtop(r.ref, pill(r.st[0], r.st[1])) + '<h2>' + esc(r.t) + '</h2><div class="meta">' + esc(r.s) + ' - ' + esc(dayL(r.off)) + ', ' + esc(r.time) + '</div>' + cap('Preview') +
       '<div class="lnk"><div class="lt"><span class="lg"><img src="' + LOGO + '" alt=""></span><div><b>Raven Housing Trust</b><small>8,420 followers</small></div></div><div class="lx">' + esc(r.copy) + '</div>' +
-      '<div class="li" style="background:' + r.img + '">' + esc(r.head) + '</div><div class="lr"><span>Like</span><span>Comment</span><span>Repost</span><span>Send</span></div></div>' + chain(ch) +
+      '<div class="li" style="background:' + r.img + '">' + esc(r.head) + '</div><div class="lr">' + (r.re != null ? '<span>' + esc(r.views) + ' impressions</span>' + socials(r) : '<span>Like</span><span>Comment</span><span>Repost</span><span>Send</span>') + '</div></div>' + chain(ch) +
       actions(r.st[1] === 'Published' ? [['View results', 'perf']] : [['Edit graphic', 'graphic'], ['Approve', 'approve', 'dark']]);
     return out + grid(left, right);
   };
