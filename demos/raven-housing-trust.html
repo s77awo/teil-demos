@@ -332,6 +332,13 @@ html.rvx-app .sqs-cookie-banner-v2,html.rvx-app .sqs-cookie-banner-v2-cta-contai
 #rvx .ligroup .lrow.open{background:var(--tealbg);border-radius:10px 10px 0 0;margin-bottom:0}
 #rvx .lexp{border:1px solid #BFE3E0;border-top:0;border-radius:0 0 10px 10px;padding:12px;margin-bottom:8px;background:#fff}
 @media (max-width:1180px){#rvx .ligrid{grid-template-columns:minmax(0,1fr)}}
+#rvx img.lilogo{flex:none;display:block;border-radius:4px}
+#rvx .lgfx{display:block;width:100%;height:auto}
+#rvx .lxed{display:block;width:calc(100% - 24px);margin:0 12px 10px;min-height:120px;border:1px dashed #BFE3E0;border-radius:8px;padding:8px 10px;font:inherit;font-size:12px;line-height:1.5;color:var(--ink2);resize:vertical;background:#FBFEFE}
+#rvx .lxed:focus{outline:2px solid var(--tealbg);border-color:var(--teal);border-style:solid}
+#rvx .lexp .hint{font-size:11px;color:var(--mute);margin:8px 2px 0}
+#rvx .linkbtn{border:0;background:none;color:var(--red);font-size:11.5px;text-decoration:underline;padding:0}
+#rvx .ligroup .cap .newpost{margin-left:auto;padding:5px 11px;font-size:11px;letter-spacing:0;text-transform:none}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -694,7 +701,7 @@ var ASK = {
   var root = document.getElementById('rvx');
   if (!root) return;
   var view = document.getElementById('rvView');
-  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261215012946';
+  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261215013353';
   var LOGO = root.querySelector('.brand img').src;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -773,7 +780,7 @@ var ASK = {
   function para(t) { return '<p class="body">' + esc(t) + '</p>'; }
   /* the LinkedIn logo, in LinkedIn blue */
   function liLogo(px) {
-    return '<svg class="lilogo" width="' + (px || 28) + '" height="' + (px || 28) + '" viewBox="0 0 24 24" aria-label="LinkedIn" role="img"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M7.12 9.5H4.56v8.94h2.56zM5.84 5.06a1.48 1.48 0 1 0 0 2.96 1.48 1.48 0 0 0 0-2.96zM19.44 13.3c0-2.4-.52-4.02-3.3-4.02-1.34 0-2.24.74-2.6 1.43h-.04V9.5h-2.46v8.94h2.56v-4.42c0-1.17.22-2.3 1.67-2.3 1.42 0 1.44 1.34 1.44 2.38v4.34h2.73z"/></svg>';
+    return '<img class="lilogo" src="data:image/png;base64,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" width="' + (px || 28) + '" height="' + (px || 28) + '" alt="LinkedIn">';
   }
   function dayL(off) {
     if (off === 0) return 'Today'; if (off === 1) return 'Tomorrow'; if (off === -1) return 'Yesterday';
@@ -805,8 +812,8 @@ var ASK = {
             '<span class="nt"><b>' + esc(x.t) + '</b><small>' + esc(x.src) + '</small></span><span class="na">' + esc(ago(x.d)) + '</span></a>';
         }).join('') : '<p class="body">No headlines in this filter in the last week.</p>') + '</div></div>';
     /* LinkedIn log */
-    var pub = LINKEDIN.rows.filter(function (x) { return x.off < 0; }).sort(function (a, b) { return b.off - a.off; }).slice(0, 5);
-    var nxt = LINKEDIN.rows.filter(function (x) { return x.off >= 0; }).sort(function (a, b) { return a.off - b.off; }).slice(0, 3);
+    var pub = LINKEDIN.rows.filter(function (x) { return x.st[1] === 'Published'; }).sort(function (a, b) { return b.off - a.off; }).slice(0, 5);
+    var nxt = LINKEDIN.rows.filter(function (x) { return x.st[1] === 'Scheduled'; }).sort(function (a, b) { return a.off - b.off; }).slice(0, 3);
     var li = function (x, right) {
       return '<button type="button" class="lrow" data-lipost="' + x.ref + '">' + liLogo(28) + '' +
         '<span class="nt"><b>' + esc(x.t) + '</b><small>' + esc(dayL(x.off)) + ', ' + esc(x.time) + '</small></span><span class="na">' + right + '</span></button>';
@@ -826,12 +833,41 @@ var ASK = {
     return head(hi, day, OVERVIEW.stats) + '<div class="ovgrid">' + news + link + '</div>' + tri;
   };
 
+  /* ── LinkedIn: posts built here are kept in this browser ─────── */
+  var LI_KEY = 'raven-toolkit-linkedin-v1', LI_ST = { 'Draft': 'p-grey', 'Awaiting review': 'p-amb', 'Scheduled': 'p-teal', 'Published': 'p-grn' };
+  function liSave() {
+    try {
+      var keep = LINKEDIN.rows.filter(function (r) { return r.mine || r.edited; }).map(function (r) {
+        return { ref: r.ref, t: r.t, s: r.s, off: r.off, time: r.time, st: r.st, img: r.img, head: r.head, copy: r.copy, gfx: r.gfx || null, mine: !!r.mine, edited: true };
+      });
+      localStorage.setItem(LI_KEY, JSON.stringify(keep));
+    } catch (e) {}
+  }
+  (function liLoad() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(LI_KEY) || '[]');
+      saved.forEach(function (sv) {
+        var r = LINKEDIN.rows.filter(function (x) { return x.ref === sv.ref; })[0];
+        if (r) { for (var k in sv) r[k] = sv[k]; } else if (sv.mine) LINKEDIN.rows.push(sv);
+      });
+    } catch (e) {}
+  })();
+  function liFind(ref) { return LINKEDIN.rows.filter(function (x) { return x.ref === ref; })[0]; }
+  function liSetStatus(r, s) { r.st = [LI_ST[s], s]; r.edited = true; liSave(); }
+  function liNew(fromGfx) {
+    var n = 1; while (liFind('NEW-' + n)) n++;
+    var r = { ref: 'NEW-' + n, t: fromGfx && fromGfx.headline ? fromGfx.headline : 'New Post', s: fromGfx && fromGfx.kicker ? fromGfx.kicker : 'Knowing our customers',
+      off: 7, time: '8:30am', st: ['p-grey', 'Draft'], img: '#008A88', head: '', copy: '', gfx: fromGfx ? fromGfx.url : null, mine: true };
+    LINKEDIN.rows.push(r); liSave(); return r;
+  }
+  function liEditable(r) { return r.st[1] === 'Draft' || r.st[1] === 'Awaiting review'; }
+
   /* one LinkedIn post: a row, and when open its preview, history and actions */
   function liChain(r) {
     var s = r.st[1];
-    if (s === 'Draft') return [['EC', 'Drafting', 'p-amb', 'Due ' + dayL(r.off - 5)], ['OS', 'Review', 'p-grey', 'Next'], ['HM', 'Approval', 'p-grey', 'After']];
-    if (s === 'Awaiting review') return [['EC', 'Drafted', 'p-grn', dayL(-2)], ['OS', 'Reviewed', 'p-grn', dayL(-1)], ['HM', 'Your approval', 'p-amb', 'Due ' + dayL(r.off - 1)]];
-    if (s === 'Scheduled') return [['EC', 'Drafted', 'p-grn', dayL(r.off - 4)], ['HM', 'Approved', 'p-grn', dayL(r.off - 2)], ['LI', 'Scheduled', 'p-teal', dayL(r.off) + ', ' + r.time]];
+    if (s === 'Draft') return [['EC', 'Drafting', 'p-amb', 'Due ' + dayL(Math.max(0, r.off - 5))], ['OS', 'Review', 'p-grey', 'Next'], ['HM', 'Approval', 'p-grey', 'After']];
+    if (s === 'Awaiting review') return [['EC', 'Drafted', 'p-grn', r.mine ? 'Today' : dayL(-2)], ['OS', 'Reviewed', 'p-grn', r.mine ? 'Today' : dayL(-1)], ['HM', 'Your approval', 'p-amb', 'Due ' + dayL(Math.max(0, r.off - 1))]];
+    if (s === 'Scheduled') return [['EC', 'Drafted', 'p-grn', r.mine ? 'Today' : dayL(r.off - 4)], ['HM', 'Approved', 'p-grn', r.mine ? 'Today' : dayL(r.off - 2)], ['LI', 'Scheduled', 'p-teal', dayL(r.off) + ', ' + r.time]];
     return [['EC', 'Drafted', 'p-grn', dayL(r.off - 4)], ['HM', 'Approved', 'p-grn', dayL(r.off - 2)], ['LI', 'Published', 'p-grn', dayL(r.off) + ', ' + r.time]];
   }
   function liActs(r) {
@@ -847,16 +883,33 @@ var ASK = {
     var row = '<button type="button" class="lrow' + (open ? ' open' : '') + '" id="lp-' + r.ref + '" data-lisel="' + r.ref + '">' + liLogo(28) +
       '<span class="nt"><b>' + esc(r.t) + '</b><small>' + esc(dayL(r.off)) + ', ' + esc(r.time) + ' - ' + esc(r.s) + '</small></span><span class="na">' + right + '</span></button>';
     if (!open) return row;
-    var a = liActs(r);
+    var ed = liEditable(r), a = liActs(r);
+    var pic = r.gfx ? '<img class="lgfx" src="' + r.gfx + '" alt="Post graphic">' :
+      '<div class="li" style="background:' + r.img + '">' + (r.head ? esc(r.head) : '<span style="font-weight:500;font-size:13px;opacity:.9">Build a graphic on the right, then press "Use in post"</span>') + '</div>';
     return row + '<div class="lexp">' +
-      '<div class="lnk"><div class="lt"><span class="lg"><img src="' + LOGO + '" alt=""></span><div><b>Raven Housing Trust</b><small>8,420 followers</small></div></div><div class="lx">' + esc(r.copy) + '</div>' +
-      '<div class="li" style="background:' + r.img + '">' + esc(r.head) + '</div><div class="lr">' + (r.re != null ? '<span>' + esc(r.views) + ' impressions</span>' + socials(r) : '<span>Like</span><span>Comment</span><span>Repost</span><span>Send</span>') + '</div></div>' +
-      chain(liChain(r)) + (a.length ? actions(a) : '') + '</div>';
+      (ed ? '<div class="form" style="margin:0 0 10px"><div><label>Post title</label><input data-ptitle="' + r.ref + '" value="' + esc(r.t) + '" placeholder="Give the post a short title"></div></div>' : '') +
+      '<div class="lnk"><div class="lt"><span class="lg"><img src="' + LOGO + '" alt=""></span><div><b>Raven Housing Trust</b><small>8,420 followers</small></div></div>' +
+      (ed ? '<textarea class="lxed" data-pcopy="' + r.ref + '" placeholder="Write the post here...">' + esc(r.copy) + '</textarea>' : '<div class="lx">' + esc(r.copy) + '</div>') +
+      pic + '<div class="lr">' + (r.re != null ? '<span>' + esc(r.views) + ' impressions</span>' + socials(r) : '<span>Like</span><span>Comment</span><span>Repost</span><span>Send</span>') + '</div></div>' +
+      (ed ? '<div class="hint">' + (r.gfx ? 'To change the graphic, build a new one on the right and press "Use in post".' : 'The graphic you build on the right goes into this post when you press "Use in post".') + '</div>' : '') +
+      chain(liChain(r)) + (a.length ? actions(a) : '') + (r.mine ? '<div style="text-align:right;margin-top:6px"><button type="button" class="linkbtn" data-act="delpost">Delete this post</button></div>' : '') + '</div>';
   }
-  function liGroup(title, list, empty) {
-    return '<div class="ligroup"><div class="cap">' + esc(title) + ' <span class="n">' + list.length + '</span></div>' +
+  function liGroup(title, list, empty, extra) {
+    return '<div class="ligroup"><div class="cap">' + esc(title) + ' <span class="n">' + list.length + '</span>' + (extra || '') + '</div>' +
       (list.length ? list.map(liPost).join('') : '<p class="body" style="color:#7A7E86">' + esc(empty) + '</p>') + '</div>';
   }
+
+  /* a graphic arrives from the builder */
+  window.addEventListener('message', function (e) {
+    var d = e.data; if (!d || !d.ravenGraphic) return;
+    var r = S.lisel && liFind(S.lisel);
+    if (!r || !liEditable(r)) { r = liNew({ url: d.ravenGraphic, headline: d.headline, kicker: d.kicker }); S.lisel = r.ref; toast('New draft created with your graphic.'); }
+    else { r.gfx = d.ravenGraphic; r.edited = true; liSave(); toast('Graphic added to "' + r.t + '".'); }
+    if (S.tab === 'linkedin') {
+      var keep = root.scrollTop; render(); root.scrollTop = keep;
+      var el = document.getElementById('lp-' + r.ref); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
 
   R.linkedin = function () {
     var sub = S.sub.linkedin || 'plan';
@@ -874,10 +927,10 @@ var ASK = {
       return out + k + '<div class="grid" style="margin-top:14px"><div>' + list + '</div><div>' + adv + '</div></div>';
     }
     var left = '<div class="card">' +
-      liGroup('Draft content', by('Draft'), 'No drafts at the moment.') +
+      liGroup('Draft content', by('Draft'), 'No drafts at the moment.', '<button type="button" class="btn dark newpost" data-act="newpost">+ New post</button>') +
       liGroup('Awaiting review', by('Awaiting review'), 'Nothing waiting for Raven.') +
       liGroup('Scheduled', by('Scheduled'), 'Nothing scheduled yet.') +
-      note('The plan is shared with the Customer Communications Manager so corporate and customer posts never clash.') + '</div>';
+      note('Posts built here are kept in this browser for the demo. On a live account they are saved for Teil and Raven, and approvals are recorded with names and times.') + '</div>';
     var builder = '<div class="card" style="padding:8px"><div class="cardh" style="padding:8px 8px 0"><h3>Create a graphic</h3><span>Raven\'s logo, colours and layouts built in</span></div>' +
       '<iframe class="frame" id="rvBuilder" title="Raven graphic builder" src="' + BUILDER + '"></iframe></div>';
     return out + '<div class="ligrid"><div>' + left + '</div><div>' + builder + '</div></div>';
@@ -1164,6 +1217,14 @@ var ASK = {
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, done); else done();
       return;
     }
+    if (S.tab === 'linkedin') {
+      var lr = S.lisel && liFind(S.lisel);
+      if (a === 'newpost') { var np = liNew(null); S.lisel = np.ref; render(); var ne = document.getElementById('lp-' + np.ref); if (ne) ne.scrollIntoView({ behavior: 'smooth', block: 'center' }); toast('New draft started. Build its graphic on the right.'); return; }
+      if (lr && a === 'sendraven') { liSetStatus(lr, 'Awaiting review'); render(); toast('Sent to Raven for review.'); return; }
+      if (lr && a === 'approve') { liSetStatus(lr, 'Scheduled'); render(); toast('Approved and scheduled for ' + dayL(lr.off) + ', ' + lr.time + '.'); return; }
+      if (lr && a === 'back') { liSetStatus(lr, 'Draft'); render(); toast('Sent back to Teil with your comments.'); return; }
+      if (lr && a === 'delpost' && lr.mine) { LINKEDIN.rows.splice(LINKEDIN.rows.indexOf(lr), 1); S.lisel = null; liSave(); render(); toast('Post deleted.'); return; }
+    }
     if (MSG[a]) toast(MSG[a]);
   });
   root.addEventListener('keydown', function (e) {
@@ -1171,6 +1232,13 @@ var ASK = {
     if (row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); row.click(); }
   });
   root.addEventListener('input', function (e) {
+    var pt = e.target.getAttribute('data-ptitle'), pc = e.target.getAttribute('data-pcopy');
+    if (pt || pc) {
+      var pr = liFind(pt || pc); if (!pr) return;
+      if (pt) { pr.t = e.target.value; var rb = document.querySelector('#lp-' + pr.ref + ' .nt b'); if (rb) rb.textContent = pr.t || 'Untitled post'; }
+      else pr.copy = e.target.value;
+      pr.edited = true; clearTimeout(liSave._t); liSave._t = setTimeout(liSave, 400); return;
+    }
     var k = e.target.getAttribute('data-field');
     if (k) {
       var p = k.split(':'); (S.vals[p[0]] = S.vals[p[0]] || {})[p[1]] = e.target.value;

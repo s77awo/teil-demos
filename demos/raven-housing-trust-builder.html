@@ -1501,6 +1501,7 @@ footer.sections,
       <div class="actions">
         <button class="go primary" id="buildPng">Download PNG</button>
         <button class="go ghost" id="buildGif">Download GIF</button>
+        <button class="go primary" id="usePost" style="grid-column:1/-1;width:100%;background:#008A88;border-color:#008A88">Use in post</button>
       </div>
       <div class="status" id="status"></div>
     </div>
@@ -2848,6 +2849,17 @@ $('buildPng').addEventListener('click',function(){
     setTimeout(function(){ URL.revokeObjectURL(url); },4000);
     setStatus('Done. Your PNG has downloaded.','ok');
   },'image/png');
+});
+
+/* ---------- Use in post ---------- */
+$('usePost').addEventListener('click',function(){
+  var c=document.createElement('canvas'); c.width=1080; c.height=1080;
+  var keep=state.size; state.size='square';
+  drawFrame(sharpen(c.getContext('2d')),1080,1080,1,getConfig());
+  state.size=keep;
+  var url; try{ url=c.toDataURL('image/jpeg',0.86); }catch(e){ setStatus('That image could not be added. Try another photo.','err'); return; }
+  try{ parent.postMessage({ravenGraphic:url, kicker:kickerText(), headline:$('headline').value},'*'); }catch(e){}
+  setStatus('Added to the post on the left.','ok');
 });
 
 /* ---------- GIF ---------- */
