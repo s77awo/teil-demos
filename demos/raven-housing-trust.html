@@ -320,6 +320,7 @@ html.rvx-app #header,html.rvx-app header.header,html.rvx-app .header-announcemen
 #rvx .soc b{color:var(--ink);font-weight:600}
 #rvx .lnk .lr{align-items:center}
 #rvx .lrow .soc{min-width:52px;justify-content:flex-end;margin-left:4px}
+html.rvx-app .sqs-cookie-banner-v2,html.rvx-app .sqs-cookie-banner-v2-cta-container,html.rvx-app #sqs-cookie-banner{display:none!important}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1040,6 +1041,13 @@ var ASK = {
     root.classList.add('app');
     document.documentElement.classList.add('rvx-app');
     root.style.width = ''; root.style.marginLeft = ''; root.style.marginRight = '';
+    /* hide the site's cookie notice and "Cookie Preferences" button on this page */
+    var hideCookies = function () {
+      var els = document.querySelectorAll('[class*="cookie" i],[id*="cookie" i]');
+      for (var i = 0; i < els.length; i++) { var el = els[i]; if (!root.contains(el) && !el.contains(root)) el.style.setProperty('display', 'none', 'important'); }
+    };
+    hideCookies();
+    try { new MutationObserver(hideCookies).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
   }
   function fit() {
     var on = S.tab === 'overview' && window.innerWidth >= 1180 && window.innerHeight >= 600;
