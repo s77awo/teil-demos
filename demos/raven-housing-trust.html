@@ -323,6 +323,15 @@ html.rvx-app #header,html.rvx-app header.header,html.rvx-app .header-announcemen
 #rvx .lrow .soc{min-width:52px;justify-content:flex-end;margin-left:4px}
 html.rvx-app .sqs-cookie-banner-v2,html.rvx-app .sqs-cookie-banner-v2-cta-container,html.rvx-app #sqs-cookie-banner{display:none!important}
 #rvx .lilogo{flex:none;display:block;border-radius:5px}
+/* LinkedIn: plan on the left, builder on the right */
+#rvx .ligrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+#rvx .ligroup+.ligroup{margin-top:6px}
+#rvx .ligroup .cap{display:flex;align-items:center;gap:6px}
+#rvx .ligroup .cap .n{background:#E4E4DF;color:var(--ink2);border-radius:99px;font-size:10px;padding:0 6px;letter-spacing:0}
+#rvx .ligroup .lrow{min-height:52px;height:auto!important;padding-top:8px!important;padding-bottom:8px!important}
+#rvx .ligroup .lrow.open{background:var(--tealbg);border-radius:10px 10px 0 0;margin-bottom:0}
+#rvx .lexp{border:1px solid #BFE3E0;border-top:0;border-radius:0 0 10px 10px;padding:12px;margin-bottom:8px;background:#fff}
+@media (max-width:1180px){#rvx .ligrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -385,6 +394,14 @@ var LINKEDIN = {
   stats:[['Followers','8,420','+126'],['Impressions this month','41.2K','+18%'],['Engagement rate','5.4%','+0.6 pts'],['Posts this month','9/12','']],
   /* off = days from today, so the plan always looks current */
   rows:[
+    {ref:'LI-121',t:'Christmas And New Year Opening Hours',s:'Knowing our customers',off:2,time:'12:00pm',st:['p-amb','Awaiting review'],img:'#008A88',head:'Here over the holidays',
+     copy:'Here over the holidays.\n\nOur offices close from 24 December and reopen on 2 January. Our emergency repairs line stays open on 0300 123 3399, day or night.\n\n#RavenHousingTrust'},
+    {ref:'LI-122',t:'Retrofit Works Start In Redhill',s:'Good quality homes',off:8,time:'8:30am',st:['p-amb','Awaiting review'],img:'#008A88',head:'Warmer homes in Redhill',
+     copy:'Warmer homes in Redhill.\n\nThis month we start insulation and heating upgrades to 40 homes in Redhill, part of our programme to retrofit 300 homes by 2028.\n\n➡️ Find out more: [link]\n\n#RavenHousingTrust #Retrofit #NetZero'},
+    {ref:'LI-123',t:'Gas Safety: What To Do If You Smell Gas',s:'Knowing our customers',off:14,time:'8:30am',st:['p-grey','Draft'],img:'#008A88',head:'If you smell gas',
+     copy:'If you smell gas.\n\n[Three short steps, then the National Gas Emergency number and our repairs line.]\n\n#RavenHousingTrust #GasSafety'},
+    {ref:'LI-124',t:'Meet Your Neighbourhood Officer',s:'One Raven',off:16,time:'12:00pm',st:['p-grey','Draft'],img:'#008A88',head:'Meet your neighbourhood officer',
+     copy:'Meet [first name], neighbourhood officer for [area].\n\n[One line on what they do for customers and what they enjoy about it.]\n\n#OneRaven #RavenHousingTrust'},
     {ref:'LI-118',t:'Welcome To Raven, Worthing',s:'Knowing our customers',off:1,time:'8:30am',st:['p-teal','Scheduled'],img:'#008A88',head:'Welcome to Raven, Worthing',
      copy:'Welcome to Raven, Worthing.\n\nThis month our neighbourhood team met customers in Worthing who joined us from Orbit. Your local team is here to help, and you can reach us on 0300 123 3399.\n\n#RavenHousingTrust #SocialHousing #Sussex'},
     {ref:'LI-119',t:'720 Homes With Solar Panels',s:'Good quality homes',off:3,time:'12:00pm',st:['p-teal','Scheduled'],img:'#008A88',head:'720 homes, warmer for less',
@@ -677,7 +694,7 @@ var ASK = {
   var root = document.getElementById('rvx');
   if (!root) return;
   var view = document.getElementById('rvView');
-  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261215012456';
+  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261215012946';
   var LOGO = root.querySelector('.brand img').src;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -809,30 +826,61 @@ var ASK = {
     return head(hi, day, OVERVIEW.stats) + '<div class="ovgrid">' + news + link + '</div>' + tri;
   };
 
+  /* one LinkedIn post: a row, and when open its preview, history and actions */
+  function liChain(r) {
+    var s = r.st[1];
+    if (s === 'Draft') return [['EC', 'Drafting', 'p-amb', 'Due ' + dayL(r.off - 5)], ['OS', 'Review', 'p-grey', 'Next'], ['HM', 'Approval', 'p-grey', 'After']];
+    if (s === 'Awaiting review') return [['EC', 'Drafted', 'p-grn', dayL(-2)], ['OS', 'Reviewed', 'p-grn', dayL(-1)], ['HM', 'Your approval', 'p-amb', 'Due ' + dayL(r.off - 1)]];
+    if (s === 'Scheduled') return [['EC', 'Drafted', 'p-grn', dayL(r.off - 4)], ['HM', 'Approved', 'p-grn', dayL(r.off - 2)], ['LI', 'Scheduled', 'p-teal', dayL(r.off) + ', ' + r.time]];
+    return [['EC', 'Drafted', 'p-grn', dayL(r.off - 4)], ['HM', 'Approved', 'p-grn', dayL(r.off - 2)], ['LI', 'Published', 'p-grn', dayL(r.off) + ', ' + r.time]];
+  }
+  function liActs(r) {
+    var s = r.st[1];
+    if (s === 'Draft') return [['Edit graphic', 'graphic'], ['Send to Raven', 'sendraven', 'dark']];
+    if (s === 'Awaiting review') return [['Send back', 'back'], ['Approve', 'approve', 'dark']];
+    if (s === 'Scheduled') return [['Edit graphic', 'graphic'], ['Change date', 'reschedule']];
+    return [];
+  }
+  function liPost(r) {
+    var open = S.lisel === r.ref;
+    var right = r.re != null ? socials(r) : pill(r.st[0], r.st[1]);
+    var row = '<button type="button" class="lrow' + (open ? ' open' : '') + '" id="lp-' + r.ref + '" data-lisel="' + r.ref + '">' + liLogo(28) +
+      '<span class="nt"><b>' + esc(r.t) + '</b><small>' + esc(dayL(r.off)) + ', ' + esc(r.time) + ' - ' + esc(r.s) + '</small></span><span class="na">' + right + '</span></button>';
+    if (!open) return row;
+    var a = liActs(r);
+    return row + '<div class="lexp">' +
+      '<div class="lnk"><div class="lt"><span class="lg"><img src="' + LOGO + '" alt=""></span><div><b>Raven Housing Trust</b><small>8,420 followers</small></div></div><div class="lx">' + esc(r.copy) + '</div>' +
+      '<div class="li" style="background:' + r.img + '">' + esc(r.head) + '</div><div class="lr">' + (r.re != null ? '<span>' + esc(r.views) + ' impressions</span>' + socials(r) : '<span>Like</span><span>Comment</span><span>Repost</span><span>Send</span>') + '</div></div>' +
+      chain(liChain(r)) + (a.length ? actions(a) : '') + '</div>';
+  }
+  function liGroup(title, list, empty) {
+    return '<div class="ligroup"><div class="cap">' + esc(title) + ' <span class="n">' + list.length + '</span></div>' +
+      (list.length ? list.map(liPost).join('') : '<p class="body" style="color:#7A7E86">' + esc(empty) + '</p>') + '</div>';
+  }
+
   R.linkedin = function () {
     var sub = S.sub.linkedin || 'plan';
+    var rows = LINKEDIN.rows;
+    var by = function (s) { return rows.filter(function (x) { return x.st[1] === s; }).sort(function (a, b) { return a.off - b.off; }); };
+    var pub = rows.filter(function (x) { return x.st[1] === 'Published'; }).sort(function (a, b) { return b.off - a.off; });
+    if (S.lisel === undefined) S.lisel = (by('Awaiting review')[0] || {}).ref;
     var out = head('LinkedIn', 'Corporate LinkedIn, led by Teil. Customer channels stay with the Customer Communications Manager.', LINKEDIN.stats) +
       subrow('linkedin', [['plan', 'Create and plan'], ['perf', 'Performance']]);
     if (sub === 'perf') {
       var k = '<div class="kpis">' + LINKEDIN.stats.map(function (s) { return '<div class="kpi"><div class="l">' + esc(s[0]) + '</div><div class="v">' + esc(s[1]) + '</div><div class="s">' + esc(s[2] || 'on plan') + (s[2] ? ' on last month' : '') + '</div></div>'; }).join('') + '</div>';
-      var top = '<div class="card">' + cap('Top posts this quarter') + LINKEDIN.perf.map(function (p, i) { return '<div class="kv"><span>' + (i + 1) + '. ' + esc(p[0]) + '</span><b>' + esc(p[1]) + ' - ' + esc(p[2]) + '</b></div>'; }).join('') +
-        cap('Reach by month') + '<div class="chart">' + [['Oct', 28], ['Nov', 35], ['Dec', 41]].map(function (m) { return '<div class="c"><b>' + m[1] + 'K</b><i style="height:' + (m[1] * 2) + 'px"></i><span>' + m[0] + '</span></div>'; }).join('') + '</div></div>';
-      var adv = '<div class="card">' + cap('What to post next') + '<ul class="ticks">' + LINKEDIN.advice.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>' + note('Refreshed on the 1st and 14th of each month from Raven\'s own posts.') + '</div>';
-      return out + k + '<div class="grid" style="margin-top:14px"><div>' + top + '</div><div>' + adv + '</div></div>';
+      var list = '<div class="card">' + liGroup('Published', pub, 'Nothing published yet.') + '</div>';
+      var adv = '<div class="card">' + cap('Reach by month') + '<div class="chart">' + [['Oct', 28], ['Nov', 35], ['Dec', 41]].map(function (m) { return '<div class="c"><b>' + m[1] + 'K</b><i style="height:' + (m[1] * 2) + 'px"></i><span>' + m[0] + '</span></div>'; }).join('') + '</div>' +
+        cap('What to post next') + '<ul class="ticks">' + LINKEDIN.advice.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>' + note('Refreshed on the 1st and 14th of each month from Raven\'s own posts.') + '</div>';
+      return out + k + '<div class="grid" style="margin-top:14px"><div>' + list + '</div><div>' + adv + '</div></div>';
     }
+    var left = '<div class="card">' +
+      liGroup('Draft content', by('Draft'), 'No drafts at the moment.') +
+      liGroup('Awaiting review', by('Awaiting review'), 'Nothing waiting for Raven.') +
+      liGroup('Scheduled', by('Scheduled'), 'Nothing scheduled yet.') +
+      note('The plan is shared with the Customer Communications Manager so corporate and customer posts never clash.') + '</div>';
     var builder = '<div class="card" style="padding:8px"><div class="cardh" style="padding:8px 8px 0"><h3>Create a graphic</h3><span>Raven\'s logo, colours and layouts built in</span></div>' +
       '<iframe class="frame" id="rvBuilder" title="Raven graphic builder" src="' + BUILDER + '"></iframe></div>';
-    var rows = LINKEDIN.rows, r = selRow('li', rows);
-    var left = '<div class="card">' + table('li', 'minmax(0,1.8fr) 170px 110px', ['Post', 'Date posted', 'Status'], rows, function (x) {
-      return [tt(x.t, x.s, liLogo(30)), '<span class="m">' + esc(dayL(x.off)) + ', ' + esc(x.time) + '</span>', pill(x.st[0], x.st[1])];
-    }) + note('The content plan is shared with the Customer Communications Manager so corporate and customer posts never clash.') + '</div>';
-    var ch = r.st[1] === 'Published' ? [['EC', 'Drafted', 'p-grn', dayL(r.off - 4)], ['HM', 'Approved', 'p-grn', dayL(r.off - 2)], ['LI', 'Published', 'p-grn', dayL(r.off) + ', ' + r.time]] :
-      [['EC', 'Drafted', 'p-grn', dayL(r.off - 4)], ['HM', 'Approved', 'p-grn', dayL(r.off - 2)], ['LI', 'Scheduled', 'p-teal', dayL(r.off) + ', ' + r.time]];
-    var right = dtop('', pill(r.st[0], r.st[1])) + '<h2>' + esc(r.t) + '</h2><div class="meta">' + esc(r.s) + ' - ' + esc(dayL(r.off)) + ', ' + esc(r.time) + '</div>' + cap('Preview') +
-      '<div class="lnk"><div class="lt"><span class="lg"><img src="' + LOGO + '" alt=""></span><div><b>Raven Housing Trust</b><small>8,420 followers</small></div></div><div class="lx">' + esc(r.copy) + '</div>' +
-      '<div class="li" style="background:' + r.img + '">' + esc(r.head) + '</div><div class="lr">' + (r.re != null ? '<span>' + esc(r.views) + ' impressions</span>' + socials(r) : '<span>Like</span><span>Comment</span><span>Repost</span><span>Send</span>') + '</div></div>' + chain(ch) +
-      actions(r.st[1] === 'Published' ? [['View results', 'perf']] : [['Edit graphic', 'graphic'], ['Approve', 'approve', 'dark']]);
-    return out + builder + '<div class="cap" id="rvPlan" style="margin:18px 0 10px">Content plan</div>' + grid(left, right);
+    return out + '<div class="ligrid"><div>' + left + '</div><div>' + builder + '</div></div>';
   };
 
   /* ── Horizon scan: live headlines, reviewed examples, risk register ── */
@@ -1077,15 +1125,21 @@ var ASK = {
     newenq: 'In the live toolkit this opens a new enquiry form.', newinc: 'In the live toolkit this opens the incident log and calls the on-call lead.',
     test: 'Protocol test booked with the Head of Marketing and Communications.', call: 'In the live toolkit this dials the Teil on-call line.',
     review: 'Example: reviews and reports download as Raven-branded PDFs.', report: 'Example: reports download as Raven-branded PDFs.',
-    coverage: 'Example: coverage opens with the published article.', advice: 'Sent to Teil. Advice will be added to this item.', log: 'Contact logged.', evidence: 'Evidence added.'
+    coverage: 'Example: coverage opens with the published article.', sendraven: 'Sent to Raven for review.', reschedule: 'In the live toolkit this opens the posting calendar.', advice: 'Sent to Teil. Advice will be added to this item.', log: 'Contact logged.', evidence: 'Evidence added.'
   };
 
   root.addEventListener('click', function (e) {
     var lp = e.target.closest('[data-lipost]');
     if (lp && root.contains(lp)) {
-      var ix = LINKEDIN.rows.map(function (x) { return x.ref; }).indexOf(lp.getAttribute('data-lipost'));
-      S.tab = 'linkedin'; S.sub.linkedin = 'plan'; S.sel.li = Math.max(0, ix); render();
-      setTimeout(function () { var pl = document.getElementById('rvPlan'); if (pl) pl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); return;
+      var ref = lp.getAttribute('data-lipost'), post = LINKEDIN.rows.filter(function (x) { return x.ref === ref; })[0];
+      S.tab = 'linkedin'; S.sub.linkedin = post && post.st[1] === 'Published' ? 'perf' : 'plan'; S.lisel = ref; render();
+      setTimeout(function () { var pl = document.getElementById('lp-' + ref); if (pl) pl.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60); return;
+    }
+    var ls = e.target.closest('[data-lisel]');
+    if (ls && root.contains(ls)) {
+      var r2 = ls.getAttribute('data-lisel'); S.lisel = S.lisel === r2 ? null : r2; render();
+      var el2 = document.getElementById('lp-' + r2); if (el2 && el2.getBoundingClientRect().top < 0) el2.scrollIntoView({ block: 'start' });
+      return;
     }
     var el = e.target.closest('[data-tab],[data-sub],[data-row],[data-filter],[data-act],[data-tpl]');
     if (!el || !root.contains(el)) return;
