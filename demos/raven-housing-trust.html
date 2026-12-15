@@ -356,6 +356,8 @@ html.rvx-app .sqs-cookie-banner-v2,html.rvx-app .sqs-cookie-banner-v2-cta-contai
 #rvx #liQueue .lexp .lgfx{max-width:360px;margin:0 auto 10px}
 #rvx #liQueue .lexp .li{aspect-ratio:auto;height:160px}
 #rvx .htag{color:#0A66C2;font-weight:600}
+#rvx .lgscroll{position:relative;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#rvx .lgscroll.more{padding-right:4px;border-bottom:1px dashed #DCDCD6;margin-bottom:6px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -426,6 +428,12 @@ var LINKEDIN = {
      copy:"If you smell gas, don't wait to see if it goes away.\n\nGas leaks are rare, but the first few minutes matter.\n\nWhat to do straight away:\n✅ Open doors and windows\n✅ Don't use light switches, electrics or naked flames\n✅ Turn off the gas at the meter if you can\n✅ Call the National Gas Emergency number on 0800 111 999\n\nThen let us know on 0300 123 3399 so we can follow up.\n\n#RavenHousingTrust #GasSafety #HomeSafety #SocialHousing"},
     {ref:'LI-124',t:'Meet Your Neighbourhood Officer',s:'One Raven',off:16,time:'12:00pm',st:['p-navy','Approved'],img:'#008A88',head:'Meet your neighbourhood officer',
      copy:"Every Raven home has a named neighbourhood officer.\n\nThey're the person to talk to about your tenancy, your neighbourhood and anything that isn't a repair.\n\nYour neighbourhood officer can help with:\n✅ Questions about your tenancy or your rent\n✅ Concerns about antisocial behaviour\n✅ Support if you're finding things difficult\n✅ Ideas to improve your street or estate\n\nNot sure who yours is? Call us on 0300 123 3399 and we'll tell you.\n\n#RavenHousingTrust #OneRaven #SocialHousing"},
+    {ref:'LI-125',t:'Have Your Say On Our Services',s:'Customer voice',off:10,time:'10:00am',st:['p-amb','Awaiting approval'],img:'#008A88',head:'Have your say',
+     copy:"The best ideas for our services come from the people who use them.\n\nWe're looking for customers to help shape how Raven works, from repairs to communications.\n\nYou could get involved by:\n✅ Joining a customer panel\n✅ Reviewing letters and leaflets before they go out\n✅ Taking part in short surveys\n✅ Coming along to a local drop-in session\n\nAs much or as little time as suits you. Call us on 0300 123 3399 to find out more.\n\n#RavenHousingTrust #CustomerVoice #SocialHousing"},
+    {ref:'LI-126',t:'Spot The Scam: Calls About Your Rent',s:'Staying safe',off:18,time:'9:00am',st:['p-navy','Approved'],img:'#008A88',head:'Spot the scam',
+     copy:"We will never ask you to pay your rent into a new bank account by phone, text or email.\n\nScammers sometimes pretend to be housing providers, especially around the new year.\n\nIf someone gets in touch about your rent:\n✅ Don't share your bank details or passwords\n✅ Don't click links in unexpected texts or emails\n✅ Hang up and call us back on 0300 123 3399\n✅ Report anything suspicious to Action Fraud\n\nIf in doubt, check with us first. We won't mind.\n\n#RavenHousingTrust #ScamAware #SocialHousing"},
+    {ref:'LI-127',t:'Help With Energy Bills This Winter',s:'Money advice',off:21,time:'12:00pm',st:['p-navy','Approved'],img:'#008A88',head:'Help with energy bills',
+     copy:"Worried about your energy bills this winter? You're not on your own.\n\nOur money advice team can help you understand what support is available and make sure you're getting it.\n\nWe can help you:\n✅ Check you're on the right tariff\n✅ Find out which grants and discounts you can claim\n✅ Work out a budget that's manageable\n✅ Speak to your supplier if you've fallen behind\n\nThe earlier you talk to us, the more options there are. Call 0300 123 3399.\n\n#RavenHousingTrust #CostOfLiving #MoneyAdvice #SocialHousing"},
     {ref:'LI-118',t:'Welcome To Raven, Worthing',s:'Knowing our customers',off:1,time:'8:30am',st:['p-teal','Scheduled'],img:'#008A88',head:'Welcome to Raven, Worthing',
      copy:"Over 2,200 homes joined Raven from Orbit in October. Worthing is one of the areas we're getting to know.\n\nThis month our neighbourhood team has been out meeting customers, councillors and local groups.\n\nWhat new customers can expect from us:\n✅ A named neighbourhood officer\n✅ One number for repairs, day or night: 0300 123 3399\n✅ Regular updates on investment in your home\n✅ A say in how services are run\n\nFirst impressions count. We intend to earn your trust.\n\n#RavenHousingTrust #Worthing #Sussex #SocialHousing"},
     {ref:'LI-119',t:'720 Homes With Solar Panels',s:'Good quality homes',off:3,time:'12:00pm',st:['p-teal','Scheduled'],img:'#008A88',head:'720 homes, warmer for less',
@@ -718,7 +726,7 @@ var ASK = {
   var root = document.getElementById('rvx');
   if (!root) return;
   var view = document.getElementById('rvView');
-  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261215020058';
+  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261215020402';
   var LOGO = root.querySelector('.brand img').src;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -924,7 +932,7 @@ var ASK = {
   }
   function liGroup(title, list, empty, sub) {
     return '<div class="ligroup"><div class="cap">' + esc(title) + ' <span class="n">' + list.length + '</span>' + (sub ? '<span class="capsub">' + esc(sub) + '</span>' : '') + '</div>' +
-      (list.length ? list.map(liPost).join('') : '<p class="body" style="color:#7A7E86;margin:0 0 6px">' + esc(empty) + '</p>') + '</div>';
+      (list.length ? '<div class="lgscroll">' + list.map(liPost).join('') + '</div>' : '<p class="body" style="color:#7A7E86;margin:0 0 6px">' + esc(empty) + '</p>') + '</div>';
   }
   function liQueueHtml() {
     var rows = LINKEDIN.rows;
@@ -939,9 +947,25 @@ var ASK = {
   /* redraw the queue only, so the builder keeps whatever is being made */
   function liRefresh() {
     var el = document.getElementById('liQueue');
-    if (el && S.tab === 'linkedin') el.innerHTML = liQueueHtml(); else render();
+    if (el && S.tab === 'linkedin') { el.innerHTML = liQueueHtml(); liClamp(); } else render();
     var lbl = document.getElementById('liEditLbl');
     if (lbl) { var er = S.liedit && liFind(S.liedit); lbl.textContent = er ? 'Editing "' + er.t + '"' : 'New post'; }
+  }
+  /* each section shows three posts; any more scroll within the section */
+  function liClamp() {
+    var q = document.getElementById('liQueue'); if (!q) return;
+    [].forEach.call(q.querySelectorAll('.lgscroll'), function (box) {
+      var rows = box.querySelectorAll('.lrow');
+      if (rows.length <= 3) { box.style.maxHeight = ''; box.classList.remove('more'); return; }
+      var h = rows[3].offsetTop, open = box.querySelector('.lrow.open'), i = [].indexOf.call(rows, open);
+      if (open) {
+        /* an opened post is shown in full and scrolled into view */
+        var end = i + 1 < rows.length ? rows[i + 1].offsetTop : box.scrollHeight;
+        if (i >= 3) h = Math.max(h, end - open.offsetTop); else h = Math.max(h, end);
+      }
+      box.style.maxHeight = h + 'px'; box.classList.add('more');
+      box.scrollTop = open && i >= 3 ? open.offsetTop : 0;
+    });
   }
   function liStartNew() { S.liedit = null; liTell({ ravenReset: true }); liRefresh(); }
 
@@ -1220,6 +1244,7 @@ var ASK = {
     view.className = S.tab === 'overview' ? 'ov' : '';
     view.innerHTML = R[S.tab]();
     fit();
+    if (typeof liClamp === 'function') liClamp();
     var f = document.getElementById('rvBuilder');
     if (f && lastH) f.style.height = lastH + 'px';
   }
