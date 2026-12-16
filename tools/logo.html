@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>logo</title>
+<style>
+html,body{margin:0;height:100%}
+body{display:flex;align-items:center;justify-content:center;background:#fff}
+img{max-width:92vw;max-height:80vh;width:92vw;height:auto;object-fit:contain}
+img.tall{width:auto;height:80vh}
+</style></head>
+<body>
+<img id="L" alt="">
+<script>
+/* Internal tool for capturing prospect logos: ?u=<image url>&bg=<hex without #>&fit=tall */
+var q=new URLSearchParams(location.search), L=document.getElementById('L');
+document.body.style.background='#'+(q.get('bg')||'fff');
+if(q.get('fit')==='tall') L.className='tall';
+L.src=q.get('u')||'';
+</script>
+</body></html>
