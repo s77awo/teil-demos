@@ -26,7 +26,7 @@ V={
  'mcintyre-compliance-services':('mcintyre.png',False,'Manrope',[C('Orange','#C2410C','#FBC2A6','#FDE3D6')]*2),
  'solid-state-security':('solidstate.png',False,'Inter',[C('Blue','#295C89','#FFC48C','#FFE5CC')]*2),
  'checkmate-fire-solutions':('checkmate.png',False,'Figtree',[C('Teal','#00707F','#F2A9A6','#FADBDA')]*2),
- 'approved-fire-safety':('approved.png',False,'Outfit',[C('Indigo','#14008A','#A9E6D7','#DDF5EF')]*2),
+ 'approved-design-group':('approved.png',False,'Outfit',[C('Indigo','#14008A','#A9E6D7','#DDF5EF')]*2),
  'pcms-cleaning-services':('pcms.png',False,'Manrope',[C('Navy','#2B1F65','#BDB5E6','#E3DFF5')]*2),
  'interclean-estate-management-services':('interclean.png',False,'Figtree',[C('Purple','#694F8E','#C9B8E8','#E9E1F6')]*2),
 }
