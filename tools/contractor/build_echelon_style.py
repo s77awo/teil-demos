@@ -5,10 +5,11 @@ Two colourways. A coloured logo stays exactly as supplied: on the White
 colourway it sits straight on the white fade; on the brand colourway it
 sits on a small white plate. A white logo (Prestige) needs no plate."""
 import base64, io, json, re, sys
+sys.path.insert(0, '/home/claude/batch1'); import meta_x
 from PIL import Image, ImageDraw
 
 C = json.load(open(sys.argv[1])); OUT = sys.argv[2]
-s = open('/home/claude/scapes/echelon.html').read()
+s = meta_x.apply(open('/home/claude/scapes/echelon.html').read())
 n = 0
 def rep(old, new, count=1):
     global s, n
@@ -84,6 +85,8 @@ rep(old, "var EXAMPLES = {\n" + ",\n".join("  %s: %s" % (json.dumps(k.replace('&
 rep("Your own accreditations and memberships can be added to your toolkit, and we add or remove them as they change.",
     "Your own accreditations, such as %s, can be added to your toolkit, and we add or remove them as they change." % C['accreds'])
 
+# ── Meta and X: per-platform example figures (config 'plat', else derived from LinkedIn)
+s = s.replace("var HX_PLAT = {};", "var HX_PLAT = %s;" % json.dumps(C.get('plat') or meta_x.plat_from(C['figures'])), 1)
 # ── figures, advice, drafts
 for lab_, v, d in C['figures']:
     s, k = re.subn(r'(<div class="tx-stile-l">%s</div>\s*<div class="tx-stile-v">)[^<]*(</div>\s*<div class="tx-sdelta is-up">&uarr; )[^<]*(</div>)' % lab_,

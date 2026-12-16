@@ -6,77 +6,10 @@ def rep(old, new, count=1):
     global s
     c = s.count(old); assert c == count, (c, old[:100]); s = s.replace(old, new)
 
-# 1. Sizes: a dropdown covering LinkedIn, Meta and X
-rep('''          <div class="segment" id="sizeSeg">
-            <button data-v="square" class="on">LinkedIn Post</button>
-            <button data-v="a4">A4 Cover</button>
-          </div>''', '''          <select id="sizeSel" class="hx-sizesel">
-            <option value="square" selected>LinkedIn post (square)</option>
-            <option value="fbsq">Facebook post (square)</option>
-            <option value="portrait">Instagram post (portrait)</option>
-            <option value="story">Instagram and Facebook story</option>
-            <option value="x">X post (landscape)</option>
-            <option value="a4">A4 job spec cover</option>
-          </select>''')
-rep("var SIZES = { square:[1080,1080], a4:[1240,1754] };",
-    "var SIZES = { square:[1080,1080], fbsq:[1080,1080], portrait:[1080,1350], story:[1080,1920], x:[1600,900], a4:[1240,1754] };")
-i = s.index("wireSeg('sizeSeg'"); j = s.index(';', i)
-old = s[i:j+1]
-rep(old, "$('sizeSel').addEventListener('change',function(){ state.size=this.value; startTime=performance.now(); updateSizeUI(); });")
-
-# 2. Scale type and logos from the shorter side, so landscape and story read the same as square
-a = s.index('function drawFrame(ctx,W,H,t,cfg){'); b = s.index('function getConfig(){')
-body = s[a:b]
-body = body.replace('ctx.clearRect(0,0,W,H);', 'ctx.clearRect(0,0,W,H);\n  var U=Math.min(W,H*1.1);', 1)
-body = re.sub(r'\bW\*(?=[0-9]|CONFIG)', 'U*', body)
-body = body.replace('var dx=(W-dw)/2+photoOff.x*(dw-W)/2, dy=(H-dh)/2+', 'var dx=(W-dw)/2+photoOff.x*(dw-W)/2, dy=(H-dh)*(W>H*1.2?0.2:0.5)+').replace('dy2=(H-dh2)/2+', 'dy2=(H-dh2)*(W>H*1.2?0.2:0.5)+')
-assert body.count('W>H*1.2')==2
-body = body.replace('logoW*(mark.naturalHeight', 'logoW*(mark.naturalHeight')
-s = s[:a] + body + s[b:]
-rep("""  var s=SIZES[state.size], W=s[0];
-  var c=document.createElement('canvas').getContext('2d');
-  c.font=CONFIG.HEAD_WEIGHT+' '+(W*0.082)+'px '+CONFIG.ASSET_FONT+', sans-serif';
-  var n=wrapText(c,$('headline').value,W-(W*0.075)*2).length;""",
-"""  var s=SIZES[state.size], W=s[0], U=Math.min(W,s[1]*1.1);
-  var c=document.createElement('canvas').getContext('2d');
-  c.font=CONFIG.HEAD_WEIGHT+' '+(U*0.082)+'px '+CONFIG.ASSET_FONT+', sans-serif';
-  var n=wrapText(c,$('headline').value,W-(U*0.075)*2).length;""")
-
-# 3. Performance by platform
-rep('''            <p class="tbk-cardnote">Example figures</p>
-            <div class="tbk-figs">''', '''            <p class="tbk-cardnote">Example figures</p>
-            <div class="hx-plat" id="platSeg" role="tablist">
-              <button type="button" class="on" data-p="linkedin">LinkedIn</button>
-              <button type="button" data-p="facebook">Facebook</button>
-              <button type="button" data-p="instagram">Instagram</button>
-              <button type="button" data-p="x">X</button>
-            </div>
-            <div class="tbk-figs" id="platFigs">''')
-css = '''
-#teilx .hx-plat { display:flex; gap:4px; margin-top:8px; flex-wrap:wrap; }
-#teilx .hx-plat button { font:inherit; font-size:11.5px; font-weight:600; padding:4px 10px; border-radius:999px;
-  border:1px solid #D6DAE0; background:#fff; color:#4A5260; cursor:pointer; line-height:1.3; }
-#teilx .hx-plat button.on { background:#111827; border-color:#111827; color:#fff; }
-#teilx select.hx-sizesel { width:100%; }
-</style>'''
-k = s.index('</style>'); s = s[:k] + css + s[k+len('</style>'):]
-js = '''
-/* Performance by platform: the tabs swap the four example figures. */
-var HX_PLAT = {};
-(function(){
-  var seg=document.getElementById('platSeg'); if(!seg) return;
-  var vals=[].slice.call(document.querySelectorAll('#platFigs .tx-stile-v')),
-      dels=[].slice.call(document.querySelectorAll('#platFigs .tx-sdelta'));
-  HX_PLAT.linkedin = HX_PLAT.linkedin || vals.map(function(v,i){ return [v.textContent, dels[i].innerHTML.replace(/^&uarr;\\s*|^\\u2191\\s*/,'')]; });
-  seg.addEventListener('click',function(e){
-    var b=e.target.closest('button'); if(!b) return;
-    [].forEach.call(seg.children,function(x){ x.classList.toggle('on', x===b); });
-    var f=HX_PLAT[b.getAttribute('data-p')]; if(!f) return;
-    f.forEach(function(p,i){ if(vals[i]){ vals[i].textContent=p[0]; dels[i].innerHTML='&uarr; '+p[1]; } });
-  });
-})();
-'''
-k = s.rindex('</script>'); s = s[:k] + js + s[k:]
+# 1-3. Meta and X sizes and platform tabs (shared with the contractor toolkit)
+import sys; sys.path.insert(0, '/home/claude/batch1'); import meta_x
+s = meta_x.apply(s, 'A4 job spec cover')
+s = s.replace('<option value="a4">A4 cover</option>', '<option value="a4">A4 job spec cover</option>')
 
 # 4. Pricing: £250 a month, 3 months free annually
 rep('<small>From</small> &pound;450 <em>per month</em>', '&pound;250 <em>per month</em>')
