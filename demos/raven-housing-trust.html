@@ -1054,7 +1054,7 @@ var ASK = {
   var root = document.getElementById('rvx');
   if (!root) return;
   var view = document.getElementById('rvView');
-  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261217002507';
+  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261217003048';
   var LOGO = root.querySelector('.brand img').src;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -1193,7 +1193,7 @@ var ASK = {
     /* live horizon scan */
     var dl = LIVE.data, items = dl ? dl.items : [], f = S.f.ov || 'All';
     var list = items.filter(function (x) { return f === 'All' || x.scope === f; }).slice(0, 30);
-    var news = '<div class="card ovcard"><div class="cardh ovh"><h3>Latest news - horizon scan <span class="eg" style="color:#00736F;background:#E4F3F2">Live</span></h3><button class="btn" data-tab="horizon">Open horizon scan</button></div>' +
+    var news = '<div class="card ovcard"><div class="cardh ovh"><h3>Latest news <span class="eg" style="color:#00736F;background:#E4F3F2">Live horizon scan</span></h3><button class="btn" data-tab="horizon">Open horizon scan</button></div>' +
       '<div class="filters ovf">' + chips('ov', ['All', 'Raven', 'Local', 'Political', 'National', 'Trade']) + '<span id="rvUpd" style="margin-left:auto;font-size:11px;color:#7A7E86">' + (dl ? esc(updText()) : 'Loading...') + '</span></div>' +
       '<div class="scrollbox">' + (!dl ? '<p class="body">' + (LIVE.err ? 'The live scan could not be reached just now. It will try again in 5 minutes.' : 'Loading the latest headlines...') + '</p>' :
         list.length ? list.map(function (x) {
