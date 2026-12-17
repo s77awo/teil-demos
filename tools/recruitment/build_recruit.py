@@ -30,6 +30,7 @@ def tile(bg):
     im = logo.resize((int(W0 * k), int(H0 * k)), Image.LANCZOS); t.alpha_composite(im, ((240 - im.width) // 2, (240 - im.height) // 2)); return png(t)
 asp = W0 / H0
 FRAC = 0.16 if asp < 1.2 else (0.26 if asp < 2.2 else (0.33 if asp < 3.5 else 0.37))
+FRAC = C.get('frac', FRAC)   # per-company override for logos that read small
 c0, c1 = C['colours'][0], C['colours'][1]
 if C.get('logo_white'):
     BR = [dict(btn=c0['btn'], c=c0['deep'], ink=c0['deep'], knock=png(logo), tile=tile(c0['deep']), frac=FRAC),
