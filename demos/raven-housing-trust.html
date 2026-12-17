@@ -744,6 +744,12 @@ html.rvx-app .sqs-cookie-banner-v2,html.rvx-app .sqs-cookie-banner-v2-cta-contai
 #rvx .pill.p-li{background:#E8F1FB;color:#0A66C2}
 #rvx .pill.p-li:before{background:#0A66C2}
 @media (max-width:760px){#rvx .cday{min-height:64px;padding:4px}#rvx .cev{font-size:0;height:6px;padding:0;border-left:0;background:var(--c)}#rvx .callegend{display:none}}
+#rvx .calright{display:flex;flex-direction:column;gap:14px;min-width:0}
+#rvx .calright .card.detail{margin:0}
+#rvx .calstats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#rvx .calstats .stat{padding:16px 18px;align-items:flex-start}
+#rvx .calstats .stat .l{font-size:13px;padding-top:4px;line-height:1.35}
+#rvx .calstats .stat .v{font-size:32px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1110,7 +1116,7 @@ var ASK = {
   var root = document.getElementById('rvx');
   if (!root) return;
   var view = document.getElementById('rvView');
-  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261217215657';
+  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261217215904';
   var LOGO = root.querySelector('.brand img').src;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -1616,8 +1622,10 @@ var ASK = {
         cap('Opportunity for Raven') + para(sel.note) +
         cap('Lead time') + para(sel.type === 'Speaker' ? 'Briefing note, key messages and slides prepared two weeks before.' : sel.type === 'Awards' ? 'Entry drafted six weeks before the deadline, with evidence from Raven\'s teams.' : sel.type === 'Legislation' ? 'Lines and a customer explainer kept ready, then signed off as soon as the date is confirmed.' : 'Content planned a month ahead and added to the LinkedIn plan.') +
         actions([['Add to LinkedIn plan', 'plan'], ['Brief spokesperson', 'brief', 'dark']]));
-    return head('Calendar', 'Events, speaker slots, awards, awareness days, legislation and LinkedIn posts, each with a plan for how Raven can use it.', stats) +
-      subrow('calendar', [['all', view === 'month' ? 'Calendar' : 'List', rowsV.length]], toggle) + grid(left, right);
+    var figs = '<div class="calstats">' + stats.map(function (s) { return '<div class="stat"><span class="l">' + esc(s[0]) + '</span><span class="v">' + esc(s[1]) + '</span></div>'; }).join('') + '</div>';
+    return head('Calendar', 'Events, speaker slots, awards, awareness days, legislation and LinkedIn posts, each with a plan for how Raven can use it.') +
+      subrow('calendar', [['all', view === 'month' ? 'Calendar' : 'List', rowsV.length]], toggle) +
+      '<div class="grid"><div>' + left + '</div><div class="calright"><div class="card detail">' + right + '</div>' + figs + '</div></div>';
   };
 
   R.press = function () {
