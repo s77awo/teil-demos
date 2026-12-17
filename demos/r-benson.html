@@ -80,6 +80,12 @@ body > .page-section:first-of-type { padding-top: 0 !important; }
 }
 #page .sqs-layout .sqs-row .sqs-block,
 .sqs-block-code { padding-bottom: 0 !important; margin-bottom: 0 !important; }
+
+#teilx .hx-plat { display:flex; gap:3px; margin-top:8px; flex-wrap:wrap; }
+#teilx .hx-plat button { font:inherit; font-size:11px; font-weight:600; padding:4px 8px; border-radius:999px;
+  border:1px solid #D6DAE0; background:#fff; color:#4A5260; cursor:pointer; line-height:1.3; }
+#teilx .hx-plat button.on { background:#111827; border-color:#111827; color:#fff; }
+#teilx select.hx-sizesel { width:100%; }
 </style>
 
 <style>
@@ -1413,10 +1419,14 @@ footer.sections,
         <div class="hx-row2">
         <div class="field">
           <label>Choose a size</label>
-          <div class="segment" id="sizeSeg">
-            <button data-v="square" class="on">LinkedIn Post</button>
-            <button data-v="a4">A4 Cover</button>
-          </div>
+          <select id="sizeSel" class="hx-sizesel">
+            <option value="square" selected>LinkedIn post (square)</option>
+            <option value="fbsq">Facebook post (square)</option>
+            <option value="portrait">Instagram post (portrait)</option>
+            <option value="story">Instagram and Facebook story</option>
+            <option value="x">X post (landscape)</option>
+            <option value="a4">A4 cover</option>
+          </select>
           <div class="hint hx-sizehint">We build bespoke templates from your brand guidelines, for whatever channel you post to.</div>
         </div>
 
@@ -1530,7 +1540,13 @@ footer.sections,
           <div class="tx-box">
             <div class="tx-advicecap">Performance - month to date</div>
             <p class="tbk-cardnote">Example figures</p>
-            <div class="tbk-figs">
+            <div class="hx-plat" id="platSeg" role="tablist">
+              <button type="button" class="on" data-p="linkedin">LinkedIn</button>
+              <button type="button" data-p="facebook">Facebook</button>
+              <button type="button" data-p="instagram">Instagram</button>
+              <button type="button" data-p="x">X</button>
+            </div>
+            <div class="tbk-figs" id="platFigs">
               <div class="tbk-fig">
                 <div class="tx-stile-l">Impressions</div>
                 <div class="tx-stile-v">5,600</div>
@@ -1974,7 +1990,7 @@ var CONFIG = {
 var DUR = 3.5, FPS = 12;
 /* A4 at 150dpi. Big enough to sit on the front of a printed document
    without going soft, small enough that a GIF of it still encodes. */
-var SIZES = { square:[1080,1080], a4:[1240,1754] };
+var SIZES = { square:[1080,1080], fbsq:[1080,1080], portrait:[1080,1350], story:[1080,1920], x:[1600,900], a4:[1240,1754] };
 
 var photo=null, video=null, photoOff={x:0,y:0}, photoZoom=1;
 var expo=0;   /* -60..60, a percentage either side of neutral */
@@ -2412,12 +2428,13 @@ function drawWatermark(ctx,W,H,alpha){
 
 function drawFrame(ctx,W,H,t,cfg){
   ctx.clearRect(0,0,W,H);
+  var U=Math.min(W,H*1.1);
   var col=cfg.accent;
   var intro=easeOut(clamp01(t/0.45));
   var rise=(1-intro)*H*0.03;
-  var pad=W*0.075;
-  var fs=W*0.082;
-  var ks=W*0.026;
+  var pad=U*0.075;
+  var fs=U*0.082;
+  var ks=U*0.026;
   var cx=W/2;
   var ink=inkOn(col);
 
@@ -2429,7 +2446,7 @@ function drawFrame(ctx,W,H,t,cfg){
     if(v && v.videoWidth){
       var iw=v.videoWidth, ih=v.videoHeight;
       var s=Math.max(W/iw,H/ih)*photoZoom, dw=iw*s, dh=ih*s;
-      var dx=(W-dw)/2+photoOff.x*(dw-W)/2, dy=(H-dh)/2+photoOff.y*(dh-H)/2;
+      var dx=(W-dw)/2+photoOff.x*(dw-W)/2, dy=(H-dh)*(W>H*1.2?0.2:0.5)+photoOff.y*(dh-H)/2;
       ctx.drawImage(v,dx,dy,dw,dh);
       if(cfg.expo){
         ctx.save();
@@ -2445,13 +2462,13 @@ function drawFrame(ctx,W,H,t,cfg){
     } else if(src){
       var iw2=src.naturalWidth||src.width, ih2=src.naturalHeight||src.height;
       var s2=Math.max(W/iw2,H/ih2)*photoZoom, dw2=iw2*s2, dh2=ih2*s2;
-      var dx2=(W-dw2)/2+photoOff.x*(dw2-W)/2, dy2=(H-dh2)/2+photoOff.y*(dh2-H)/2;
+      var dx2=(W-dw2)/2+photoOff.x*(dw2-W)/2, dy2=(H-dh2)*(W>H*1.2?0.2:0.5)+photoOff.y*(dh2-H)/2;
       ctx.drawImage(src,dx2,dy2,dw2,dh2);
     } else {
       ctx.fillStyle='#C9CDD1'; ctx.fillRect(0,0,W,H);
       ctx.save();
       ctx.fillStyle='#FFFFFF'; ctx.globalAlpha=.85;
-      ctx.font='600 '+(W*0.03)+'px '+CONFIG.ASSET_FONT+', sans-serif';
+      ctx.font='600 '+(U*0.03)+'px '+CONFIG.ASSET_FONT+', sans-serif';
       ctx.textAlign='center'; ctx.textBaseline='middle';
       ctx.fillText('Add a photo or video', cx, H*0.30);
       ctx.restore();
@@ -2464,17 +2481,17 @@ function drawFrame(ctx,W,H,t,cfg){
      nothing. Both sit on the accent: the deep end of the fade, the
      banner panel, or the solid field. */
   var mark=markFor(col);
-  var logoW=W*CONFIG.LOGO_FRAC;
+  var logoW=U*CONFIG.LOGO_FRAC;
   var logoH=mark ? logoW*(mark.naturalHeight/mark.naturalWidth) : logoW/3;
   var footH=logoH;
   var footTop=H-pad*0.85-footH;
-  var rightMax=(W-pad*2)-logoW-W*0.06;     /* room left of the corner, clear of the logo */
+  var rightMax=(W-pad*2)-logoW-U*0.06;     /* room left of the corner, clear of the logo */
 
   function cornerLayout(){
     if(cfg.corner==='badges'){
       var list=activeBadges();
       if(!list.length) return null;
-      var bh=W*CONFIG.BADGE_H, maxw=W*CONFIG.BADGE_MAX_W, gap=W*CONFIG.BADGE_GAP;
+      var bh=U*CONFIG.BADGE_H, maxw=U*CONFIG.BADGE_MAX_W, gap=U*CONFIG.BADGE_GAP;
       var items=[], total=0;
       list.forEach(function(im){
         var sc=Math.min(bh/im.naturalHeight, maxw/im.naturalWidth);
@@ -2487,8 +2504,8 @@ function drawFrame(ctx,W,H,t,cfg){
     }
     if(cfg.corner==='client'){
       var cm = (clientMark && clientMark._ok) ? clientMark : null;
-      var boxH=logoH*0.8, boxW=Math.min(rightMax, W*0.30);
-      if(!cm) return { kind:'placeholder', w:W*0.24, h:logoH*0.72 };
+      var boxH=logoH*0.8, boxW=Math.min(rightMax, U*0.30);
+      if(!cm) return { kind:'placeholder', w:U*0.24, h:logoH*0.72 };
       var sc2=Math.min(boxH/cm.naturalHeight, boxW/cm.naturalWidth);
       return { kind:'client', im:cm, w:cm.naturalWidth*sc2, h:cm.naturalHeight*sc2 };
     }
@@ -2507,7 +2524,7 @@ function drawFrame(ctx,W,H,t,cfg){
      whole group centred top to bottom. */
   function drawSolid(){
     var c=cornerLayout(), ch=cornerH(c);
-    var g1=W*0.06, g2=W*0.045;
+    var g1=U*0.06, g2=U*0.045;
     var groupH=stackH+g1+logoH+(ch?g2+ch:0);
     var y0=Math.max(pad,(H-groupH)/2);
     drawStack(y0, maxW, ink);
@@ -2542,14 +2559,14 @@ function drawFrame(ctx,W,H,t,cfg){
     } else if(c && c.kind==='placeholder'){
       /* Shown only until a logo is dropped in, so the corner reads as a
          slot rather than as a gap. */
-      var px=x0, py=mid-c.h/2, r=W*0.012;
+      var px=x0, py=mid-c.h/2, r=U*0.012;
       ctx.strokeStyle=ink; ctx.globalAlpha=intro*0.55;
-      ctx.lineWidth=Math.max(2,W*0.0025); ctx.setLineDash([W*0.012,W*0.009]);
+      ctx.lineWidth=Math.max(2,U*0.0025); ctx.setLineDash([U*0.012,U*0.009]);
       ctx.beginPath();
       if(ctx.roundRect) ctx.roundRect(px,py,c.w,c.h,r); else ctx.rect(px,py,c.w,c.h);
       ctx.stroke(); ctx.setLineDash([]);
       ctx.fillStyle=ink;
-      ctx.font='600 '+(W*0.022)+'px '+CONFIG.ASSET_FONT+', sans-serif';
+      ctx.font='600 '+(U*0.022)+'px '+CONFIG.ASSET_FONT+', sans-serif';
       ctx.textAlign='center'; ctx.textBaseline='middle';
       ctx.fillText('Client logo', px+c.w/2, mid);
     }
@@ -2584,7 +2601,7 @@ function drawFrame(ctx,W,H,t,cfg){
   }
 
   var maxW=W-pad*2;
-  var gapToFoot=W*0.055;
+  var gapToFoot=U*0.055;
   var stackH=measure(maxW).height;
   var stackTop=footTop-gapToFoot-stackH;
 
@@ -2764,10 +2781,10 @@ function setAccent(v){
    someone fill the box with short words and still overflow, and it
    would not tell them why the fourth line vanished. */
 function updateCount(){
-  var s=SIZES[state.size], W=s[0];
+  var s=SIZES[state.size], W=s[0], U=Math.min(W,s[1]*1.1);
   var c=document.createElement('canvas').getContext('2d');
-  c.font=CONFIG.HEAD_WEIGHT+' '+(W*0.082)+'px '+CONFIG.ASSET_FONT+', sans-serif';
-  var n=wrapText(c,$('headline').value,W-(W*0.075)*2).length;
+  c.font=CONFIG.HEAD_WEIGHT+' '+(U*0.082)+'px '+CONFIG.ASSET_FONT+', sans-serif';
+  var n=wrapText(c,$('headline').value,W-(U*0.075)*2).length;
   var over=n>CONFIG.MAX_LINES;
   $('headCount').textContent = over
     ? (n+' lines, only '+CONFIG.MAX_LINES+' will show')
@@ -2857,7 +2874,7 @@ function updateSizeUI(){
 var previewCanvas=$('preview'), previewCtx=sharpen(previewCanvas.getContext('2d'));
 var startTime=performance.now();
 
-wireSeg('sizeSeg','size',updateSizeUI);
+$('sizeSel').addEventListener('change',function(){ state.size=this.value; startTime=performance.now(); updateSizeUI(); });
 (function(){
   $('badgeChips').querySelectorAll('button').forEach(function(btn){
     var k=btn.getAttribute('data-v');
@@ -3119,5 +3136,20 @@ setAccent(CONFIG.ACCENT);
   document.addEventListener('click', function () { setTimeout(later, 60); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
   later(); setTimeout(later, 700);
+})();
+
+/* Performance by platform: the tabs swap the four example figures. */
+var HX_PLAT = {"linkedin": [["5,600", "18%"], ["380", "22%"], ["6.8%", "0.5 pts"], ["1,720", "27 this month"]], "facebook": [["4,200", "18%"], ["300", "22%"], ["7.2%", "0.5 pts"], ["1,200", "27 this month"]], "instagram": [["7,280", "18%"], ["610", "22%"], ["8.4%", "0.5 pts"], ["2,410", "27 this month"]], "x": [["2,800", "18%"], ["130", "22%"], ["4.8%", "0.5 pts"], ["690", "27 this month"]]};
+(function(){
+  var seg=document.getElementById('platSeg'); if(!seg) return;
+  var vals=[].slice.call(document.querySelectorAll('#platFigs .tx-stile-v')),
+      dels=[].slice.call(document.querySelectorAll('#platFigs .tx-sdelta'));
+  HX_PLAT.linkedin = HX_PLAT.linkedin || vals.map(function(v,i){ return [v.textContent, dels[i].innerHTML.replace(/^&uarr;\s*|^\u2191\s*/,'')]; });
+  seg.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    [].forEach.call(seg.children,function(x){ x.classList.toggle('on', x===b); });
+    var f=HX_PLAT[b.getAttribute('data-p')]; if(!f) return;
+    f.forEach(function(p,i){ if(vals[i]){ vals[i].textContent=p[0]; dels[i].innerHTML='&uarr; '+p[1]; } });
+  });
 })();
 </script>
