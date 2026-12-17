@@ -683,6 +683,31 @@ html.rvx-app .sqs-cookie-banner-v2,html.rvx-app .sqs-cookie-banner-v2-cta-contai
   #rvx .band .bandbr .kick{display:inline}
 }
 @media (max-width:1180px) and (min-width:761px){#rvx .band .bandbr{bottom:auto;top:30px;right:150px}}
+/* LinkedIn: Overview grid */
+#rvx .ovwrap>.subrow{flex:none;margin:0}
+#rvx .limet{display:flex;flex-direction:column}
+#rvx .limgrid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px;min-height:0}
+#rvx .limt{background:#F6F7F9;border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;align-items:start;min-height:0}
+#rvx .limt .l{font-size:13px;color:var(--ink)}
+#rvx .limt .v{grid-row:1/3;grid-column:2;font-size:32px;font-weight:400;color:var(--acc);line-height:1.05}
+#rvx .limt .d{font-size:11px;font-weight:500;color:var(--mute);align-self:end}
+#rvx.short .limt .v{font-size:24px}
+#rvx.short .limt{padding:10px 12px}
+#rvx .liwait .scrollbox{padding-right:2px}
+#rvx .liwait .ligroup:first-child{margin-top:0}
+#rvx .liwait .lrow{background:#fff}
+#rvx .ovwb .btn{white-space:nowrap}
+#rvx .ovpost .cardh h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#rvx .limgrid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:auto;flex:none}
+#rvx .limt{display:flex;flex-direction:column;gap:2px;padding:12px 14px}
+#rvx .limt .l{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rvx .limt .v{font-size:28px;line-height:1.15}
+#rvx .limt .d{font-size:10.5px}
+#rvx.short .limt .v{font-size:22px}
+#rvx.short .limt .d{display:none}
+#rvx .liwait #liQueue>.cardh{display:none}
+@media (max-width:1180px){#rvx .limgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#rvx.short .ovpost .ovta{min-height:48px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1054,7 +1079,7 @@ var ASK = {
   var root = document.getElementById('rvx');
   if (!root) return;
   var view = document.getElementById('rvView');
-  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261217003048';
+  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261217215143';
   var LOGO = root.querySelector('.brand img').src;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -1189,6 +1214,15 @@ var ASK = {
       '<div class="ovbar">' + seg.map(function (s) { return '<i style="flex:' + s[1] + ';background:' + s[2] + '"></i>'; }).join('') + '</div>' +
       '<div class="ovleg">' + seg.map(function (s) { return '<span><i style="background:' + s[2] + '"></i>' + esc(s[0]) + ' ' + s[1] + '</span>'; }).join('') + '</div></div>';
   }
+  /* the New post box, shared by the Overview and LinkedIn pages */
+  function postBox() {
+    var er = S.liedit && liFind(S.liedit);
+    return '<div class="card ovcard ovpost"><div class="cardh ovh"><h3 id="liEditLbl">' + (er ? 'Editing: ' + esc(er.t) : 'New post') + '</h3>' + (S.tab === 'overview' ? '<button class="btn" data-tab="linkedin" data-sub="linkedin:plan">Open LinkedIn</button>' : '<span>The headline on the graphic follows your title</span>') + '</div>' +
+      '<div class="ovgfx"><iframe id="rvBuilder" title="Raven graphic builder" src="' + BUILDER + '&compact=1"></iframe></div>' +
+      '<input id="ovTitle" class="ovin" maxlength="80" placeholder="Title and headline, e.g. Winter ready: keeping homes warm" aria-label="Title and headline" value="' + esc(S.ovt || '') + '">' +
+      '<textarea id="ovCopy" class="ovin ovta" placeholder="Write the post copy here..." aria-label="Post copy">' + esc(S.ovc || '') + '</textarea>' +
+      '<div class="ovwb"><button class="btn teal" data-act="ovadd" id="ovAddBtn">' + (er ? 'Update post' : 'Add to queue') + '</button><button class="btn" data-act="ovclear">' + (er ? 'Cancel edit' : 'Clear') + '</button><span>Goes to Raven for approval</span></div></div>';
+  }
   R.overview = function () {
     /* live horizon scan */
     var dl = LIVE.data, items = dl ? dl.items : [], f = S.f.ov || 'All';
@@ -1239,11 +1273,7 @@ var ASK = {
     var OFF = [0, 1, 3, 2];
     var due = '<div class="card ovcard ovdue soft"><div class="cardh ovh"><h3>Waiting on Raven <span class="ovn" id="ovDueN">' + ovDueCount() + '</span></h3><button class="btn" data-tab="press">View all</button></div><div class="scrollbox" id="ovDue">' + ovDueHtml() + '</div></div>';
     /* one box: the graphic follows the title as it is typed */
-    var post = '<div class="card ovcard ovpost"><div class="cardh ovh"><h3>New post</h3><span>The headline on the graphic follows your title</span></div>' +
-      '<div class="ovgfx"><iframe id="rvBuilder" title="Raven graphic builder" src="' + BUILDER + '&compact=1"></iframe></div>' +
-      '<input id="ovTitle" class="ovin" maxlength="80" placeholder="Title and headline, e.g. Winter ready: keeping homes warm" aria-label="Title and headline" value="' + esc(S.ovt || '') + '">' +
-      '<textarea id="ovCopy" class="ovin ovta" placeholder="Write the post copy here..." aria-label="Post copy">' + esc(S.ovc || '') + '</textarea>' +
-      '<div class="ovwb"><button class="btn teal" data-act="ovadd">Add to queue</button><button class="btn" data-act="ovclear">Clear</button><span>Goes to Raven for approval</span></div></div>';
+    var post = postBox();
     return '<div class="ovwrap"><div class="ovmain">' + news + due + post + '</div></div>';
   };
 
@@ -1337,11 +1367,17 @@ var ASK = {
   function liRefresh() {
     var el = document.getElementById('liQueue');
     var oq = document.getElementById('ovDue');
-    if (el && S.tab === 'linkedin') { el.innerHTML = liQueueHtml(); liClamp(); }
+    if (el && S.tab === 'linkedin') {
+      el.innerHTML = liQueueHtml(); liClamp();
+      var wn = document.getElementById('liWaitN'); if (wn) wn.textContent = LINKEDIN.rows.filter(function (x) { return x.st[1] === 'Awaiting approval' || x.st[1] === 'Changes requested'; }).length;
+    }
     else if (oq && S.tab === 'overview') oq.innerHTML = ovDueHtml();
     else render();
     var lbl = document.getElementById('liEditLbl');
-    if (lbl) { var er = S.liedit && liFind(S.liedit); lbl.textContent = er ? 'Editing "' + er.t + '"' : 'New post'; }
+    var er = S.liedit && liFind(S.liedit);
+    if (lbl) lbl.textContent = er ? 'Editing: ' + er.t : 'New post';
+    var ab = document.getElementById('ovAddBtn'); if (ab) ab.textContent = er ? 'Update post' : 'Add to queue';
+    var cb = document.querySelector('#rvx [data-act="ovclear"]'); if (cb) cb.textContent = er ? 'Cancel edit' : 'Clear';
   }
   /* each section shows three posts; any more scroll within the section */
   function liClamp() {
@@ -1359,14 +1395,18 @@ var ASK = {
       box.scrollTop = open && i >= 3 ? open.offsetTop : 0;
     });
   }
-  function liStartNew() { S.liedit = null; liTell({ ravenReset: true }); liRefresh(); }
+  function liStartNew() {
+    S.liedit = null; S.ovt = S.ovc = '';
+    ['ovTitle', 'ovCopy'].forEach(function (id) { var f = document.getElementById(id); if (f) f.value = ''; });
+    liTell({ ravenReset: true }); liRefresh();
+  }
 
   window.addEventListener('message', function (e) {
     var d = e.data; if (!d) return;
     if (d.ravenBuilderReady) {
       var er = S.liedit && liFind(S.liedit);
       if (er) liTell({ ravenLoad: { title: er.t, copy: er.copy, mode: 'edit' } });
-      if (S.tab === 'overview' && S.ovt) liTell({ ravenHead: S.ovt });
+      if (S.ovt) liTell({ ravenHead: S.ovt });
       return;
     }
     if (d.ravenSubmit) {
@@ -1393,22 +1433,21 @@ var ASK = {
     var sub = S.sub.linkedin || 'plan';
     var pub = LINKEDIN.rows.filter(function (x) { return x.st[1] === 'Published'; }).sort(function (a, b) { return b.off - a.off; });
     if (S.lisel === undefined) S.lisel = null;
-    var out = head('LinkedIn', 'Corporate LinkedIn, led by Teil. Customer channels stay with the Customer Communications Manager.', LINKEDIN.stats) +
-      subrow('linkedin', [['plan', 'Create and queue'], ['perf', 'Performance']]);
     if (sub === 'perf') {
+      var out = head('LinkedIn', 'Corporate LinkedIn, led by Teil. Customer channels stay with the Customer Communications Manager.', LINKEDIN.stats) +
+        subrow('linkedin', [['plan', 'Create and queue'], ['perf', 'Performance']]);
       var k = '<div class="kpis">' + LINKEDIN.stats.map(function (s) { return '<div class="kpi"><div class="l">' + esc(s[0]) + '</div><div class="v">' + esc(s[1]) + '</div><div class="s">' + esc(s[2] || 'on plan') + (s[2] ? ' on last month' : '') + '</div></div>'; }).join('') + '</div>';
       var list = '<div class="card">' + liGroup('Published', pub, 'Nothing published yet.') + '</div>';
       var adv = '<div class="card">' + cap('Reach by month') + '<div class="chart">' + [['Oct', 28], ['Nov', 35], ['Dec', 41]].map(function (m) { return '<div class="c"><b>' + m[1] + 'K</b><i style="height:' + (m[1] * 2) + 'px"></i><span>' + m[0] + '</span></div>'; }).join('') + '</div>' +
         cap('What to post next') + '<ul class="ticks">' + LINKEDIN.advice.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>' + note('Refreshed on the 1st and 14th of each month from Raven\'s own posts.') + '</div>';
       return out + k + '<div class="grid" style="margin-top:14px"><div>' + list + '</div><div>' + adv + '</div></div>';
     }
-    var er = S.liedit && liFind(S.liedit);
-    var create = '<div class="card" style="padding:8px"><div class="cardh" style="padding:6px 8px 0;justify-content:flex-start;gap:12px">' +
-      '<button type="button" class="btn dark" data-act="newpost">+ New post</button>' +
-      '<span id="liEditLbl" class="editlbl">' + (er ? 'Editing "' + esc(er.t) + '"' : 'New post') + '</span></div>' +
-      '<iframe class="frame" id="rvBuilder" title="Raven post builder" src="' + BUILDER + '"></iframe></div>';
-    var queue = '<div class="card" id="liQueue">' + liQueueHtml() + '</div>';
-    return out + '<div class="ligrid"><div>' + create + '</div><div>' + queue + '</div></div>';
+    /* same grid as the Overview: figures top left, Waiting on Raven bottom left, New post on the right */
+    var tiles = '<div class="card ovcard limet"><div class="cardh ovh"><h3>LinkedIn this month</h3><button class="btn" data-tab="linkedin" data-sub="linkedin:perf">View performance</button></div><div class="limgrid">' +
+      LINKEDIN.stats.map(function (s) { return '<div class="limt"><span class="l">' + esc(s[0]) + '</span><span class="v">' + esc(s[1]) + '</span><span class="d">' + (s[2] ? '&#8599; ' + esc(s[2]) : 'On plan') + '</span></div>'; }).join('') + '</div></div>';
+    var nAw = LINKEDIN.rows.filter(function (x) { return x.st[1] === 'Awaiting approval' || x.st[1] === 'Changes requested'; }).length;
+    var wait = '<div class="card ovcard ovdue soft liwait"><div class="cardh ovh"><h3>Waiting on Raven <span class="ovn" id="liWaitN">' + nAw + '</span></h3><span>Approve, schedule or send back</span></div><div class="scrollbox" id="liQueue">' + liQueueHtml() + '</div></div>';
+    return '<div class="ovwrap"><div class="ovmain">' + tiles + wait + postBox() + '</div></div>';
   };
 
   /* ── Horizon scan: live headlines, reviewed examples, risk register ── */
@@ -1636,12 +1675,13 @@ var ASK = {
     var m = view.querySelector('.ovmain'), g = view.querySelector('.ovpost .ovgfx');
     if (!m || !g) return;
     m.style.gridTemplateRows = '';
+    if (S.tab === 'linkedin') { m.style.gridTemplateRows = window.innerWidth < 1180 ? '' : 'auto minmax(0,1fr)'; return; }
     if (window.innerWidth < 1180) return;
     var h = Math.round(g.getBoundingClientRect().bottom - m.getBoundingClientRect().top);
     if (h > 120) m.style.gridTemplateRows = h + 'px minmax(0,1fr)';
   }
   function fit() {
-    var on = S.tab === 'overview' && window.innerWidth >= 1180 && window.innerHeight >= 600;
+    var on = (S.tab === 'overview' || (S.tab === 'linkedin' && (S.sub.linkedin || 'plan') === 'plan')) && window.innerWidth >= 1180 && window.innerHeight >= 600;
     root.classList.toggle('fit', on);
     if (!on) { if (!APP) root.style.height = ''; root.classList.remove('short'); ovAlign(); return; }
     var hgt = APP ? window.innerHeight : Math.max(560, window.innerHeight - (root.getBoundingClientRect().top + window.scrollY));
@@ -1657,7 +1697,7 @@ var ASK = {
     fit();
     if (typeof liClamp === 'function') liClamp();
     var f = document.getElementById('rvBuilder');
-    if (f && lastH && S.tab !== 'overview') f.style.height = lastH + 'px';
+    if (f && lastH && S.tab !== 'overview' && S.tab !== 'linkedin') f.style.height = lastH + 'px';
   }
   var toastEl = document.getElementById('rvToast'), tt0 = null;
   function toast(t) {
@@ -1709,19 +1749,26 @@ var ASK = {
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, done); else done();
       return;
     }
-    if (S.tab === 'overview') {
+    if (a === 'ovadd' || a === 'ovclear' || a === 'ovfocus') {
       if (a === 'ovadd') {
         var ot = document.getElementById('ovTitle').value.trim(), oc = document.getElementById('ovCopy').value;
         if (!ot && !oc.trim()) { toast('Add a title or some post copy first.'); document.getElementById('ovTitle').focus(); return; }
-        S.liedit = null; liTell({ ravenGrab: { title: ot, copy: oc } }); return;
+        if (S.tab !== 'linkedin') S.liedit = null; liTell({ ravenGrab: { title: ot, copy: oc } }); return;
       }
-      if (a === 'ovfocus') { var ft = document.getElementById('ovTitle'); if (ft) { ft.scrollIntoView({ behavior: 'smooth', block: 'center' }); ft.focus(); } return; }
-      if (a === 'ovclear') { S.ovt = S.ovc = ''; document.getElementById('ovTitle').value = ''; document.getElementById('ovCopy').value = ''; liTell({ ravenReset: true }); return; }
+      if (a === 'ovfocus') { if (!document.getElementById('ovTitle')) { S.tab = 'overview'; render(); } var ft = document.getElementById('ovTitle'); if (ft) { ft.scrollIntoView({ behavior: 'smooth', block: 'center' }); ft.focus(); } return; }
+      if (a === 'ovclear') { liStartNew(); return; }
     }
     if (S.tab === 'linkedin') {
       var lr = S.lisel && liFind(S.lisel);
-      if (a === 'newpost') { liStartNew(); var bf0 = document.getElementById('rvBuilder'); if (bf0) bf0.scrollIntoView({ behavior: 'smooth', block: 'start' }); toast('New post started. Add a title, the copy and the graphic, then press "Add to queue".'); return; }
-      if (lr && a === 'liedit') { S.liedit = lr.ref; liTell({ ravenLoad: { title: lr.t, copy: lr.copy, mode: 'edit' } }); liRefresh(); var bf1 = document.getElementById('rvBuilder'); if (bf1) bf1.scrollIntoView({ behavior: 'smooth', block: 'start' }); toast('Loaded into the builder. Rebuild the graphic if needed, then press "Update post".'); return; }
+      if (a === 'newpost') { liStartNew(); var t0f = document.getElementById('ovTitle'); if (t0f) t0f.focus(); return; }
+      if (lr && a === 'liedit') {
+        S.liedit = lr.ref; S.ovt = lr.t; S.ovc = lr.copy || '';
+        var ti = document.getElementById('ovTitle'), co = document.getElementById('ovCopy');
+        if (ti) ti.value = S.ovt; if (co) co.value = S.ovc;
+        liTell({ ravenLoad: { title: lr.t, copy: lr.copy, mode: 'edit' } }); liTell({ ravenHead: S.ovt }); liRefresh();
+        if (ti) ti.focus();
+        toast('Loaded into New post. Change the words or graphic, then press "Update post".'); return;
+      }
       if (lr && a === 'approve') { liSetStatus(lr, 'Approved'); liRefresh(); toast('Approved. Choose a date to schedule it.'); return; }
       if (lr && a === 'back') { liSetStatus(lr, 'Changes requested'); liRefresh(); toast('Sent back to Teil for changes.'); return; }
       if (lr && a === 'doschedule') {
@@ -1769,7 +1816,7 @@ var ASK = {
   var lastH = 0;
   window.addEventListener('message', function (e) {
     var d = e.data; if (!d || !d.ravenBuilderHeight) return;
-    var f = document.getElementById('rvBuilder'); if (!f || S.tab === 'overview') return;
+    var f = document.getElementById('rvBuilder'); if (!f || S.tab === 'overview' || S.tab === 'linkedin') return;
     lastH = d.wide ? Math.max(760, Math.min(window.innerHeight - 40, 980)) : Math.max(600, d.ravenBuilderHeight);
     f.style.height = lastH + 'px';
   });
