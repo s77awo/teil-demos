@@ -708,6 +708,42 @@ html.rvx-app .sqs-cookie-banner-v2,html.rvx-app .sqs-cookie-banner-v2-cta-contai
 #rvx .liwait #liQueue>.cardh{display:none}
 @media (max-width:1180px){#rvx .limgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #rvx.short .ovpost .ovta{min-height:48px}
+/* same boxes and lines on Overview and LinkedIn */
+#rvx .ovmain .ovcard .cardh.ovh{min-height:50px;box-sizing:border-box;padding:0 0 12px;margin:0 0 12px;align-items:center;display:flex;justify-content:space-between;gap:10px}
+#rvx .ovmain .ovcard .cardh.ovh .btn{flex:none}
+#rvx .limgrid{flex:1;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);min-height:0}
+#rvx .limt{justify-content:space-between}
+#rvx .limt .v{font-size:32px}
+#rvx.short .limt .v{font-size:24px}
+#rvx.app.fit{overflow:hidden}
+/* calendar */
+#rvx .vtog{display:inline-flex;background:#fff;border-radius:10px;padding:3px;gap:2px;box-shadow:0 1px 2px rgba(14,23,38,.06)}
+#rvx .vtog button{width:34px;height:30px;border:0;border-radius:8px;background:transparent;color:var(--mute);display:grid;place-items:center;cursor:pointer}
+#rvx .vtog button.on{background:var(--ink);color:#fff}
+#rvx .vtog button:not(.on):hover{background:#F2F3F5;color:var(--ink)}
+#rvx .calh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:10px}
+#rvx .calnav{display:flex;align-items:center;gap:8px}
+#rvx .calnav h3{font-size:17px;font-weight:500;min-width:150px;text-align:center}
+#rvx .btn.ib{width:32px;height:32px;padding:0;justify-content:center;font-size:18px;line-height:1}
+#rvx .callegend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--mute)}
+#rvx .callegend span{display:flex;align-items:center;gap:5px}
+#rvx .callegend i{width:8px;height:8px;border-radius:3px}
+#rvx .calhead{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:6px}
+#rvx .calhead span{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding-left:8px}
+#rvx .calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+#rvx .cday{min-height:104px;background:#F7F8FA;border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:3px;min-width:0}
+#rvx .cday.out{background:transparent;border:1px dashed #E3E6EA}
+#rvx .cday.out .dn{color:#B5BAC2}
+#rvx .cday .dn{font-size:12px;font-weight:500;color:var(--ink2);padding:2px 4px 3px;align-self:flex-start;border-radius:99px;min-width:22px;text-align:center}
+#rvx .cday.today{background:#E8F5F4;box-shadow:inset 0 0 0 1.5px var(--acc)}
+#rvx .cday.today .dn{background:var(--acc);color:#fff}
+#rvx .cev{display:block;width:100%;border:0;text-align:left;font:500 10.5px/1.3 Poppins,sans-serif;color:var(--ink);background:#fff;border-left:3px solid var(--c);border-radius:6px;padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;box-shadow:0 1px 1px rgba(14,23,38,.04)}
+#rvx .cev:hover{background:#FDFDFD;box-shadow:0 1px 4px rgba(14,23,38,.1)}
+#rvx .cev.on{background:var(--c);color:#fff}
+#rvx .cmore{font-size:10px;color:var(--mute);padding-left:4px}
+#rvx .pill.p-li{background:#E8F1FB;color:#0A66C2}
+#rvx .pill.p-li:before{background:#0A66C2}
+@media (max-width:760px){#rvx .cday{min-height:64px;padding:4px}#rvx .cev{font-size:0;height:6px;padding:0;border-left:0;background:var(--c)}#rvx .callegend{display:none}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -850,27 +886,22 @@ var HORIZON = {
 
 /* ── CALENDAR ───────────────────────────────────────────────── */
 var CAL = {
-  stats:[['Dates in the next 90 days','14',''],['Speaker slots pitched','4','2 confirmed'],['Award entries','2',''],['Legislation dates','3','']],
-  type:{Raven:'p-teal',Event:'p-navy',Speaker:'p-mag',Awards:'p-amb',Awareness:'p-grey',Legislation:'p-red'},
+  type:{Raven:'p-teal',Event:'p-navy',Speaker:'p-mag',Awards:'p-amb',Awareness:'p-grey',Legislation:'p-red',LinkedIn:'p-li'},
+  col:{Raven:'#008A88',Speaker:'#D60057',Awards:'#B26A00',Awareness:'#8A8F98',Legislation:'#C2261C',LinkedIn:'#0A66C2'},
   rows:[
-    {m:'Jun',d:'Mon 21 June',t:'Housing 2027 conference, Manchester',type:'Speaker',st:'Confirmed',note:'Chief Executive on a panel about growth through stock transfer. Briefing note and slides due 16 June.'},
-    {m:'Jun',d:'Week of 7 June',t:'Volunteers\' Week',type:'Awareness',st:'Done',note:'Two posts on customer volunteers and the community champions scheme.'},
-    {m:'Jul',d:'Thu 1 July',t:'Inside Housing opinion piece: open by default',type:'Raven',st:'In draft',note:'Chief Executive by-line on STAIRs and transparency.'},
-    {m:'Jul',d:'Wed 14 July',t:'Regional roundtable on retrofit at scale',type:'Speaker',st:'Pitched',note:'Director of Assets proposed. Hosted by a regional housing partnership.'},
-    {m:'Jul',d:'Sat 31 July',t:'Raven in Bloom entries close',type:'Raven',st:'Planned',note:'Judging photos for LinkedIn and local press in August.'},
-    {m:'Sep',d:'Mid September',t:'Gas Safety Week',type:'Awareness',st:'Planned',note:'Customer safety messages, led by the Customer Communications Manager. LinkedIn post on compliance performance.'},
-    {m:'Sep',d:'Late September',t:'Fire Door Safety Week',type:'Awareness',st:'Planned',note:'Building safety story with the compliance team.'},
-    {m:'Sep',d:'September',t:'UK Housing Awards entries',type:'Awards',st:'Idea',note:'Better Connected programme for the transformation category.'},
-    {m:'Oct',d:'Tue 12 October',t:'One year since the Orbit transfer',type:'Raven',st:'Planned',note:'Anniversary story: investment and satisfaction in the 2,227 transferred homes. Councillor and MP briefings beforehand.'},
-    {m:'Oct',d:'October',t:'Black History Month',type:'Awareness',st:'Idea',note:'Colleague stories, agreed with the Internal Communications Manager.'},
-    {m:'Nov',d:'November',t:'Carbon Monoxide Awareness Week',type:'Awareness',st:'Planned',note:'Customer safety messages and a short video from the in-house videographer.'},
-    {m:'Dec',d:'2027, date to confirm',t:'Raven\'s 25th year',type:'Raven',st:'Idea',note:'Raven was set up in 2002. A year-long "25 years of building homes and changing lives" campaign.'},
-    {m:'Dec',d:'2027, date to confirm',t:'Next phase of Awaab\'s Law',type:'Legislation',st:'Watching',note:'Prepared lines and a customer explainer ready for when the date is confirmed.'},
-    {m:'Dec',d:'2027',t:'New three-year plan launch',type:'Raven',st:'Idea',note:'Raven\'s current plan ends in 2027. Media and stakeholder launch for the next one.'}
-  ],
-  cols:'110px minmax(0,1.8fr) 100px 96px',
-  head:['Date','Opportunity','Type','Status'],
-  months:['Jun','Jul','Aug','Sep','Oct','Nov','Dec']
+    {d:'2026-12-24',t:'Offices close for Christmas',type:'Raven',st:'Confirmed',note:'Emergency repairs line stays open throughout. Holiday opening hours post goes out beforehand on LinkedIn and the website.'},
+    {d:'2027-01-12',t:'Inside Housing opinion piece: open by default',type:'Raven',st:'In draft',note:'Chief Executive by-line on transparency and publishing performance openly. Draft with Raven for approval.'},
+    {d:'2027-01-26',t:'Councillor and MP briefing: winter update',type:'Raven',st:'Planned',note:'Short written briefing on repairs performance, damp and mould and investment plans, ahead of any local press interest.'},
+    {d:'2027-02-04',t:'Time to Talk Day',type:'Awareness',st:'Idea',note:'Colleague wellbeing story, agreed with the Internal Communications Manager.'},
+    {d:'2027-02-10',t:'Regional roundtable on retrofit at scale',type:'Speaker',st:'Pitched',note:'Director of Assets proposed. Hosted by a regional housing partnership.'},
+    {d:'2027-03-08',t:'International Women\'s Day',type:'Awareness',st:'Planned',note:'Profiles of women in Raven\'s trades and repairs teams.'},
+    {d:'2027-03-19',t:'UK Housing Awards entries due',type:'Awards',st:'Idea',tbc:1,note:'Better Connected programme for the transformation category. Deadline to confirm when entries open.'},
+    {d:'2027-04-01',t:'Raven\'s 25th year campaign launch',type:'Raven',st:'Idea',tbc:1,note:'Raven was set up in 2002. A year-long "25 years of building homes and changing lives" campaign.'},
+    {d:'2027-04-20',t:'Next phase of Awaab\'s Law',type:'Legislation',st:'Watching',tbc:1,note:'Prepared lines and a customer explainer ready for when the date is confirmed.'},
+    {d:'2027-05-04',t:'Raven in Bloom opens for entries',type:'Raven',st:'Planned',note:'Customer gardening competition. Launch post, then judging photos for LinkedIn and local press over the summer.'},
+    {d:'2027-06-01',e:'2027-06-07',t:'Volunteers\' Week',type:'Awareness',st:'Planned',note:'Posts on customer volunteers and the community champions scheme.'},
+    {d:'2027-06-22',e:'2027-06-24',t:'Housing 2027 conference, Manchester',type:'Speaker',st:'Pitched',tbc:1,note:'Chief Executive proposed for a panel on growth through stock transfer. Briefing note and slides two weeks before.'}
+  ]
 };
 
 /* ── PRESS OFFICE ───────────────────────────────────────────── */
@@ -1079,7 +1110,7 @@ var ASK = {
   var root = document.getElementById('rvx');
   if (!root) return;
   var view = document.getElementById('rvView');
-  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261217215143';
+  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261217215657';
   var LOGO = root.querySelector('.brand img').src;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -1446,7 +1477,7 @@ var ASK = {
     var tiles = '<div class="card ovcard limet"><div class="cardh ovh"><h3>LinkedIn this month</h3><button class="btn" data-tab="linkedin" data-sub="linkedin:perf">View performance</button></div><div class="limgrid">' +
       LINKEDIN.stats.map(function (s) { return '<div class="limt"><span class="l">' + esc(s[0]) + '</span><span class="v">' + esc(s[1]) + '</span><span class="d">' + (s[2] ? '&#8599; ' + esc(s[2]) : 'On plan') + '</span></div>'; }).join('') + '</div></div>';
     var nAw = LINKEDIN.rows.filter(function (x) { return x.st[1] === 'Awaiting approval' || x.st[1] === 'Changes requested'; }).length;
-    var wait = '<div class="card ovcard ovdue soft liwait"><div class="cardh ovh"><h3>Waiting on Raven <span class="ovn" id="liWaitN">' + nAw + '</span></h3><span>Approve, schedule or send back</span></div><div class="scrollbox" id="liQueue">' + liQueueHtml() + '</div></div>';
+    var wait = '<div class="card ovcard ovdue soft liwait"><div class="cardh ovh"><h3>Waiting on Raven <span class="ovn" id="liWaitN">' + nAw + '</span></h3><button class="btn" data-tab="linkedin" data-sub="linkedin:perf">Published posts</button></div><div class="scrollbox" id="liQueue">' + liQueueHtml() + '</div></div>';
     return '<div class="ovwrap"><div class="ovmain">' + tiles + wait + postBox() + '</div></div>';
   };
 
@@ -1520,20 +1551,73 @@ var ASK = {
     return hd + subrow('horizon', tabs, right) + grid(leftL, rightL);
   };
 
+  /* ── Calendar: month grid or list, switched with the icons top right ── */
+  function calISO(dt) { return dt.getFullYear() + '-' + ('0' + (dt.getMonth() + 1)).slice(-2) + '-' + ('0' + dt.getDate()).slice(-2); }
+  function calDate(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function calAll() {
+    var t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    var li = LINKEDIN.rows.filter(function (x) { return x.st[1] === 'Scheduled' || x.st[1] === 'Published'; }).map(function (x) {
+      var dt = new Date(t0); dt.setDate(dt.getDate() + x.off);
+      return { d: calISO(dt), t: x.t, type: 'LinkedIn', st: x.st[1], ref: x.ref, time: x.time, note: (x.copy || '').split('\n')[0] };
+    });
+    return CAL.rows.concat(li).sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+  }
+  function calWhen(x) {
+    var o = { weekday: 'short', day: 'numeric', month: 'long' }, a = calDate(x.d), y = new Date().getFullYear();
+    var f = function (dt) { var s = dt.toLocaleDateString('en-GB', o).replace(',', ''); return dt.getFullYear() !== y ? s + ' ' + dt.getFullYear() : s; };
+    return (x.e ? f(a) + ' to ' + f(calDate(x.e)) : f(a)) + (x.time ? ', ' + x.time : '') + (x.tbc ? ' (to confirm)' : '');
+  }
   R.calendar = function () {
-    var f = S.f.calendar || 'All';
-    var rows = CAL.rows.filter(function (c) { return f === 'All' || c.m === f; }), r = selRow('cal', rows);
-    var left = '<div class="card">' + table('cal', CAL.cols, CAL.head, rows, function (x) {
-      return ['<span class="m"><b>' + esc(x.d) + '</b></span>', tt(x.t, x.note.length > 70 ? x.note.slice(0, 68) + '...' : x.note), pill(CAL.type[x.type], x.type), '<span class="m">' + esc(x.st) + '</span>'];
-    }) + '<div class="sumbar"><div class="sumhd"><b>June to December 2027</b><span>Events, speaker slots, awards, awareness days, legislation and Raven milestones</span></div>' +
-      stack([['Raven', 4, '#008A88'], ['Speaker', 2, '#D60057'], ['Awareness', 6, '#BDBDB6'], ['Awards', 1, '#B26A00'], ['Legislation', 1, '#C2261C']]) +
-      note('Awareness day and conference dates are confirmed each year. Raven\'s 25th year is the biggest proactive opportunity in 2027.') + '</div></div>';
-    var right = !r ? '<p>No dates this month.</p>' : dtop(r.type, pill(CAL.type[r.type], r.st)) + '<h2>' + esc(r.t) + '</h2><div class="meta">' + esc(r.d) + '</div>' +
-      boxes([['◷', 'When', r.d], ['◇', 'Type', r.type], ['●', 'Status', r.st]]) + cap('Opportunity for Raven') + para(r.note) +
-      cap('Lead time') + para(r.type === 'Speaker' ? 'Briefing note, key messages and slides prepared two weeks before.' : r.type === 'Awards' ? 'Entry drafted six weeks before the deadline, with evidence from Raven\'s teams.' : 'Content planned a month ahead in the LinkedIn plan and press office pack.') +
-      actions([['Add to LinkedIn plan', 'plan'], ['Brief spokesperson', 'brief', 'dark']]);
-    return head('Calendar', 'Key dates for the next six months, each with a plan for how Raven can use it.', CAL.stats) +
-      subrow('calendar', [['list', 'All dates', CAL.rows.length]], chips('calendar', ['All'].concat(CAL.months))) + grid(left, right);
+    var view = S.calView || 'month', now = new Date();
+    if (S.calM === undefined) S.calM = 0;
+    var first = new Date(now.getFullYear(), now.getMonth() + S.calM, 1), mKey = calISO(first).slice(0, 7);
+    var all = calAll();
+    var inMonth = all.filter(function (x) { return x.d.slice(0, 7) === mKey || (x.e && x.d.slice(0, 7) < mKey && x.e.slice(0, 7) >= mKey); });
+    var t0 = calISO(now), in90 = new Date(now); in90.setDate(in90.getDate() + 90); var t90 = calISO(in90);
+    var rowsV = view === 'list' ? all.filter(function (x) { return (x.e || x.d) >= t0; }) : inMonth;
+    if (S.sel.cal === undefined || S.calPick) {
+      /* start on the next date coming up */
+      var nx = rowsV.findIndex(function (x) { return (x.e || x.d) >= t0; }); S.sel.cal = nx < 0 ? 0 : nx; S.calPick = false;
+    }
+    var sel = rowsV.length ? rowsV[Math.min(S.sel.cal || 0, rowsV.length - 1)] : null;
+    var stats = [['Dates in the next 90 days', String(all.filter(function (x) { return x.d >= t0 && x.d <= t90; }).length), ''],
+      ['Speaker slots pitched', String(CAL.rows.filter(function (x) { return x.type === 'Speaker'; }).length), ''],
+      ['Award entries', String(CAL.rows.filter(function (x) { return x.type === 'Awards'; }).length), ''],
+      ['LinkedIn posts scheduled', String(LINKEDIN.rows.filter(function (x) { return x.st[1] === 'Scheduled'; }).length), '']];
+    var icoGrid = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.8v2.4M10.5 1.8v2.4M6 9h.01M8 9h.01M10 9h.01M6 11.5h.01M8 11.5h.01"/></svg>';
+    var icoList = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01"/></svg>';
+    var toggle = '<div class="vtog" role="group" aria-label="Calendar view"><button type="button" data-act="calgrid" class="' + (view === 'month' ? 'on' : '') + '" title="Calendar view" aria-label="Calendar view">' + icoGrid + '</button><button type="button" data-act="callist" class="' + (view === 'list' ? 'on' : '') + '" title="List view" aria-label="List view">' + icoList + '</button></div>';
+    var mTitle = first.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+    var nav = '<div class="calnav"><button type="button" class="btn ib" data-act="calprev" aria-label="Previous month">&#8249;</button><h3>' + esc(mTitle) + '</h3><button type="button" class="btn ib" data-act="calnext" aria-label="Next month">&#8250;</button>' + (S.calM ? '<button type="button" class="btn" data-act="caltoday">Today</button>' : '') + '</div>';
+    var legend = '<div class="callegend">' + Object.keys(CAL.col).map(function (k) { return '<span><i style="background:' + CAL.col[k] + '"></i>' + k + '</span>'; }).join('') + '</div>';
+    var body;
+    if (view === 'month') {
+      var start = new Date(first); start.setDate(1 - ((first.getDay() + 6) % 7));
+      var cells = '';
+      for (var i = 0; i < 42; i++) {
+        var dt = new Date(start); dt.setDate(start.getDate() + i); var iso = calISO(dt);
+        if (i === 35 && dt.getMonth() !== first.getMonth()) break;
+        var ev = inMonth.filter(function (x) { return x.d === iso || (x.e && x.d <= iso && x.e >= iso); });
+        cells += '<div class="cday' + (dt.getMonth() !== first.getMonth() ? ' out' : '') + (iso === t0 ? ' today' : '') + '"><span class="dn">' + dt.getDate() + '</span>' +
+          ev.slice(0, 3).map(function (x) { var k = rowsV.indexOf(x); return '<button type="button" class="cev' + (x === sel ? ' on' : '') + '" data-row="cal:' + k + '" style="--c:' + CAL.col[x.type] + '" title="' + esc(x.t) + '">' + esc(x.t) + '</button>'; }).join('') +
+          (ev.length > 3 ? '<span class="cmore">+' + (ev.length - 3) + ' more</span>' : '') + '</div>';
+      }
+      body = '<div class="calhead">' + ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(function (w) { return '<span>' + w + '</span>'; }).join('') + '</div><div class="calgrid">' + cells + '</div>';
+    } else {
+      body = rowsV.length ? table('cal', '170px minmax(0,1.8fr) 104px 100px', ['Date', 'Opportunity', 'Type', 'Status'], rowsV, function (x) {
+        return ['<span class="m"><b>' + esc(calWhen(x).replace(/ \(to confirm\)$/, '').replace(/, \d.*$/, '')) + '</b></span>', tt(x.t, x.note && x.note.length > 70 ? x.note.slice(0, 68) + '...' : (x.note || '')), pill(CAL.type[x.type], x.type), '<span class="m">' + esc(x.st) + (x.tbc ? ' (tbc)' : '') + '</span>'];
+      }) : '<p class="body" style="color:#7A818C;padding:18px 4px">Nothing coming up yet.</p>';
+    }
+    var left = '<div class="card calcard"><div class="cardh calh">' + (view === 'month' ? nav : '<div class="calnav"><h3 style="text-align:left">Coming up</h3></div>') + legend + '</div>' + body + '</div>';
+    var right = !sel ? '<p>Nothing in the calendar this month yet. Use the arrows to look ahead.</p>' :
+      dtop(sel.type, pill(CAL.type[sel.type], sel.st)) + '<h2>' + esc(sel.t) + '</h2><div class="meta">' + esc(calWhen(sel)) + '</div>' +
+      boxes([['◷', 'When', calWhen(sel)], ['◇', 'Type', sel.type], ['●', 'Status', sel.st + (sel.tbc ? ', date to confirm' : '')]]) +
+      (sel.type === 'LinkedIn' ? cap('Post') + para(sel.note) + actions([['Open in LinkedIn', 'calli', 'dark']]) :
+        cap('Opportunity for Raven') + para(sel.note) +
+        cap('Lead time') + para(sel.type === 'Speaker' ? 'Briefing note, key messages and slides prepared two weeks before.' : sel.type === 'Awards' ? 'Entry drafted six weeks before the deadline, with evidence from Raven\'s teams.' : sel.type === 'Legislation' ? 'Lines and a customer explainer kept ready, then signed off as soon as the date is confirmed.' : 'Content planned a month ahead and added to the LinkedIn plan.') +
+        actions([['Add to LinkedIn plan', 'plan'], ['Brief spokesperson', 'brief', 'dark']]));
+    return head('Calendar', 'Events, speaker slots, awards, awareness days, legislation and LinkedIn posts, each with a plan for how Raven can use it.', stats) +
+      subrow('calendar', [['all', view === 'month' ? 'Calendar' : 'List', rowsV.length]], toggle) + grid(left, right);
   };
 
   R.press = function () {
@@ -1675,7 +1759,6 @@ var ASK = {
     var m = view.querySelector('.ovmain'), g = view.querySelector('.ovpost .ovgfx');
     if (!m || !g) return;
     m.style.gridTemplateRows = '';
-    if (S.tab === 'linkedin') { m.style.gridTemplateRows = window.innerWidth < 1180 ? '' : 'auto minmax(0,1fr)'; return; }
     if (window.innerWidth < 1180) return;
     var h = Math.round(g.getBoundingClientRect().bottom - m.getBoundingClientRect().top);
     if (h > 120) m.style.gridTemplateRows = h + 'px minmax(0,1fr)';
@@ -1749,6 +1832,9 @@ var ASK = {
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, done); else done();
       return;
     }
+    if (a === 'calgrid' || a === 'callist') { S.calView = a === 'calgrid' ? 'month' : 'list'; S.calPick = true; render(); return; }
+    if (a === 'calprev' || a === 'calnext' || a === 'caltoday') { S.calM = a === 'caltoday' ? 0 : (S.calM || 0) + (a === 'calnext' ? 1 : -1); S.sel.cal = 0; S.calPick = S.calM === 0; render(); return; }
+    if (a === 'calli') { S.tab = 'linkedin'; S.sub.linkedin = 'plan'; render(); return; }
     if (a === 'ovadd' || a === 'ovclear' || a === 'ovfocus') {
       if (a === 'ovadd') {
         var ot = document.getElementById('ovTitle').value.trim(), oc = document.getElementById('ovCopy').value;
