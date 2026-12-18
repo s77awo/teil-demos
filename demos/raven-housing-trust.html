@@ -772,6 +772,56 @@ html.rvx-app .sqs-cookie-banner-v2,html.rvx-app .sqs-cookie-banner-v2-cta-contai
 #rvx.short .band .bandbr{bottom:18px}
 @media (max-width:1520px) and (min-width:761px){#rvx .band .bandbr{bottom:78px}#rvx.short .band .bandbr{bottom:62px}}
 @media (max-width:760px){#rvx .band{padding:14px 16px 12px}#rvx .band h1{font-size:26px}#rvx .band .brand img{height:40px}}
+/* horizon scan: summary, cards, heat map */
+#rvx .hzsum{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,.9fr);gap:14px;margin:0 0 18px}
+#rvx .hzsum .card{margin:0;display:flex;flex-direction:column}
+#rvx .hzbars{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:4px}
+#rvx .hzb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0}
+#rvx .hzcol{width:100%;max-width:38px;display:flex;flex-direction:column-reverse;gap:2px;border-radius:6px;overflow:hidden;min-height:2px}
+#rvx .hzcol i{display:block;min-height:3px}
+#rvx .hzn{font-size:11px;color:var(--ink2);font-weight:500}
+#rvx .hzd{font-size:11px;color:var(--mute)}
+#rvx .hzt{display:grid;grid-template-columns:130px minmax(0,1fr) 26px;align-items:center;gap:10px;padding:7px 0;font-size:12.5px}
+#rvx .hzt div{height:9px;background:#EEF0F3;border-radius:99px;overflow:hidden}
+#rvx .hzt i{display:block;height:100%;background:var(--acc);border-radius:99px}
+#rvx .hzt b{font-weight:500;text-align:right;color:var(--ink)}
+#rvx .hzf{display:flex;align-items:baseline;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)}
+#rvx .hzf .l{font-size:12.5px;color:var(--ink2)}
+#rvx .hzf .v{font-size:24px;color:var(--acc);font-weight:400}
+#rvx .hzf.big{flex-wrap:wrap;border-top:0;padding-top:0}
+#rvx .hzf.big .v{font-size:40px;line-height:1}
+#rvx .hzf.big .d{width:100%;font-size:11px;color:var(--mute);margin-top:2px}
+#rvx .hzcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#rvx .hzcard{display:flex;flex-direction:column;gap:10px;text-align:left;background:#fff;border:1px solid transparent;border-top:4px solid var(--c);border-radius:16px;padding:14px 16px;cursor:pointer;box-shadow:0 1px 2px rgba(14,23,38,.04),0 2px 8px rgba(14,23,38,.04);font:inherit;color:inherit;min-width:0}
+#rvx .hzcard:hover{box-shadow:0 4px 14px rgba(14,23,38,.08)}
+#rvx .hzcard.hot{border-color:#7FD6D3;background:#F3FAF9}
+#rvx .hzcard.on{box-shadow:0 0 0 2px var(--acc)}
+#rvx .hzh{display:flex;align-items:center;gap:10px}
+#rvx .hzlogo{width:32px;height:32px;border-radius:10px;background:#0B1F33;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:600;flex:none;letter-spacing:.02em}
+#rvx .hzsrc{flex:1;min-width:0;font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rvx .hzsrc small{display:block;font-size:11px;color:var(--mute);font-weight:400}
+#rvx .hzti{font-size:14px;font-weight:500;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#rvx .hzf2{display:flex;align-items:center;gap:8px;margin-top:auto;flex-wrap:wrap}
+#rvx .hzhot{font-size:10.5px;font-weight:600;color:#00534F;background:#CFEDEB;border-radius:99px;padding:2px 8px}
+#rvx .hm{display:grid;grid-template-columns:18px 64px repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+#rvx .hmyl{grid-row:1/4;writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);text-align:center}
+#rvx .hmy{font-size:12px;color:var(--ink2);display:flex;align-items:center}
+#rvx .hmx{font-size:12px;color:var(--ink2);text-align:center}
+#rvx .hmxl{grid-column:3/6;text-align:center;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+#rvx .hmc{min-height:120px;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;position:relative}
+#rvx .hmc.h0,#rvx .hmleg i.h0{background:#F1F3F5}
+#rvx .hmc.h1,#rvx .hmleg i.h1{background:#E4F3F2}
+#rvx .hmc.h2,#rvx .hmleg i.h2{background:#FCEFD9}
+#rvx .hmc.h3,#rvx .hmleg i.h3{background:#F9DCDC}
+#rvx .hmn{position:absolute;top:8px;right:10px;font-size:20px;font-weight:400;color:rgba(14,23,38,.35)}
+#rvx .hmr{border:0;background:#fff;border-radius:8px;padding:6px 8px;font:500 11.5px/1.3 Poppins,sans-serif;text-align:left;color:var(--ink);cursor:pointer;margin-right:22px;box-shadow:0 1px 2px rgba(14,23,38,.06)}
+#rvx .hmr:hover{box-shadow:0 2px 6px rgba(14,23,38,.12)}
+#rvx .hmr.on{background:var(--ink);color:#fff}
+#rvx .hmleg{display:flex;gap:16px;margin-top:14px;font-size:11.5px;color:var(--ink2);padding-left:90px}
+#rvx .hmleg span{display:flex;align-items:center;gap:6px}
+#rvx .hmleg i{width:14px;height:14px;border-radius:4px}
+@media (max-width:1180px){#rvx .hzsum{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){#rvx .hzcards{grid-template-columns:minmax(0,1fr)}#rvx .hm{grid-template-columns:14px 48px repeat(3,minmax(0,1fr))}#rvx .hmleg{padding-left:0;flex-wrap:wrap}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1138,7 +1188,7 @@ var ASK = {
   var root = document.getElementById('rvx');
   if (!root) return;
   var view = document.getElementById('rvView');
-  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261217231023';
+  var BUILDER = (window.RAVEN_BUILDER_URL || 'https://s77awo.github.io/teil-demos/demos/raven-housing-trust-builder.html') + '?v=20261218005939';
   var LOGO = root.querySelector('.brand img').src;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -1539,11 +1589,26 @@ var ASK = {
     var sub = S.sub.horizon || 'live';
     var tabs = [['live', 'Live scan', LIVE.data ? LIVE.data.count : null], ['news', 'Reviewed examples', HORIZON.rows.length], ['risk', 'Reputation risk register', HORIZON.risks.length]];
     if (sub === 'risk') {
-      return head('Horizon scan', 'Reputation risks, reviewed monthly and the same day a news item changes one.', HORIZON.stats) + subrow('horizon', tabs) +
-        '<div class="card">' + table('rk', 'minmax(0,2fr) 96px 96px 120px', ['Risk', 'Likelihood', 'Impact', 'Prepared lines'], HORIZON.risks, function (x) {
-          var lv = { High: 'p-red', Medium: 'p-amb', Low: 'p-grey' };
-          return [tt(x[0], 'Owner: Head of Marketing and Communications'), pill(lv[x[1]], x[1]), pill(lv[x[2]], x[2]), pill(x[4], x[3])];
-        }) + note('Reviewed monthly with the Head of Marketing and Communications, and the same day when a horizon item changes a risk.') + '</div>';
+      var LV = ['Low', 'Medium', 'High'], rk = HORIZON.risks, rs = rk[Math.min(S.sel.rk || 0, rk.length - 1)];
+      var heat = function (li, im) { var s = li + im; return s >= 4 ? 'h3' : s === 3 ? 'h2' : s === 2 ? 'h1' : 'h0'; };
+      var cells = '';
+      for (var li = 2; li >= 0; li--) {
+        cells += '<span class="hmy">' + LV[li] + '</span>';
+        for (var im = 0; im <= 2; im++) {
+          var inC = rk.map(function (x, i) { return [x, i]; }).filter(function (p) { return p[0][1] === LV[li] && p[0][2] === LV[im]; });
+          cells += '<div class="hmc ' + heat(li, im) + '">' + (inC.length ? '<b class="hmn">' + inC.length + '</b>' : '') +
+            inC.map(function (p) { return '<button type="button" class="hmr' + (p[0] === rs ? ' on' : '') + '" data-row="rk:' + p[1] + '">' + esc(p[0][0]) + '</button>'; }).join('') + '</div>';
+        }
+      }
+      var map = '<div class="card hmcard"><div class="cardh ovh"><h3>Reputation risk heat map</h3><span>Likelihood against impact</span></div>' +
+        '<div class="hm"><span class="hmyl">Likelihood</span>' + cells + '<span></span><span></span>' + LV.map(function (x) { return '<span class="hmx">' + x + '</span>'; }).join('') + '<span></span><span></span><span class="hmxl">Impact</span></div>' +
+        '<div class="hmleg"><span><i class="h3"></i>Act now</span><span><i class="h2"></i>Prepare</span><span><i class="h1"></i>Watch</span><span><i class="h0"></i>Note</span></div></div>';
+      var LINES = ['Holding line, customer welfare statement and repairs timeline ready. Spokesperson: Director of Customer Services.', 'Holding line and evacuation and support statement ready, agreed with the fire service liaison.', 'Explainer on how rents are set, the support available and where the money goes.', 'Being drafted: what customers in new areas can expect, and how to report delays.', 'Being drafted: how Raven is completing its stock surveys and what it means for customers.', 'Statement on continuity of works and customer contact, ready to adapt to the contractor.', 'Statement agreed with the Data Protection Officer, with customer advice and ICO wording.', 'Customer safety advice, emergency numbers and a live update template for several estates.'];
+      var ri = rk.indexOf(rs), lvl = { High: 'p-red', Medium: 'p-amb', Low: 'p-grey' };
+      var detail = dtop('Risk ' + (ri + 1), pill(rs[4], rs[3])) + '<h2>' + esc(rs[0]) + '</h2><div class="meta">Owner: Head of Marketing and Communications</div>' +
+        boxes([['▲', 'Likelihood', rs[1]], ['■', 'Impact', rs[2]], ['●', 'Prepared lines', rs[3]]]) + cap('Prepared lines') + para(LINES[ri] || '') +
+        cap('Review') + para('Reviewed monthly, and the same day a horizon item changes this risk.') + actions([['Open template', 'tpl'], ['Brief spokesperson', 'brief', 'dark']]);
+      return head('Horizon scan', 'Reputation risks, reviewed monthly and the same day a news item changes one.', HORIZON.stats) + subrow('horizon', tabs) + grid(map, detail);
     }
     if (sub === 'news') {
       var f = S.f.horizon || 'All';
@@ -1563,20 +1628,50 @@ var ASK = {
     var list = items.filter(function (x) { return lf === 'All' || x.scope === lf; });
     var n = function (s) { return items.filter(function (x) { return x.scope === s; }).length; };
     var st = [['Headlines, last 7 days', d ? String(d.count) : '-', ''], ['Mentions of Raven', d ? String(n('Raven')) : '-', ''], ['Local stories', d ? String(n('Local')) : '-', ''], ['Last checked', d ? ago(d.updated) : '-', '']];
-    var hd = '<div class="head"><div><h1>Horizon scan<span class="eg" style="color:#00736F;background:#E4F3F2">Live</span></h1><div class="sub">Real headlines, checked every 5 minutes: Raven, local news across Raven\'s areas, the housing trade press and GOV.UK.</div></div>' + stats(st) + '</div>';
+    var hd = '<div class="head"><div><h1>Horizon scan<span class="eg" style="color:#00736F;background:#E4F3F2">Live</span></h1><div class="sub">Real headlines, checked every 5 minutes: Raven, local news across Raven\'s areas, the housing trade press and GOV.UK.</div></div></div>';
     var right = '<span class="m" id="rvUpd" style="color:#7A7E86;font-size:11.5px;margin-right:6px">' + (d ? esc(updText()) : '') + '</span>' + chips('live', ['All', 'Raven', 'Local', 'Political', 'National', 'Trade']);
     if (!d) {
       return hd + subrow('horizon', tabs, right) + '<div class="card"><p class="body" style="padding:10px 4px">' + (LIVE.err ? 'The live scan could not be reached just now. It will try again in 5 minutes.' : 'Loading the latest headlines...') + '</p></div>';
     }
     var r2 = selRow('lv', list);
-    var leftL = '<div class="card">' + table('lv', 'minmax(0,2fr) 120px 90px 96px 84px', ['Headline and source', 'Area', 'Type', 'Status', 'Published'], list, function (x) {
-      return [tt(x.t, x.src), '<span class="m">' + esc(x.area) + '</span>', pill(SCOPE[x.scope] || 'p-grey', x.scope), pill('p-amb', 'New'), '<span class="m">' + esc(ago(x.d)) + '</span>'];
-    }) + note('Headlines arrive here unreviewed. On a live account Teil reviews them every working day and adds advice, and flags anything urgent to Raven straight away.') + '</div>';
+    var COL = { Raven: '#008A88', Local: '#00548B', Political: '#D60057', National: '#8A8F98', Trade: '#5FC2BF' };
+    var AREAS = /raven|redhill|merstham|horley|reigate|crawley|worthing|croydon|surrey|sussex|banstead|tadworth/i;
+    /* stories by day, last 7 days */
+    var days = [], t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    for (var k = 6; k >= 0; k--) { var dd = new Date(t0); dd.setDate(dd.getDate() - k); days.push(dd); }
+    var cnt = days.map(function (dd) { var e = dd.getTime() + 864e5; var o = {}; items.forEach(function (x) { var t = new Date(x.d).getTime(); if (t >= dd.getTime() && t < e) o[x.scope] = (o[x.scope] || 0) + 1; }); return o; });
+    var mx = Math.max.apply(null, cnt.map(function (o) { var s = 0; for (var q in o) s += o[q]; return s; }).concat([1]));
+    var bars = '<div class="hzbars">' + cnt.map(function (o, i) {
+      var tot = 0, segs = ''; ['Raven', 'Local', 'Political', 'National', 'Trade'].forEach(function (sc) { if (o[sc]) { tot += o[sc]; segs += '<i style="flex:' + o[sc] + ';background:' + COL[sc] + '" title="' + sc + ': ' + o[sc] + '"></i>'; } });
+      return '<div class="hzb"><span class="hzn">' + (tot || '') + '</span><div class="hzcol" style="height:' + Math.round(tot / mx * 100) + '%">' + segs + '</div><span class="hzd">' + (i === 6 ? 'Today' : days[i].toLocaleDateString('en-GB', { weekday: 'short' })) + '</span></div>';
+    }).join('') + '</div><div class="callegend" style="margin-top:8px">' + Object.keys(COL).map(function (q) { return '<span><i style="background:' + COL[q] + '"></i>' + q + '</span>'; }).join('') + '</div>';
+    /* trending topics from the headlines */
+    var TOP = [['Damp and mould', /damp|mould|mold|condensation/i], ['Awaab\'s Law', /awaab/i], ['Retrofit and energy', /retrofit|insulat|solar|energy|heat pump|warm/i], ['Rents and money', /rent|surplus|turnover|debt|financ|budget/i], ['Regulation', /regulat|consumer standard|inspection|ombudsman|grading/i], ['Building safety', /fire|cladding|safety|waking watch/i], ['New homes', /development|completions|new homes|build|planning/i], ['Homelessness', /homeless|temporary accommodation/i]];
+    var tc = TOP.map(function (p) { return [p[0], items.filter(function (x) { return p[1].test(x.t); }).length]; }).filter(function (p) { return p[1]; }).sort(function (a2, b2) { return b2[1] - a2[1]; }).slice(0, 5);
+    var tmx = tc.length ? tc[0][1] : 1;
+    var topics = tc.map(function (p) { return '<div class="hzt"><span>' + esc(p[0]) + '</span><div><i style="width:' + Math.round(p[1] / tmx * 100) + '%"></i></div><b>' + p[1] + '</b></div>'; }).join('') || '<p class="body" style="color:#7A818C">No recurring topics yet.</p>';
+    var nRav = items.filter(function (x) { return x.scope === 'Raven' || AREAS.test(x.t); }).length;
+    var summary = '<div class="hzsum">' +
+      '<div class="card hzc"><div class="cardh ovh"><h3>Stories by day</h3><span>Last 7 days</span></div>' + bars + '</div>' +
+      '<div class="card hzc"><div class="cardh ovh"><h3>Trending topics</h3><span>From this week\'s headlines</span></div>' + topics + '</div>' +
+      '<div class="card hzc hzfig"><div class="cardh ovh"><h3>This week</h3><span id="rvUpd2">' + esc(ago(d.updated)) + '</span></div>' +
+        '<div class="hzf big"><span class="l">Raven and its areas</span><span class="v">' + nRav + '</span><span class="d">stories naming Raven or a Raven town</span></div>' +
+        '<div class="hzf"><span class="l">Headlines</span><span class="v">' + d.count + '</span></div><div class="hzf"><span class="l">Local stories</span><span class="v">' + n('Local') + '</span></div></div></div>';
+    /* stories as cards */
+    var SUG = { Raven: 'Act', Local: 'Watch', Political: 'Watch', National: 'Note', Trade: 'Note' }, SP = { Act: 'p-red', Watch: 'p-amb', Note: 'p-grey' };
+    var ini = function (s) { return (s || '?').replace(/^the /i, '').split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase(); };
+    var leftL = '<div class="hzcards">' + list.map(function (x, i) {
+      var hot = x.scope === 'Raven' || AREAS.test(x.t), sg = hot && SUG[x.scope] === 'Note' ? 'Watch' : SUG[x.scope] || 'Note';
+      return '<button type="button" class="hzcard' + (hot ? ' hot' : '') + (x === r2 ? ' on' : '') + '" data-row="lv:' + i + '" style="--c:' + (COL[x.scope] || '#8A8F98') + '">' +
+        '<span class="hzh"><span class="hzlogo">' + esc(ini(x.src)) + '</span><span class="hzsrc">' + esc(x.src) + '<small>' + esc(ago(x.d)) + '</small></span>' + pill(SP[sg], sg) + '</span>' +
+        '<b class="hzti">' + esc(x.t) + '</b><span class="hzf2">' + pill(SCOPE[x.scope] || 'p-grey', x.scope) + '<span class="m">' + esc(x.area) + '</span>' + (hot ? '<span class="hzhot">Raven area</span>' : '') + '</span></button>';
+    }).join('') + '</div>';
+    if (!list.length) leftL = '<div class="card"><p class="body">No headlines in this filter yet.</p></div>';
     var rightL = !r2 ? '<p class="body">No headlines in this filter yet.</p>' : dtop(r2.scope, pill('p-amb', 'New')) + '<h2>' + esc(r2.t) + '</h2><div class="meta">' + esc(r2.src) + ' - ' + esc(ago(r2.d)) + '</div>' +
       boxes([['◉', 'Source', r2.src], ['◷', 'Published', when(r2.d)], ['⌖', 'Area', r2.area]]) +
       (r2.sum ? cap('Summary') + para(r2.sum) : '') + cap('Teil review') + para('Not yet reviewed. Teil will add advice (act, comment, prepare or monitor), link it to one of Raven\'s outcomes and draft any lines needed.') +
       '<div class="actions"><button type="button" class="btn" data-act="advice">Ask Teil for advice</button>' + (r2.url ? '<a class="btn dark" style="text-decoration:none" href="' + esc(r2.url) + '" target="_blank" rel="noopener">Open article</a>' : '') + '</div>';
-    return hd + subrow('horizon', tabs, right) + grid(leftL, rightL);
+    return hd + summary + subrow('horizon', tabs, right) + grid(leftL, rightL);
   };
 
   /* ── Calendar: month grid or list, switched with the icons top right ── */
